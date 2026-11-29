@@ -54,9 +54,9 @@ def val(s,k):
     return float(x) if finite(x) else None
 
 
-def eligible(s):
+def eligible(s, relaxed=False):
     g,v,p,t=val(s,'gainPct'),val(s,'volumeDay'),val(s,'close'),val(s,'turnoverThousand')
-    return all(vv is not None for vv in (g,v,p,t)) and 5<=g<=12 and v>=10000 and p>=250 and t>=50000
+    return all(vv is not None for vv in (g,v,p,t)) and ((3<=g<=25) if relaxed else (5<=g<=12)) and v>=10000 and p>=250 and t>=50000
 
 
 def week_dates(asof):
@@ -649,7 +649,7 @@ def freeze(data, today=None, legacy=False, clock=None):
     if not legacy and data.get('sourceStatus')=='historical-reference':
         raise ValueError('Historical sample may only be saved as retrospective')
     learn=read_json(LEARNING, {'status':'insufficient_data','weights':{}})
-    universe=[snapshot_stock(s,learn) for s in data['candidates'] if eligible(s)]
+    universe=[snapshot_stock(s,learn) for s in data['candidates'] if eligible(s, bool(data.get('gainFallbackEnabled')) and not legacy)]
     # Known earnings in the holding week are excluded; unknown is NOT verified as safe.
     universe=[s for s in universe if not (s.get('earnings') and mon<=s['earnings']<=fri)]
     universe.sort(key=lambda s:(-s['decisionScore'],-(s.get('turnoverThousand') or 0),s['code']))
@@ -673,6 +673,11 @@ def freeze(data, today=None, legacy=False, clock=None):
         # A worrying *headline* creates a conservative hold, not a conclusion
         # about corporate facts or evidence of a real change in fundamentals.
         ranked_safe=[s for s in universe if s['code'] not in alerts]
+        if data.get('gainFallbackEnabled'):
+            for stock in ranked_safe:
+                g=stock['gainPct']
+                stock['gainFallbackTier']=next(i for i,(lo,hi) in enumerate(((5,12),(5,15),(5,20),(3,25))) if lo<=g<=hi)
+            ranked_safe.sort(key=lambda s:s['gainFallbackTier'])
         picked=[s['code'] for s in ranked_safe[:5]]
         for stock in ranked_safe[:5]:
             stock['candleAnalysis']=fetch_candle_shapes(stock['code'],asof)
@@ -696,7 +701,7 @@ def freeze(data, today=None, legacy=False, clock=None):
                           'source':weekend.get('source','未取得'),
                           'collectedAt':weekend.get('collectedAt'),
                           'riskHeldCodes':alerts},
-         'dataSource':data.get('source',''),
+         'dataSource':data.get('source',''),'gainFallbackEnabled':bool(data.get('gainFallbackEnabled')),'rankingCoverageMinPct':data.get('rankingCoverageMinPct'),
          'learningVersion':learn.get('version',0),'pickedCodes':picked,
          'universe':universe[:25],
          'limitations':'日曜夜に固定した調査候補。週末見出しは網羅的・一次IR確認済みではない。決算/信用残は未確認なら買い推奨ではない。100株紙上比較。'}
