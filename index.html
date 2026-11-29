@@ -176,7 +176,7 @@
 <div class="panel" id="weekendPanel" style="margin-bottom:14px"><h2 class="sect">日曜21時 選定｜週末リスクチェック</h2>
 <div id="weekendStatus" class="bar warn">金曜日のランキングを保存し、日曜20:45ごろに週末見出しを確認して候補を固定します。</div>
 <div id="weekendDetails" class="note" style="margin-top:10px">記事見出しは参考情報です。土日の企業IRや月曜寄付前ニュースの全件確認ではありません。</div></div>
-<div class="grid4"><div class="stat"><div class="k">ランキング候補</div><div class="v" id="sCount">--</div><div class="sub">週間+5〜12%・出来高1万株以上</div></div><div class="stat"><div class="k">事前調査5銘柄</div><div class="v" id="sFive">5</div><div class="sub">未確認は買い推奨でない</div></div><div class="stat"><div class="k">売買予定</div><div class="v" style="font-size:16px" id="sDates">--</div><div class="sub">月曜寄付 → 金曜大引け</div></div><div class="stat"><div class="k">100株×5の参考購入額</div><div class="v" style="font-size:19px" id="sBudget">--</div><div class="sub">ランキング金曜終値ベース</div></div></div>
+<div class="grid4"><div class="stat"><div class="k">ランキング候補</div><div class="v" id="sCount">--</div><div class="sub">週間+5〜12%優先・不足時は緩和</div></div><div class="stat"><div class="k">事前調査5銘柄</div><div class="v" id="sFive">5</div><div class="sub">未確認は買い推奨でない</div></div><div class="stat"><div class="k">売買予定</div><div class="v" style="font-size:16px" id="sDates">--</div><div class="sub">月曜寄付 → 金曜大引け</div></div><div class="stat"><div class="k">100株×5の参考購入額</div><div class="v" style="font-size:19px" id="sBudget">--</div><div class="sub">ランキング金曜終値ベース</div></div></div>
 <nav class="tabs"><button class="sel" data-tab="pick">候補5銘柄</button><button data-tab="rank">週間ランキング</button><button data-tab="flow">資金の流れ</button><button data-tab="sim">100株シミュレーション</button><button data-tab="daily">毎日の振り返り</button><button data-tab="review">週次振り返り</button><button data-tab="xnote">X研究ノート</button><button data-tab="guide">使い方・データ</button></nav>
 <section id="tab-pick"><div class="panel"><h2 class="sect">対象週のスイング候補 <small style="font-size:11px;color:#9ebac9">v7.17</small></h2><div class="note" id="pickDesc"></div><div class="tools"><button class="btn" type="button" id="openPersonalWeek">週末の終値から候補を探す</button></div><p class="note">各銘柄の「選んだ根拠・リスクを詳しく見る」を押すと、未来手法・需給・ダービー・はるくん・押し目／酒田・Keithのショートカバー／期待織り込み・はるくん関連の週次リスク観点を踏まえた説明が開きます。数字から機械的に判定できるもの以外は未確認と表示します。目標価格・損切りは金曜終値を基準に支持線／抵抗線と2Rから仮算定します（根拠が不足する場合は未設定）。月曜寄付では再確認が必要です。根拠の更新と実売買は別です。</p><div class="tools"><label class="toggle">対象週 <select id="weekSelect"><option>読み込み中</option></select></label><label class="toggle"><input id="approvedOnly" type="checkbox">検証済みだけ表示</label><span class="grow"></span><button class="btn" id="refreshBtn">データ再読込</button></div><div class="list" id="picks"></div></div><div class="panel"><h2 class="sect">スクリーニングの原則</h2><div class="chips"><span class="chip">週上昇5〜12%【必須】</span><span class="chip">価格250円以上</span><span class="chip good">金曜出来高1万株以上【必須】</span><span class="chip">売買代金5000万円以上</span><span class="chip">RSI45〜70</span><span class="chip">MA 5/25/75/100/200/250/300日</span><span class="chip">価格帯別出来高（推計）</span><span class="chip">信用倍率/買残増減</span><span class="chip bad">保有週の決算を除外</span></div><p class="note">週間上昇率と金曜出来高は厳格に絞り込み、合格が5銘柄未満でも基準外銘柄は補充しません。価格帯別出来高は日足の高安値と出来高からの近似であり、取引所の約定価格別実測値ではありません。業種シグナルは資金の流れタブで確認できますが、銘柄スコアには自動加点しません。参考スコアは単なる独自ルールによる機械的な優先順位であり、勝率・期待収益を保証しません。決算日や信用残が未確認の場合は「要確認」とし、買い推奨にしません。</p></div><div class="panel"><h2 class="sect">酒田・ローソク足 57分類ガイド（画像追加分）</h2>
 <p class="note">画像で共有された足型を名称とOHLC条件で整理。三尊などの複合形状は仮ネックライン突破まで待って判定。日本式チャートの赤／緑は証券会社によって異なるため、アプリは始値と終値で陽線・陰線を判定するで。足型は補助判断であり、単独で売買サイン確定ではありません。</p>
@@ -319,7 +319,7 @@
  <div class="panel"><h2 class="sect">次の銘柄選定への反映・改善履歴</h2>
   <div id="learningStatus" class="bar warn">評価データを確認中...</div>
   <div id="learningNotes" class="note"></div>
-  <p class="note">ルールの自動改造・自動注文は行いません。事前記録と実績が十分に揃い、直近4週の時系列検証で改善が確認できた場合のみ、スコアの補助点を最大±6点まで自動更新します。週間5〜12％・出来高1万株以上・決算跨ぎ回避は固定です。将来の利益や優位性を保証するものではありません。</p>
+  <p class="note">ルールの自動改造・自動注文は行いません。事前記録と実績が十分に揃い、直近4週の時系列検証で改善が確認できた場合のみ、スコアの補助点を最大±6点まで自動更新します。週間5〜12％優先、不足時のみ許可済み範囲へ緩和。出来高・決算条件は固定です。将来の利益や優位性を保証するものではありません。</p>
  </div>
  </section>
 
@@ -739,8 +739,10 @@ function weekDays(date){const saved=pickSnapshots.find(w=>w.asOf===date)||data;i
 function fmtDate(v){if(!v)return '--';let p=v.split('-');return p.length===3?p[1]+'/'+p[2]:v}
 function info(s){return {...s,...(edit[s.code]||{})}}
 function has(x){return x!==''&&x!==null&&x!==undefined&&Number.isFinite(Number(x))}
-function eligible(s){let z=info(s);return s.gainPct>=5&&s.gainPct<=12&&has(z.volumeDay)&&Number(z.volumeDay)>=10000&&s.close>=250&&s.turnoverThousand>=50000}
-function verdict(s){const z=info(s),[mon,fri]=weekDays(data.asOf);if(z.earnings && z.earnings>=mon && z.earnings<=fri)return '除外：決算';if(s.gainPct<5||s.gainPct>12)return '除外：週間上昇率';if(has(z.volumeDay)&&Number(z.volumeDay)<10000)return '除外：出来高';if(s.close<250||s.turnoverThousand<50000)return '除外：流動性';if(z.rsi!==undefined&&z.rsi!==''&&Number(z.rsi)>85)return '除外：過熱';let fields=['ma5','ma25','rsi','volumeRatio','volumeDay','creditBuy','creditSell','creditDelta'];if(!z.earningsVerified || !z.verifiedOn || z.verifiedOn<data.asOf || fields.some(k=>!has(z[k])))return '要確認';return '条件確認済'}
+function gainTier(s){return [[5,12],[5,15],[5,20],[3,25]].findIndex(([lo,hi])=>s.gainPct>=lo&&s.gainPct<=hi)}
+function gainAllowed(s){return data.gainFallbackEnabled?gainTier(s)>=0:gainTier(s)===0}
+function eligible(s){let z=info(s);return gainAllowed(s)&&has(z.volumeDay)&&Number(z.volumeDay)>=10000&&s.close>=250&&s.turnoverThousand>=50000}
+function verdict(s){const z=info(s),[mon,fri]=weekDays(data.asOf);if(z.earnings && z.earnings>=mon && z.earnings<=fri)return '除外：決算';if(!gainAllowed(s))return '除外：週間上昇率';if(has(z.volumeDay)&&Number(z.volumeDay)<10000)return '除外：出来高';if(s.close<250||s.turnoverThousand<50000)return '除外：流動性';if(z.rsi!==undefined&&z.rsi!==''&&Number(z.rsi)>85)return '除外：過熱';let fields=['ma5','ma25','rsi','volumeRatio','volumeDay','creditBuy','creditSell','creditDelta'];if(!z.earningsVerified || !z.verifiedOn || z.verifiedOn<data.asOf || fields.some(k=>!has(z[k])))return '要確認';return '条件確認済'}
 function profileValues(s){let z=info(s),p=z.volumeProfile||{};return {p, sup:has(z.profileSupport)?Number(z.profileSupport):has(p.support)?Number(p.support):null, res:has(z.profileResistance)?Number(z.profileResistance):has(p.resistance)?Number(p.resistance):null}}
 function score(s){let z=info(s),v=s.gainPct,points=0;if(v>=5&&v<=12)points+=20;if(s.turnoverThousand>=50000)points+=6;if(has(z.volumeDay)&&z.volumeDay>=10000)points+=8;if(s.turnoverThousand>=1000000)points+=5;if(has(z.ma5)&&has(z.ma25)){if(s.close>Number(z.ma5))points+=5;if(s.close>Number(z.ma25))points+=5;if(Number(z.ma5)>Number(z.ma25))points+=5}for(let [a,b] of [['ma25','ma75'],['ma75','ma100'],['ma100','ma200'],['ma200','ma250'],['ma250','ma300']])if(has(z[a])&&has(z[b])&&Number(z[a])>Number(z[b]))points+=2;if(has(z.rsi)){let r=Number(z.rsi);points+=r>=45&&r<=70?9:r>70&&r<=80?3:0}if(has(z.volumeRatio))points+=Number(z.volumeRatio)>=1.5?8:Number(z.volumeRatio)>=1?5:0;let q=profileValues(s);if(q.sup!==null&&q.sup<s.close&&((s.close-q.sup)/s.close)<=.08)points+=5;if(q.res!==null&&q.res>s.close&&((q.res-s.close)/s.close)<=.025)points-=5;else if(q.res!==null&&q.res>s.close&&((q.res-s.close)/s.close)>=.05)points+=4;if(has(z.creditBuy)&&has(z.creditSell)){let rat=Number(z.creditSell)>0?Number(z.creditBuy)/Number(z.creditSell):Infinity;points+=rat<=5?8:rat<=10?3:0}if(has(z.creditDelta)&&Number(z.creditDelta)<=0)points+=5;if(has(z.shortDelta)&&Number(z.shortDelta)<0)points+=3;let adj=0;
 if(learningState?.status==='active' && data.asOf>=(learningState.effectiveFrom||'9999-12-31')){
@@ -752,7 +754,7 @@ if(learningState?.status==='active' && data.asOf>=(learningState.effectiveFrom||
  adj=Math.max(-6,Math.min(6,Object.entries(feats).reduce((t,[k,on])=>t+(on?Number(learningState.weights?.[k]||0):0),0)))}
 return Math.min(100,Math.max(0,points+adj))}
 function sortedCandidates(){return [...data.candidates].filter(s=>s.code&&Number.isFinite(s.gainPct)&&eligible(s)).sort((a,b)=>score(b)-score(a))}
-function choices(){let pool=sortedCandidates(),chosen=[];
+function choices(){let pool=sortedCandidates(),chosen=[];if(data.gainFallbackEnabled)pool.sort((a,b)=>gainTier(a)-gainTier(b));
 let frozen=pickSnapshots.find(x=>x.asOf===data.asOf&&x.selectionMode==='pretrade_locked');
 if(frozen)return (frozen.pickedCodes||[]).map(code=>pool.find(x=>x.code===code)).filter(Boolean);
 for(let s of pool)if(verdict(s)==='条件確認済'&&chosen.length<5)chosen.push(s);for(let code of selected){let s=pool.find(x=>x.code===code);if(s&&!chosen.some(x=>x.code===code)&&verdict(s)!=='除外：決算'&&chosen.length<5)chosen.push(s)}for(let s of pool){if(chosen.length>=5)break;if(!chosen.some(x=>x.code===s.code)&&verdict(s)!=='除外：決算')chosen.push(s)}return chosen}
@@ -898,7 +900,7 @@ function detailedThesis(s){
  const groups=[];
  const top=[];const trend=[];const demand=[];const timing=[];const risk=[];const missing=[];
  const gain=Number(z.gainPct),vol=Number(z.volumeDay),turn=Number(z.turnoverThousand);
- top.push(`週間上昇率 ${pct(gain)}：${gain>=5&&gain<=12?'必須の5〜12％を満たす':'選定条件から外れる'}。`);
+ top.push(`週間上昇率 ${pct(gain)}：${gain>=5&&gain<=12?'通常条件5〜12％を満たす':gainAllowed(s)?'緩和条件（研究用）':'選定条件から外れる'}。`);
  top.push(`金曜出来高 ${has(z.volumeDay)?num(vol)+'株':'未取得'}、売買代金${z.turnoverBasis?'（金曜安値×出来高の下限概算）':''} ${Number.isFinite(turn)?(turn/100000).toFixed(2)+'億円':'未取得'}：流動性を確認。`);
  if(has(z.ma5)&&has(z.ma25)){
   const m5=Number(z.ma5),m25=Number(z.ma25);
