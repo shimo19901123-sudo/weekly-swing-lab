@@ -47,8 +47,25 @@ def enrich_one(stock, asof, today, history_fn=None, trade_dates=None):
         return False
     if history_fn is None:
         import yfinance as yf
-        history_fn = lambda symbol: yf.Ticker(symbol).history(
-            period='2y', interval='1d', auto_adjust=False, actions=False)
+        def history_fn(symbol):
+            try:
+                frame=yf.Ticker(symbol).history(period='2y', interval='1d', auto_adjust=False, actions=False)
+            except Exception:
+                frame=None
+            if frame is not None and not frame.empty:
+                dates=normalize_dates(frame)['_date']
+                if str(dates.iloc[-1]) >= min(today,(trade_dates or week_dates(asof))[1]):
+                    return frame
+            try:
+                other=yf.download(symbol,period='2y',interval='1d',auto_adjust=False,actions=False,progress=False,threads=False)
+                if other is not None and not other.empty:
+                    if getattr(other.columns,'nlevels',1)>1:
+                        other.columns=other.columns.get_level_values(0)
+                    if frame is None or frame.empty or normalize_dates(other)['_date'].iloc[-1]>=normalize_dates(frame)['_date'].iloc[-1]:
+                        return other
+            except Exception:
+                pass
+            return frame
     df = history_fn(f'{code}.T')
     if df is None or df.empty:
         raise ValueError('OHLCV empty')
@@ -101,7 +118,7 @@ def enrich_one(stock, asof, today, history_fn=None, trade_dates=None):
             day, closing = str(last['_date']), float(last['Close'])
             if positive(closing):
                 v = round(closing, 2)
-                if stock.get('latestClose') != v or stock.get('latestCloseDate') != day:
+                if day >= (stock.get('latestCloseDate') or '') and (stock.get('latestClose') != v or stock.get('latestCloseDate') != day):
                     stock.update(latestClose=v, latestCloseDate=day)
                     changed = True
                 if day == fri and stock.get('fridayClose') != v:
