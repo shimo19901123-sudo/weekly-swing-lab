@@ -242,11 +242,17 @@ def enrich_earnings(stocks):
 
 def friday_update():
     now=datetime.now(JST)
-    if now.weekday()!=4:
-        raise RuntimeError('Friday update must run on Japan Friday')
+    expected=(now.date()-timedelta(days=(now.weekday()-4)%7)).isoformat()
     asof,stocks=parse_ranking(fetch_html(RANK_URL))
-    if asof!=now.date().isoformat():
-        raise RuntimeError(f'Stale ranking {asof}; expected {now.date()} (no overwrite)')
+    if asof!=expected:
+        raise RuntimeError(f'Stale ranking {asof}; expected {expected} (no overwrite)')
+    if DATA.exists():
+        saved=json.loads(DATA.read_text())
+        if saved.get('asOf','')>asof:
+            raise RuntimeError('Refusing to overwrite a newer ranking')
+        if saved.get('asOf')==asof:
+            print(f'[INFO] Ranking {asof} already saved; keeping existing enrichment')
+            return
     if stocks and min(s['gainPct'] for s in stocks) > 12:
         raise RuntimeError(
                     'Ranking may be incomplete: lowest visible weekly gain is above 12%. '
