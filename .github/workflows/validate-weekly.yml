@@ -1,0 +1,42 @@
+name: Weekly regression checks
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt
+      - run: python -m py_compile weekly_review.py
+      - name: Check risk and calendar
+        run: |
+          python - <<'PY'
+          from weekly_review import research_risk, trading_week_dates, review_entry
+          s={'code':'TEST','close':110,'ma25':100,'ma200':120,'ma300':130,'volumeProfile':{'support':100,'resistance':130}}
+          q=research_risk(s,115)
+          assert q['overheat8Pct'] and q['belowBothLongMA']
+          assert q['estimatedRR']==2 and q['entryRR']==1
+          assert research_risk({})['estimatedRR'] is None
+          assert trading_week_dates('2026-11-20')==('2026-11-24','2026-11-27')
+          assert trading_week_dates('2026-11-27')==('2026-11-30','2026-12-04')
+          assert review_entry(s,True,(115,120,'test'))['grossProfit100']==500
+          assert review_entry(s,True,(None,None,'test'))['grossProfit100'] is None
+          PY
+      - name: Check inline JavaScript syntax
+        run: |
+          python - <<'PY'
+          from bs4 import BeautifulSoup
+          from pathlib import Path
+          soup=BeautifulSoup(Path('index.html').read_text(encoding='utf-8'),'html.parser')
+          for i,tag in enumerate(soup.find_all('script')):
+              if not tag.get('src') and tag.get('type','') in ('','text/javascript','module'):
+                  Path(f'/tmp/swing-script-{i}.js').write_text(tag.get_text(),encoding='utf-8')
+          PY
+          for f in /tmp/swing-script-*.js; do node --check "$f" || exit 1; done
