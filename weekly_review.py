@@ -65,6 +65,16 @@ def week_dates(asof):
     return mon.isoformat(),(mon+timedelta(days=4)).isoformat()
 
 
+def trading_week_dates(asof):
+    """Resolve future snapshot boundaries using Tokyo exchange sessions."""
+    import exchange_calendars as xcals
+    mon,fri=week_dates(asof)
+    sessions=xcals.get_calendar('XTKS').sessions_in_range(mon,fri)
+    if len(sessions)==0:
+        raise ValueError('対象週に取引所営業日なし')
+    return sessions[0].date().isoformat(),sessions[-1].date().isoformat()
+
+
 def features(s):
     r,vr,c,m5,m25,m200=(val(s,k) for k in ('rsi','volumeRatio','close','ma5','ma25','ma200'))
     return {
@@ -629,6 +639,7 @@ def freeze(data, today=None, legacy=False, clock=None):
     existing=next((x for x in store['weeks'] if x['asOf']==asof),None)
     if existing:return existing
     if not legacy:
+        mon,fri=trading_week_dates(asof)
         sunday=date.fromisoformat(today)
         friday=(sunday-timedelta(days=2)).isoformat()
         if sunday.weekday()!=6 or asof!=friday:
