@@ -36,10 +36,10 @@ def normalize_dates(df):
     return df[~df['_date'].duplicated(keep='last')].sort_values('_date')
 
 
-def enrich_one(stock, asof, today, history_fn=None, trade_dates=None):
+def enrich_one(stock, asof, today, history_fn=None, trade_dates=None, relaxed=False):
     """Fill only verified OHLC dates; keep stale/missing values conspicuous."""
     code = str(stock.get('code', ''))
-    if not (5 <= float(stock.get('gainPct', -999)) <= 12
+    if not ((3 if relaxed else 5) <= float(stock.get('gainPct', -999)) <= (25 if relaxed else 12)
             and int(stock.get('volumeDay', 0)) >= 10000
             and positive(stock.get('close'))
             and float(stock.get('close')) >= 250
@@ -134,7 +134,7 @@ def main():
     today = datetime.now(JST).date().isoformat()
     trade_dates = (raw.get('tradeMonday'), raw.get('tradeFriday'))
     eligible = [s for s in raw['candidates']
-                if 5 <= float(s.get('gainPct', -999)) <= 12
+                if (3 if raw.get('gainFallbackEnabled') else 5) <= float(s.get('gainPct', -999)) <= (25 if raw.get('gainFallbackEnabled') else 12)
                 and int(s.get('volumeDay', 0)) >= 10000
                 and positive(s.get('close')) and float(s['close']) >= 250
                 and float(s.get('turnoverThousand', 0)) >= 50000]
@@ -157,7 +157,7 @@ def main():
     succeeded = changed = 0
     for stock in pool:
         try:
-            changed += int(enrich_one(stock, asof, today, trade_dates=trade_dates if all(trade_dates) else None))
+            changed += int(enrich_one(stock, asof, today, trade_dates=trade_dates if all(trade_dates) else None, relaxed=bool(raw.get('gainFallbackEnabled'))))
             succeeded += 1
         except Exception as e:
             print(f"[WARN] {stock.get('code')}: {e}", file=sys.stderr)
