@@ -189,8 +189,9 @@
       },
       "mondayOpen": 1456.0,
       "mondayOpenDate": "2026-11-24",
-      "latestClose": 1480.0,
-      "latestCloseDate": "2026-11-26"
+      "latestClose": 1487.5,
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 1487.5
     },
     {
       "code": "6315",
@@ -359,8 +360,9 @@
       },
       "mondayOpen": 2417.0,
       "mondayOpenDate": "2026-11-24",
-      "latestClose": 2120.0,
-      "latestCloseDate": "2026-11-26"
+      "latestClose": 2328.0,
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 2328.0
     },
     {
       "code": "7951",
@@ -534,8 +536,9 @@
       },
       "mondayOpen": 1407.0,
       "mondayOpenDate": "2026-11-24",
-      "latestClose": 1404.5,
-      "latestCloseDate": "2026-11-26"
+      "latestClose": 1395.0,
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 1395.0
     },
     {
       "code": "4543",
@@ -714,8 +717,9 @@
       },
       "mondayOpen": 2497.0,
       "mondayOpenDate": "2026-11-24",
-      "latestClose": 2682.5,
-      "latestCloseDate": "2026-11-26"
+      "latestClose": 2638.0,
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 2638.0
     },
     {
       "code": "3865",
@@ -894,8 +898,9 @@
       },
       "mondayOpen": 841.0,
       "mondayOpenDate": "2026-11-24",
-      "latestClose": 852.0,
-      "latestCloseDate": "2026-11-26"
+      "latestClose": 841.0,
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 841.0
     },
     {
       "code": "8022",
@@ -1043,8 +1048,9 @@
       "creditPreviousAsOf": "2026-11-13",
       "mondayOpen": 4170.0,
       "mondayOpenDate": "2026-11-24",
-      "latestClose": 4450.0,
-      "latestCloseDate": "2026-11-26"
+      "latestClose": 4395.0,
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 4395.0
     },
     {
       "code": "9843",
@@ -1192,8 +1198,9 @@
       "creditPreviousAsOf": "2026-11-13",
       "mondayOpen": 3668.0,
       "mondayOpenDate": "2026-11-24",
-      "latestClose": 3753.0,
-      "latestCloseDate": "2026-11-26"
+      "latestClose": 3694.0,
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 3694.0
     },
     {
       "code": "3042",
@@ -1342,7 +1349,8 @@
       "mondayOpen": 787.0,
       "mondayOpenDate": "2026-11-24",
       "latestClose": 628.0,
-      "latestCloseDate": "2026-11-26"
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 628.0
     },
     {
       "code": "9831",
@@ -1490,8 +1498,9 @@
       "creditPreviousAsOf": "2026-11-13",
       "mondayOpen": 806.9,
       "mondayOpenDate": "2026-11-24",
-      "latestClose": 824.0,
-      "latestCloseDate": "2026-11-26"
+      "latestClose": 811.0,
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 811.0
     },
     {
       "code": "2810",
@@ -1639,8 +1648,9 @@
       "creditPreviousAsOf": "2026-11-13",
       "mondayOpen": 4854.0,
       "mondayOpenDate": "2026-11-24",
-      "latestClose": 5053.0,
-      "latestCloseDate": "2026-11-26"
+      "latestClose": 5033.0,
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 5033.0
     },
     {
       "code": "4527",
@@ -1788,8 +1798,9 @@
       "creditPreviousAsOf": "2026-11-13",
       "mondayOpen": 2654.5,
       "mondayOpenDate": "2026-11-24",
-      "latestClose": 2909.5,
-      "latestCloseDate": "2026-11-26"
+      "latestClose": 2890.0,
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 2890.0
     },
     {
       "code": "4888",
@@ -1937,8 +1948,9 @@
       "creditPreviousAsOf": "2026-11-13",
       "mondayOpen": 399.0,
       "mondayOpenDate": "2026-11-24",
-      "latestClose": 374.0,
-      "latestCloseDate": "2026-11-26"
+      "latestClose": 416.0,
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 416.0
     },
     {
       "code": "8179",
@@ -2086,8 +2098,9 @@
       "creditPreviousAsOf": "2026-11-13",
       "mondayOpen": 1640.0,
       "mondayOpenDate": "2026-11-24",
-      "latestClose": 1689.0,
-      "latestCloseDate": "2026-11-26"
+      "latestClose": 1677.0,
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 1677.0
     },
     {
       "code": "4704",
@@ -2235,8 +2248,9 @@
       "creditPreviousAsOf": "2026-11-13",
       "mondayOpen": 7660.0,
       "mondayOpenDate": "2026-11-24",
-      "latestClose": 7581.0,
-      "latestCloseDate": "2026-11-26"
+      "latestClose": 7593.0,
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 7593.0
     },
     {
       "code": "4343",
@@ -2384,8 +2398,9 @@
       "creditPreviousAsOf": "2026-11-13",
       "mondayOpen": 3070.0,
       "mondayOpenDate": "2026-11-24",
-      "latestClose": 3320.0,
-      "latestCloseDate": "2026-11-26"
+      "latestClose": 3105.0,
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 3105.0
     },
     {
       "code": "8281",
@@ -2533,8 +2548,9 @@
       "creditPreviousAsOf": "2026-11-13",
       "mondayOpen": 1150.0,
       "mondayOpenDate": "2026-11-24",
-      "latestClose": 1154.0,
-      "latestCloseDate": "2026-11-26"
+      "latestClose": 1127.0,
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 1127.0
     },
     {
       "code": "8253",
@@ -2682,8 +2698,9 @@
       "creditPreviousAsOf": "2026-11-13",
       "mondayOpen": 4676.0,
       "mondayOpenDate": "2026-11-24",
-      "latestClose": 4708.0,
-      "latestCloseDate": "2026-11-26"
+      "latestClose": 4734.0,
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 4734.0
     },
     {
       "code": "3909",
@@ -2831,8 +2848,9 @@
       "creditPreviousAsOf": "2026-11-13",
       "mondayOpen": 682.0,
       "mondayOpenDate": "2026-11-24",
-      "latestClose": 533.0,
-      "latestCloseDate": "2026-11-26"
+      "latestClose": 534.0,
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 534.0
     },
     {
       "code": "2334",
@@ -2980,8 +2998,9 @@
       "creditPreviousAsOf": "2026-11-13",
       "mondayOpen": 487.0,
       "mondayOpenDate": "2026-11-24",
-      "latestClose": 413.0,
-      "latestCloseDate": "2026-11-26"
+      "latestClose": 451.0,
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 451.0
     },
     {
       "code": "338A",
@@ -3129,8 +3148,9 @@
       "creditPreviousAsOf": "2026-11-13",
       "mondayOpen": 3490.0,
       "mondayOpenDate": "2026-11-24",
-      "latestClose": 3640.0,
-      "latestCloseDate": "2026-11-26"
+      "latestClose": 3595.0,
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 3595.0
     },
     {
       "code": "9204",
@@ -3278,8 +3298,9 @@
       "creditPreviousAsOf": "2026-11-13",
       "mondayOpen": 530.0,
       "mondayOpenDate": "2026-11-24",
-      "latestClose": 586.0,
-      "latestCloseDate": "2026-11-26"
+      "latestClose": 569.0,
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 569.0
     },
     {
       "code": "6317",
@@ -3427,8 +3448,9 @@
       "creditPreviousAsOf": "2026-11-13",
       "mondayOpen": 2602.0,
       "mondayOpenDate": "2026-11-24",
-      "latestClose": 2648.0,
-      "latestCloseDate": "2026-11-26"
+      "latestClose": 2739.0,
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 2739.0
     },
     {
       "code": "367A",
@@ -3576,8 +3598,9 @@
       "creditPreviousAsOf": "2026-11-13",
       "mondayOpen": 3185.0,
       "mondayOpenDate": "2026-11-24",
-      "latestClose": 3290.0,
-      "latestCloseDate": "2026-11-26"
+      "latestClose": 3315.0,
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 3315.0
     },
     {
       "code": "7716",
@@ -3725,8 +3748,9 @@
       "creditPreviousAsOf": "2026-11-13",
       "mondayOpen": 1615.0,
       "mondayOpenDate": "2026-11-24",
-      "latestClose": 1670.0,
-      "latestCloseDate": "2026-11-26"
+      "latestClose": 1704.0,
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 1704.0
     },
     {
       "code": "3765",
@@ -3874,8 +3898,9 @@
       "creditPreviousAsOf": "2026-11-13",
       "mondayOpen": 2617.0,
       "mondayOpenDate": "2026-11-24",
-      "latestClose": 2610.0,
-      "latestCloseDate": "2026-11-26"
+      "latestClose": 2574.0,
+      "latestCloseDate": "2026-11-27",
+      "fridayClose": 2574.0
     },
     {
       "code": "5133",
@@ -4339,6 +4364,6 @@
       "creditPreviousAsOf": "2026-11-13"
     }
   ],
-  "quotesCheckedAt": "2026-11-28 03:05 JST",
+  "quotesCheckedAt": "2026-11-29 11:36 JST",
   "quoteSource": "Yahoo Finance via unofficial yfinance (best effort)"
 }
