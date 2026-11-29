@@ -253,17 +253,19 @@ def friday_update():
         if saved.get('asOf')==asof:
             print(f'[INFO] Ranking {asof} already saved; keeping existing enrichment')
             return
-    if stocks and min(s['gainPct'] for s in stocks) > 12:
-        raise RuntimeError(
-                    'Ranking may be incomplete: lowest visible weekly gain is above 12%. '
-                    'Cannot verify the 5-12% range; existing data preserved.'
-        )
-    eligible = [s for s in stocks if 5 <= s['gainPct'] <= 12 and s['volumeDay'] >= 10000 and s['close'] >= 250 and s['turnoverThousand'] >= 50000]
+    # User-authorized fallback bands; retain strict candidates first.
+    eligible = [s for s in stocks if 3 <= s['gainPct'] <= 25 and s['volumeDay'] >= 10000 and s['close'] >= 250 and s['turnoverThousand'] >= 50000]
+    def tier(s):
+        g=s['gainPct']
+        return next((i for i,(lo,hi) in enumerate(((5,12),(5,15),(5,20),(3,25))) if lo<=g<=hi),4)
+    eligible.sort(key=tier)
+    if not eligible:
+        raise RuntimeError('No candidates in authorized fallback bands; existing data preserved')
     for s in eligible[:40]:
         try:s.update(maybe_price_history(s['code'],asof))
         except Exception as exc:print(f"[WARN] technicals for {s['code']}: {exc}",file=sys.stderr)
     enrich_earnings(stocks)
-    out={"asOf":asof,"source":"traders.co.jp weekly ranking; Yahoo Finance charts where available", "sourceStatus":"automatic-partial","lastCheckedAt":now.strftime('%Y-%m-%d %H:%M JST'), "candidates":stocks}
+    out={"asOf":asof,"source":"traders.co.jp weekly ranking; Yahoo Finance charts where available", "sourceStatus":"automatic-partial","lastCheckedAt":now.strftime('%Y-%m-%d %H:%M JST'), "candidates":stocks,"gainFallbackEnabled":True,"rankingCoverageMinPct":min(s['gainPct'] for s in stocks)}
     assert len(out['candidates'])>=10
     if DATA.exists():
         old=json.loads(DATA.read_text())
