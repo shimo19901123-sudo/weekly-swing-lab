@@ -65,6 +65,16 @@ def week_dates(asof):
     return mon.isoformat(),(mon+timedelta(days=4)).isoformat()
 
 
+def trading_week_dates(asof):
+    """Resolve future snapshot boundaries using Tokyo exchange sessions."""
+    import exchange_calendars as xcals
+    mon,fri=week_dates(asof)
+    sessions=xcals.get_calendar('XTKS').sessions_in_range(mon,fri)
+    if len(sessions)==0:
+        raise ValueError('対象週に取引所営業日なし')
+    return sessions[0].date().isoformat(),sessions[-1].date().isoformat()
+
+
 def features(s):
     r,vr,c,m5,m25,m200=(val(s,k) for k in ('rsi','volumeRatio','close','ma5','ma25','ma200'))
     return {
@@ -559,7 +569,7 @@ def selection_rationale(s):
         dev=(c/m25-1)*100 if m25>0 else None
         if dev is not None:
             facts.append(f'25MA乖離率 {dev:+.1f}%')
-            if dev>8:risks.append('25MAからの上方乖離が大きい（8%は仮の警戒ライン）')
+            if dev>=8:risks.append('25MAからの上方乖離が大きい（8%は仮の警戒ライン）')
     else:unknown.append('短期MAまたは終値が不足')
     for value,name in ((m200,'200MA'),(m300,'300MA')):
         if c is not None and value is not None:facts.append(f'{name} {value:,.1f}円：終値は{"上" if c>=value else "下"}')
@@ -613,6 +623,7 @@ def snapshot_stock(s, learn):
         out['volumeProfile']={k:s['volumeProfile'].get(k) for k in ('method','support','resistance') if k in s['volumeProfile']}
     if isinstance(s.get('candleAnalysis'),dict):out['candleAnalysis']=s['candleAnalysis']
     out['selectionRationale']=selection_rationale(s)
+    out['researchRisk']=research_risk(s)
     return out
 
 
@@ -628,6 +639,7 @@ def freeze(data, today=None, legacy=False, clock=None):
     existing=next((x for x in store['weeks'] if x['asOf']==asof),None)
     if existing:return existing
     if not legacy:
+        mon,fri=trading_week_dates(asof)
         sunday=date.fromisoformat(today)
         friday=(sunday-timedelta(days=2)).isoformat()
         if sunday.weekday()!=6 or asof!=friday:
@@ -695,18 +707,54 @@ def freeze(data, today=None, legacy=False, clock=None):
 
 
 def yahoo_prices(code, mon, fri):
-    """Use exact Monday open, exact Friday close. No holiday or missing-day substitution."""
+    """Exact frozen session dates only; retry independent Yahoo retrieval paths."""
     import yfinance as yf
-    df=yf.Ticker(f'{code}.T').history(start=mon,end=(date.fromisoformat(fri)+timedelta(days=1)).isoformat(),interval='1d',auto_adjust=False,actions=False)
-    if df is None or df.empty:return None,None,'データ取得失敗'
-    d=(df.index.tz_convert(JST).strftime('%Y-%m-%d') if getattr(df.index,'tz',None) is not None else df.index.strftime('%Y-%m-%d'))
-    rows={str(day):row for day,(_,row) in zip(d,df.iterrows())}
-    a=rows.get(mon); b=rows.get(fri)
-    if a is None or b is None:return None,None,'月曜始値または金曜終値がない（休場・取引停止等）'
-    opening=float(a['Open']); closing=float(b['Close'])
-    if not all(math.isfinite(x) and x>0 for x in (opening,closing)):
-        return None,None,'無効な価格データ'
-    return round(opening,2),round(closing,2),'Yahoo Finance via yfinance / unofficial'
+    end=(date.fromisoformat(fri)+timedelta(days=1)).isoformat()
+    errors=[]
+    for method in ('history','download'):
+        try:
+            if method=='history':
+                df=yf.Ticker(f'{code}.T').history(start=mon,end=end,interval='1d',auto_adjust=False,actions=False)
+            else:
+                df=yf.download(f'{code}.T',start=mon,end=end,interval='1d',auto_adjust=False,actions=False,progress=False,threads=False)
+            if df is None or df.empty:
+                errors.append(method+': empty')
+                continue
+            if getattr(df.columns,'nlevels',1)>1:
+                df.columns=df.columns.get_level_values(0)
+            d=(df.index.tz_convert(JST).strftime('%Y-%m-%d') if getattr(df.index,'tz',None) is not None else df.index.strftime('%Y-%m-%d'))
+            rows={str(day):row for day,(_,row) in zip(d,df.iterrows())}
+            a,b=rows.get(mon),rows.get(fri)
+            if a is None or b is None:
+                errors.append(method+': exact session missing')
+                continue
+            opening,closing=float(a['Open']),float(b['Close'])
+            if not all(math.isfinite(x) and x>0 for x in (opening,closing)):
+                errors.append(method+': invalid price')
+                continue
+            return round(opening,2),round(closing,2),f'Yahoo Finance via yfinance {method} / unofficial'
+        except Exception as e:
+            errors.append(method+': '+type(e).__name__)
+    return None,None,'価格未取得: '+'; '.join(errors)
+
+
+def research_risk(s, opening=None):
+    c,m25,m200,m300=(val(s,k) for k in ('close','ma25','ma200','ma300'))
+    p=s.get('volumeProfile') or {}
+    sup,res=val(p,'support'),val(p,'resistance')
+    dev=(c/m25-1)*100 if c is not None and m25 is not None and m25>0 else None
+    def rr(price):
+        return round((res-price)/(price-sup),2) if price is not None and sup is not None and res is not None and 0<sup<price<res else None
+    gap=(opening/c-1)*100 if opening is not None and c is not None and c>0 else None
+    width=(c-sup)/c*100 if c is not None and sup is not None and 0<sup<c else None
+    return {'ma25DeviationPct':round(dev,2) if dev is not None else None,
+            'overheat8Pct':dev>=8 if dev is not None else None,
+            'belowBothLongMA':c<m200 and c<m300 if None not in (c,m200,m300) else None,
+            'estimatedRR':rr(c),'entryRR':rr(opening),
+            'entryGapPct':round(gap,2) if gap is not None else None,
+            'supportDistancePct':round(width,2) if width is not None else None,
+            'narrowSupportWarning':width<1 if width is not None else None,
+            'researchOnly':True}
 
 
 def review_entry(s, picked, prices):
@@ -732,6 +780,7 @@ def review_entry(s, picked, prices):
             'source':source,'selectionBaseScore':s.get('baseScore'),
             'selectionDecisionScore':s.get('decisionScore'),'features':f,
             'selectionRsi':s.get('rsi'),'selectionVolumeRatio':s.get('volumeRatio'),
+            'researchRisk':research_risk(s,a) if valid else research_risk(s),
             'reviewPoints':notes,'selectionRationale':s.get('selectionRationale'),
              'candleAnalysis':s.get('candleAnalysis'),
              'weekendRisk':s.get('weekendRisk')}
@@ -756,6 +805,10 @@ def build_report(snapshot, price_fn=yahoo_prices, generated=None):
     if known:
         lowv=sum(x.get('features',{}).get('volume_expansion') is False for x in known)
         observations.append(f'評価可能{len(known)}件中、選定時の出来高倍率1.5未満は{lowv}件。利益との関係を複数週で比較。')
+    for key,label in [('overheat8Pct','25MA乖離8%以上'),('belowBothLongMA','200/300MA下'),('narrowSupportWarning','支持帯距離1%未満')]:
+        for group,name in ((winners,'利益'),(losses,'損失')):
+            observed=[x['researchRisk'][key] for x in group if x.get('researchRisk',{}).get(key) is not None]
+            observations.append(f'{label}：{name}群 {sum(observed)}/{len(observed)}件（群全体{len(group)}件、研究用）' if observed else f'{label}：{name}群 未検証')
     missing=len(picks)-len(known)
     if missing:observations.append(f'{missing}件は設定した週初始値または金曜終値が取得できず、損益集計から除外。')
     observations.append('次回はMA配列・信用買残増減・決算予定・業種強弱を選定時点で記録し、損益との関連を検証する。')
@@ -803,6 +856,11 @@ def md_report(report):
     for p in r['picks']:
         lines.append(f'### {p["name"]}（{p["code"]}）')
         lines.extend('- '+item for item in p['reviewPoints'])
+        risk=p.get('researchRisk') or {}
+        if risk:
+            for key,label in [('ma25DeviationPct','25MA乖離率(%)'),('entryGapPct','寄付ギャップ(%)'),('estimatedRR','事前仮RR'),('entryRR','寄付仮RR'),('supportDistancePct','支持帯距離(%)')]:
+                value=risk.get(key)
+                lines.append(f'- {label}: {value if value is not None else "未検証"}（研究用）')
     lines.extend(['','## 今週の観測と次回の確認事項']+['- '+x for x in r.get('lessons',[])]+['','## 今後の検証','- 週間上昇率5〜12％・金曜出来高1万株以上・決算跨ぎ回避は固定。',
                   '- 上昇銘柄と下落銘柄の選定時RSI・出来高倍率・MA配列を比較。',
                   '- 取引条件を変える前に複数週で再現性を検証。','']+['- '+n for n in r['notes']])

@@ -1125,6 +1125,17 @@ async function selectReview(asof){
  if(!reviewDetails[asof]){const d=await fetchJsonOr('./reports/'+asof+'.json',null);if(d?.asOf===asof)reviewDetails[asof]=d;else reviewFailed[asof]=true}
  renderReview(asof)
 }
+function researchRiskHtml(r){
+ const q=r.researchRisk;
+ if(!q)return '<p class="note">追加リスク指標：未保存</p>';
+ const fmt=(v,suffix='')=>typeof v==='number'&&Number.isFinite(v)?esc(v.toFixed(2)+suffix):'未検証';
+ const warnings=[];
+ if(q.overheat8Pct===true)warnings.push('25MA乖離8%以上');
+ if(q.belowBothLongMA===true)warnings.push('200MA・300MAより下');
+ if(q.narrowSupportWarning===true)warnings.push('支持帯距離1%未満');
+ if(typeof q.entryRR==='number'&&q.entryRR<2)warnings.push('寄付仮RR2未満');
+ return '<div class="reviewpoints"><b>追加リスク評価（研究用・点数変更なし）</b><p>25MA乖離 '+fmt(q.ma25DeviationPct,'%')+' ／ 寄付ギャップ '+fmt(q.entryGapPct,'%')+'</p><p>事前仮RR '+fmt(q.estimatedRR)+' ／ 寄付仮RR '+fmt(q.entryRR)+'</p><p>支持帯距離 '+fmt(q.supportDistancePct,'%')+'</p><p class="negative">'+esc(warnings.join(' ／ ')||'該当警戒なし（未検証項目は別途確認）')+'</p></div>';
+}
 function renderReview(preferred){
  const opts=reviewList.map(r=>`<option value="${esc(r.asOf)}" ${r.asOf===preferred?'selected':''}>${esc(r.tradeFriday||r.asOf)}（基準 ${esc(r.asOf)}）</option>`);
  const select=$('reviewSelect');const previous=preferred||select.value;
@@ -1146,7 +1157,7 @@ function renderReview(preferred){
  <div class="box"><span class="k">金曜終値</span><strong>${r.fridayClose===null?'未取得':num(r.fridayClose)+'円'}</strong></div>
  <div class="box"><span class="k">100株損益</span><strong class="${r.grossProfit100===null?'':r.grossProfit100>=0?'positive':'negative'}">${r.grossProfit100===null?'--':yen(r.grossProfit100)}</strong></div></div>
  <div class="chips"><span class="chip">騰落 ${r.returnPct===null?'--':pct(r.returnPct)}</span><span class="chip">選定時RSI ${r.selectionRsi??'未確認'}</span><span class="chip">出来高倍率 ${r.selectionVolumeRatio??'未確認'}</span></div>
- <div class="reviewpoints">${r.candleAnalysis?.status==='observed'?'<p>・事前固定の酒田足型：'+esc((r.candleAnalysis.patterns||[]).map(x=>x.name).join('、')||'対象57分類に一致なし')+'（'+esc(r.candleAnalysis.context||'位置不明')+'）</p>':''}${r.selectionRationale?'<details class="thesis"><summary>選定当時に固定した根拠</summary><div class="thesisbody">'+[['選定時の事実',r.selectionRationale.facts],['選定時の警戒事項',r.selectionRationale.riskHypotheses],['未確認項目',r.selectionRationale.unverified]].map(([h,items])=>'<div class="thesisgrp"><h3>'+esc(h)+'</h3>'+(items||[]).map(t=>'<p>・'+esc(t)+'</p>').join('')+'</div>').join('')+'</div></details>':''}${(r.reviewPoints||[]).map(t=>`<p>・${esc(t)}</p>`).join('')}</div></article>`).join('');
+ ${researchRiskHtml(r)}<div class="reviewpoints">${r.candleAnalysis?.status==='observed'?'<p>・事前固定の酒田足型：'+esc((r.candleAnalysis.patterns||[]).map(x=>x.name).join('、')||'対象57分類に一致なし')+'（'+esc(r.candleAnalysis.context||'位置不明')+'）</p>':''}${r.selectionRationale?'<details class="thesis"><summary>選定当時に固定した根拠</summary><div class="thesisbody">'+[['選定時の事実',r.selectionRationale.facts],['選定時の警戒事項',r.selectionRationale.riskHypotheses],['未確認項目',r.selectionRationale.unverified]].map(([h,items])=>'<div class="thesisgrp"><h3>'+esc(h)+'</h3>'+(items||[]).map(t=>'<p>・'+esc(t)+'</p>').join('')+'</div>').join('')+'</div></details>':''}${(r.reviewPoints||[]).map(t=>`<p>・${esc(t)}</p>`).join('')}</div></article>`).join('');
  $('reviewHistory').innerHTML=reviewList.length?reviewList.map(r=>`<div class="reviewrow" style="display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap"><div><b>${esc(r.tradeFriday||r.asOf)}終了</b><div class="note">${r.selectionMode==='pretrade_locked'?'事前固定':'遡及参考・学習対象外'} / ${r.completeCount}／${r.expectedCount}件の結果</div></div><div style="text-align:right"><b class="${r.grossProfit100Total===null?'':r.grossProfit100Total>=0?'positive':'negative'}">${r.grossProfit100Total===null?'未確定':yen(r.grossProfit100Total)}</b><div class="note">勝率 ${r.winRatePct===null?'--':Number(r.winRatePct).toFixed(1)+'%'}</div></div><button class="btn" data-review-week="${esc(r.asOf)}">詳細</button></div>`).join(''):'<div class="empty">最初のレビューは金曜日の市場終了後に記録されるで。</div>';
  const l=learningState;
  $('learningStatus').textContent=l?`学習状況：${l.status==='active'?'検証済み補助スコアを適用中':'データ蓄積・検証中'} / 事前固定で完了 ${l.totalCompleteWeeks||0}週 / 基準 ${l.minimumWeeks||16}週`:'学習状況：未取得（選定条件は現行のまま）';
