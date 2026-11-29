@@ -3,7 +3,7 @@
   "asOf": "2026-11-20",
   "tradeMonday": "2026-11-24",
   "tradeFriday": "2026-11-27",
-  "generatedAt": "2026-11-28 05:00 JST",
+  "generatedAt": "2026-11-29 11:38 JST",
   "selectionMode": "pretrade_locked",
   "learningEligible": false,
   "lockedCodes": [
@@ -14,25 +14,25 @@
     "3865"
   ],
   "expectedCount": 5,
-  "completeCount": 0,
-  "complete": false,
-  "winners": 0,
-  "losers": 0,
-  "winRatePct": null,
-  "grossProfit100Total": null,
-  "capitalEvaluated": null,
-  "portfolioReturnPct": null,
+  "completeCount": 5,
+  "complete": true,
+  "winners": 2,
+  "losers": 2,
+  "winRatePct": 40.0,
+  "grossProfit100Total": 7150,
+  "capitalEvaluated": 861800,
+  "portfolioReturnPct": 0.83,
   "picks": [
     {
       "code": "8086",
       "name": "ニプロ",
       "picked": true,
-      "mondayOpen": null,
-      "fridayClose": null,
-      "grossProfit100": null,
-      "returnPct": null,
-      "status": "未確定",
-      "source": "無効な価格データ",
+      "mondayOpen": 1456.0,
+      "fridayClose": 1487.5,
+      "grossProfit100": 3150,
+      "returnPct": 2.16,
+      "status": "勝ち",
+      "source": "Yahoo Finance via yfinance history / unofficial",
       "selectionBaseScore": 94,
       "selectionDecisionScore": 94,
       "features": {
@@ -44,10 +44,22 @@
       },
       "selectionRsi": 57.9,
       "selectionVolumeRatio": 1.07,
+      "researchRisk": {
+        "ma25DeviationPct": 5.17,
+        "overheat8Pct": false,
+        "belowBothLongMA": true,
+        "estimatedRR": 1.11,
+        "entryRR": 1.12,
+        "entryGapPct": -0.03,
+        "supportDistancePct": 7.61,
+        "narrowSupportWarning": false,
+        "researchOnly": true
+      },
       "reviewPoints": [
         "選定時出来高倍率1.5未満：勢いの継続を検証",
         "決算日未確認：発表の有無を再確認",
-        "事前の仮RRと週次実績を比較。価格帯別出来高は推計であり約定値を意味しない"
+        "事前の仮RRと週次実績を比較。価格帯別出来高は推計であり約定値を意味しない",
+        "利益：偶然の可能性もあり同一条件の再現を確認"
       ],
       "selectionRationale": {
         "facts": [
@@ -127,12 +139,12 @@
       "code": "6315",
       "name": "TOWA",
       "picked": true,
-      "mondayOpen": null,
-      "fridayClose": null,
-      "grossProfit100": null,
-      "returnPct": null,
-      "status": "未確定",
-      "source": "無効な価格データ",
+      "mondayOpen": 2417.0,
+      "fridayClose": 2328.0,
+      "grossProfit100": -8900,
+      "returnPct": -3.68,
+      "status": "負け",
+      "source": "Yahoo Finance via yfinance history / unofficial",
       "selectionBaseScore": 92,
       "selectionDecisionScore": 92,
       "features": {
@@ -144,9 +156,21 @@
       },
       "selectionRsi": 55.7,
       "selectionVolumeRatio": 1.89,
+      "researchRisk": {
+        "ma25DeviationPct": 10.58,
+        "overheat8Pct": true,
+        "belowBothLongMA": true,
+        "estimatedRR": 2.01,
+        "entryRR": 0.79,
+        "entryGapPct": 2.76,
+        "supportDistancePct": 4.05,
+        "narrowSupportWarning": false,
+        "researchOnly": true
+      },
       "reviewPoints": [
         "決算日未確認：発表の有無を再確認",
-        "事前の仮RRと週次実績を比較。価格帯別出来高は推計であり約定値を意味しない"
+        "事前の仮RRと週次実績を比較。価格帯別出来高は推計であり約定値を意味しない",
+        "損失：要因を事後断定せず、チャート・需給と照合する"
       ],
       "selectionRationale": {
         "facts": [
@@ -206,12 +230,12 @@
       "code": "7951",
       "name": "ヤマハ",
       "picked": true,
-      "mondayOpen": null,
-      "fridayClose": null,
-      "grossProfit100": null,
-      "returnPct": null,
-      "status": "未確定",
-      "source": "無効な価格データ",
+      "mondayOpen": 1407.0,
+      "fridayClose": 1395.0,
+      "grossProfit100": -1200,
+      "returnPct": -0.85,
+      "status": "負け",
+      "source": "Yahoo Finance via yfinance history / unofficial",
       "selectionBaseScore": 92,
       "selectionDecisionScore": 92,
       "features": {
@@ -223,8 +247,20 @@
       },
       "selectionRsi": 65.8,
       "selectionVolumeRatio": 1.51,
+      "researchRisk": {
+        "ma25DeviationPct": 8.65,
+        "overheat8Pct": true,
+        "belowBothLongMA": false,
+        "estimatedRR": null,
+        "entryRR": null,
+        "entryGapPct": 1.92,
+        "supportDistancePct": 11.05,
+        "narrowSupportWarning": false,
+        "researchOnly": true
+      },
       "reviewPoints": [
-        "決算日未確認：発表の有無を再確認"
+        "決算日未確認：発表の有無を再確認",
+        "損失：要因を事後断定せず、チャート・需給と照合する"
       ],
       "selectionRationale": {
         "facts": [
@@ -290,12 +326,12 @@
       "code": "4543",
       "name": "テルモ",
       "picked": true,
-      "mondayOpen": null,
-      "fridayClose": null,
-      "grossProfit100": null,
-      "returnPct": null,
-      "status": "未確定",
-      "source": "無効な価格データ",
+      "mondayOpen": 2497.0,
+      "fridayClose": 2638.0,
+      "grossProfit100": 14100,
+      "returnPct": 5.65,
+      "status": "勝ち",
+      "source": "Yahoo Finance via yfinance history / unofficial",
       "selectionBaseScore": 87,
       "selectionDecisionScore": 87,
       "features": {
@@ -307,9 +343,21 @@
       },
       "selectionRsi": 56.2,
       "selectionVolumeRatio": 1.0,
+      "researchRisk": {
+        "ma25DeviationPct": 3.77,
+        "overheat8Pct": false,
+        "belowBothLongMA": false,
+        "estimatedRR": null,
+        "entryRR": null,
+        "entryGapPct": -1.96,
+        "supportDistancePct": 10.8,
+        "narrowSupportWarning": false,
+        "researchOnly": true
+      },
       "reviewPoints": [
         "選定時出来高倍率1.5未満：勢いの継続を検証",
-        "決算日未確認：発表の有無を再確認"
+        "決算日未確認：発表の有無を再確認",
+        "利益：偶然の可能性もあり同一条件の再現を確認"
       ],
       "selectionRationale": {
         "facts": [
@@ -381,12 +429,12 @@
       "code": "3865",
       "name": "北越コーポレーション",
       "picked": true,
-      "mondayOpen": null,
-      "fridayClose": null,
-      "grossProfit100": null,
-      "returnPct": null,
-      "status": "未確定",
-      "source": "無効な価格データ",
+      "mondayOpen": 841.0,
+      "fridayClose": 841.0,
+      "grossProfit100": 0,
+      "returnPct": 0.0,
+      "status": "引分",
+      "source": "Yahoo Finance via yfinance history / unofficial",
       "selectionBaseScore": 87,
       "selectionDecisionScore": 87,
       "features": {
@@ -398,6 +446,17 @@
       },
       "selectionRsi": 51.9,
       "selectionVolumeRatio": 1.01,
+      "researchRisk": {
+        "ma25DeviationPct": 1.64,
+        "overheat8Pct": false,
+        "belowBothLongMA": true,
+        "estimatedRR": 40.25,
+        "entryRR": null,
+        "entryGapPct": -1.06,
+        "supportDistancePct": 0.17,
+        "narrowSupportWarning": true,
+        "researchOnly": true
+      },
       "reviewPoints": [
         "選定時出来高倍率1.5未満：勢いの継続を検証",
         "決算日未確認：発表の有無を再確認",
@@ -475,12 +534,12 @@
       "code": "8086",
       "name": "ニプロ",
       "picked": true,
-      "mondayOpen": null,
-      "fridayClose": null,
-      "grossProfit100": null,
-      "returnPct": null,
-      "status": "未確定",
-      "source": "無効な価格データ",
+      "mondayOpen": 1456.0,
+      "fridayClose": 1487.5,
+      "grossProfit100": 3150,
+      "returnPct": 2.16,
+      "status": "勝ち",
+      "source": "Yahoo Finance via yfinance history / unofficial",
       "selectionBaseScore": 94,
       "selectionDecisionScore": 94,
       "features": {
@@ -492,10 +551,22 @@
       },
       "selectionRsi": 57.9,
       "selectionVolumeRatio": 1.07,
+      "researchRisk": {
+        "ma25DeviationPct": 5.17,
+        "overheat8Pct": false,
+        "belowBothLongMA": true,
+        "estimatedRR": 1.11,
+        "entryRR": 1.12,
+        "entryGapPct": -0.03,
+        "supportDistancePct": 7.61,
+        "narrowSupportWarning": false,
+        "researchOnly": true
+      },
       "reviewPoints": [
         "選定時出来高倍率1.5未満：勢いの継続を検証",
         "決算日未確認：発表の有無を再確認",
-        "事前の仮RRと週次実績を比較。価格帯別出来高は推計であり約定値を意味しない"
+        "事前の仮RRと週次実績を比較。価格帯別出来高は推計であり約定値を意味しない",
+        "利益：偶然の可能性もあり同一条件の再現を確認"
       ],
       "selectionRationale": {
         "facts": [
@@ -575,12 +646,12 @@
       "code": "6315",
       "name": "TOWA",
       "picked": true,
-      "mondayOpen": null,
-      "fridayClose": null,
-      "grossProfit100": null,
-      "returnPct": null,
-      "status": "未確定",
-      "source": "無効な価格データ",
+      "mondayOpen": 2417.0,
+      "fridayClose": 2328.0,
+      "grossProfit100": -8900,
+      "returnPct": -3.68,
+      "status": "負け",
+      "source": "Yahoo Finance via yfinance history / unofficial",
       "selectionBaseScore": 92,
       "selectionDecisionScore": 92,
       "features": {
@@ -592,9 +663,21 @@
       },
       "selectionRsi": 55.7,
       "selectionVolumeRatio": 1.89,
+      "researchRisk": {
+        "ma25DeviationPct": 10.58,
+        "overheat8Pct": true,
+        "belowBothLongMA": true,
+        "estimatedRR": 2.01,
+        "entryRR": 0.79,
+        "entryGapPct": 2.76,
+        "supportDistancePct": 4.05,
+        "narrowSupportWarning": false,
+        "researchOnly": true
+      },
       "reviewPoints": [
         "決算日未確認：発表の有無を再確認",
-        "事前の仮RRと週次実績を比較。価格帯別出来高は推計であり約定値を意味しない"
+        "事前の仮RRと週次実績を比較。価格帯別出来高は推計であり約定値を意味しない",
+        "損失：要因を事後断定せず、チャート・需給と照合する"
       ],
       "selectionRationale": {
         "facts": [
@@ -654,12 +737,12 @@
       "code": "7951",
       "name": "ヤマハ",
       "picked": true,
-      "mondayOpen": null,
-      "fridayClose": null,
-      "grossProfit100": null,
-      "returnPct": null,
-      "status": "未確定",
-      "source": "無効な価格データ",
+      "mondayOpen": 1407.0,
+      "fridayClose": 1395.0,
+      "grossProfit100": -1200,
+      "returnPct": -0.85,
+      "status": "負け",
+      "source": "Yahoo Finance via yfinance history / unofficial",
       "selectionBaseScore": 92,
       "selectionDecisionScore": 92,
       "features": {
@@ -671,8 +754,20 @@
       },
       "selectionRsi": 65.8,
       "selectionVolumeRatio": 1.51,
+      "researchRisk": {
+        "ma25DeviationPct": 8.65,
+        "overheat8Pct": true,
+        "belowBothLongMA": false,
+        "estimatedRR": null,
+        "entryRR": null,
+        "entryGapPct": 1.92,
+        "supportDistancePct": 11.05,
+        "narrowSupportWarning": false,
+        "researchOnly": true
+      },
       "reviewPoints": [
-        "決算日未確認：発表の有無を再確認"
+        "決算日未確認：発表の有無を再確認",
+        "損失：要因を事後断定せず、チャート・需給と照合する"
       ],
       "selectionRationale": {
         "facts": [
@@ -738,12 +833,12 @@
       "code": "4543",
       "name": "テルモ",
       "picked": true,
-      "mondayOpen": null,
-      "fridayClose": null,
-      "grossProfit100": null,
-      "returnPct": null,
-      "status": "未確定",
-      "source": "無効な価格データ",
+      "mondayOpen": 2497.0,
+      "fridayClose": 2638.0,
+      "grossProfit100": 14100,
+      "returnPct": 5.65,
+      "status": "勝ち",
+      "source": "Yahoo Finance via yfinance history / unofficial",
       "selectionBaseScore": 87,
       "selectionDecisionScore": 87,
       "features": {
@@ -755,9 +850,21 @@
       },
       "selectionRsi": 56.2,
       "selectionVolumeRatio": 1.0,
+      "researchRisk": {
+        "ma25DeviationPct": 3.77,
+        "overheat8Pct": false,
+        "belowBothLongMA": false,
+        "estimatedRR": null,
+        "entryRR": null,
+        "entryGapPct": -1.96,
+        "supportDistancePct": 10.8,
+        "narrowSupportWarning": false,
+        "researchOnly": true
+      },
       "reviewPoints": [
         "選定時出来高倍率1.5未満：勢いの継続を検証",
-        "決算日未確認：発表の有無を再確認"
+        "決算日未確認：発表の有無を再確認",
+        "利益：偶然の可能性もあり同一条件の再現を確認"
       ],
       "selectionRationale": {
         "facts": [
@@ -829,12 +936,12 @@
       "code": "3865",
       "name": "北越コーポレーション",
       "picked": true,
-      "mondayOpen": null,
-      "fridayClose": null,
-      "grossProfit100": null,
-      "returnPct": null,
-      "status": "未確定",
-      "source": "無効な価格データ",
+      "mondayOpen": 841.0,
+      "fridayClose": 841.0,
+      "grossProfit100": 0,
+      "returnPct": 0.0,
+      "status": "引分",
+      "source": "Yahoo Finance via yfinance history / unofficial",
       "selectionBaseScore": 87,
       "selectionDecisionScore": 87,
       "features": {
@@ -846,6 +953,17 @@
       },
       "selectionRsi": 51.9,
       "selectionVolumeRatio": 1.01,
+      "researchRisk": {
+        "ma25DeviationPct": 1.64,
+        "overheat8Pct": false,
+        "belowBothLongMA": true,
+        "estimatedRR": 40.25,
+        "entryRR": null,
+        "entryGapPct": -1.06,
+        "supportDistancePct": 0.17,
+        "narrowSupportWarning": true,
+        "researchOnly": true
+      },
       "reviewPoints": [
         "選定時出来高倍率1.5未満：勢いの継続を検証",
         "決算日未確認：発表の有無を再確認",
@@ -919,7 +1037,15 @@
     }
   ],
   "lessons": [
-    "5件は設定した週初始値または金曜終値が取得できず、損益集計から除外。",
+    "評価可能5件中、利益2件・損失2件（仮想100株）。",
+    "損失2件のうち選定時RSI70超は0件。過熱の影響は別週でも検証する。",
+    "評価可能5件中、選定時の出来高倍率1.5未満は3件。利益との関係を複数週で比較。",
+    "25MA乖離8%以上：利益群 0/2件（群全体2件、研究用）",
+    "25MA乖離8%以上：損失群 2/2件（群全体2件、研究用）",
+    "200/300MA下：利益群 1/2件（群全体2件、研究用）",
+    "200/300MA下：損失群 1/2件（群全体2件、研究用）",
+    "支持帯距離1%未満：利益群 0/2件（群全体2件、研究用）",
+    "支持帯距離1%未満：損失群 0/2件（群全体2件、研究用）",
     "次回はMA配列・信用買残増減・決算予定・業種強弱を選定時点で記録し、損益との関連を検証する。",
     "観測結果は原因の証明ではなく、条件変更は複数週の時系列検証が必要。"
   ],
