@@ -794,6 +794,10 @@ def build_report(snapshot, price_fn=yahoo_prices, generated=None):
     if known:
         lowv=sum(x.get('features',{}).get('volume_expansion') is False for x in known)
         observations.append(f'評価可能{len(known)}件中、選定時の出来高倍率1.5未満は{lowv}件。利益との関係を複数週で比較。')
+    for key,label in [('overheat8Pct','25MA乖離8%以上'),('belowBothLongMA','200/300MA下'),('narrowSupportWarning','支持帯距離1%未満')]:
+        for group,name in ((winners,'利益'),(losses,'損失')):
+            observed=[x['researchRisk'][key] for x in group if x.get('researchRisk',{}).get(key) is not None]
+            observations.append(f'{label}：{name}群 {sum(observed)}/{len(observed)}件（群全体{len(group)}件、研究用）' if observed else f'{label}：{name}群 未検証')
     missing=len(picks)-len(known)
     if missing:observations.append(f'{missing}件は設定した週初始値または金曜終値が取得できず、損益集計から除外。')
     observations.append('次回はMA配列・信用買残増減・決算予定・業種強弱を選定時点で記録し、損益との関連を検証する。')
@@ -841,6 +845,11 @@ def md_report(report):
     for p in r['picks']:
         lines.append(f'### {p["name"]}（{p["code"]}）')
         lines.extend('- '+item for item in p['reviewPoints'])
+        risk=p.get('researchRisk') or {}
+        if risk:
+            for key,label in [('ma25DeviationPct','25MA乖離率(%)'),('entryGapPct','寄付ギャップ(%)'),('estimatedRR','事前仮RR'),('entryRR','寄付仮RR'),('supportDistancePct','支持帯距離(%)')]:
+                value=risk.get(key)
+                lines.append(f'- {label}: {value if value is not None else "未検証"}（研究用）')
     lines.extend(['','## 今週の観測と次回の確認事項']+['- '+x for x in r.get('lessons',[])]+['','## 今後の検証','- 週間上昇率5〜12％・金曜出来高1万株以上・決算跨ぎ回避は固定。',
                   '- 上昇銘柄と下落銘柄の選定時RSI・出来高倍率・MA配列を比較。',
                   '- 取引条件を変える前に複数週で再現性を検証。','']+['- '+n for n in r['notes']])
