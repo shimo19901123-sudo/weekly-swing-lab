@@ -8,7 +8,7 @@ from __future__ import annotations
 import json
 import math
 import sys
-from datetime import datetime
+from datetime import datetime, time, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -36,7 +36,7 @@ def normalize_dates(df):
     return df[~df['_date'].duplicated(keep='last')].sort_values('_date')
 
 
-def enrich_one(stock, asof, today, history_fn=None, trade_dates=None, relaxed=False):
+def enrich_one(stock, asof, today, history_fn=None, trade_dates=None, relaxed=False, completed_through=None):
     """Fill only verified OHLC dates; keep stale/missing values conspicuous."""
     code = str(stock.get('code', ''))
     if not ((3 if relaxed else 5) <= float(stock.get('gainPct', -999)) <= (25 if relaxed else 12)
@@ -113,8 +113,9 @@ def enrich_one(stock, asof, today, history_fn=None, trade_dates=None, relaxed=Fa
                 if stock.get('mondayOpen') != v or stock.get('mondayOpenDate') != mon:
                     stock.update(mondayOpen=v, mondayOpenDate=mon)
                     changed = True
-        if not week.empty:
-            last = week.iloc[-1]
+        completed_week = week if completed_through is None else week.loc[week['_date'] <= completed_through]
+        if not completed_week.empty:
+            last = completed_week.iloc[-1]
             day, closing = str(last['_date']), float(last['Close'])
             if positive(closing):
                 v = round(closing, 2)
@@ -131,7 +132,9 @@ def main():
     raw = json.loads(DATA.read_text(encoding='utf-8'))
     asof = str(raw['asOf'])
     datetime.fromisoformat(asof)
-    today = datetime.now(JST).date().isoformat()
+    now = datetime.now(JST)
+    today = now.date().isoformat()
+    completed_through = today if now.time() >= time(15, 30) else (now.date() - timedelta(days=1)).isoformat()
     trade_dates = (raw.get('tradeMonday'), raw.get('tradeFriday'))
     eligible = [s for s in raw['candidates']
                 if (3 if raw.get('gainFallbackEnabled') else 5) <= float(s.get('gainPct', -999)) <= (25 if raw.get('gainFallbackEnabled') else 12)
@@ -157,7 +160,7 @@ def main():
     succeeded = changed = 0
     for stock in pool:
         try:
-            changed += int(enrich_one(stock, asof, today, trade_dates=trade_dates if all(trade_dates) else None, relaxed=bool(raw.get('gainFallbackEnabled'))))
+            changed += int(enrich_one(stock, asof, today, trade_dates=trade_dates if all(trade_dates) else None, relaxed=bool(raw.get('gainFallbackEnabled')), completed_through=completed_through))
             succeeded += 1
         except Exception as e:
             print(f"[WARN] {stock.get('code')}: {e}", file=sys.stderr)
