@@ -15,6 +15,10 @@ on:
           - review
           - x
   schedule:
+    # UTC 00:15 = JST 09:15, weekdays, opening quote refresh
+    - cron: '15 0 * * 1-5'
+    # UTC 06:45 = JST 15:45, weekdays, closing quote refresh
+    - cron: '45 6 * * 1-5'
     # UTC 08:10 = JST 17:10, weekdays, after market close
     - cron: '10 8 * * 1-5'
     # UTC 11:20 = JST 20:20, Fridays, after ranking publication
@@ -57,7 +61,7 @@ jobs:
         if: (github.event_name == 'schedule' && github.event.schedule == '20 11 * * 5') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'friday')
         run: python update_data.py --mode friday
       - name: Update prices MA RSI volume profile
-        if: (github.event_name == 'schedule' && github.event.schedule == '10 8 * * 1-5') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'daily') || (steps.friday_rank.outcome == 'success')
+        if: (github.event_name == 'schedule' && (github.event.schedule == '10 8 * * 1-5' || github.event.schedule == '15 0 * * 1-5' || github.event.schedule == '45 6 * * 1-5')) || (github.event_name == 'workflow_dispatch' && inputs.mode == 'daily') || (steps.friday_rank.outcome == 'success')
         run: python daily_prices.py
       - name: Collect publicly visible weekend headlines (not official IR confirmation)
         if: (github.event_name == 'schedule' && github.event.schedule == '45 11 * * 0') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'sunday')
