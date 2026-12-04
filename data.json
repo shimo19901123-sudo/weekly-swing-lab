@@ -2,7 +2,7 @@
   "asOf": "2026-11-27",
   "source": "traders.co.jp weekly ranking; Yahoo Finance charts where available",
   "sourceStatus": "automatic-partial",
-  "lastCheckedAt": "2026-11-29 11:52 JST",
+  "lastCheckedAt": "2026-12-04 16:10 JST",
   "candidates": [
     {
       "code": "6727",
@@ -11,7 +11,9 @@
       "gainPct": 52.63,
       "turnoverThousand": 10940966,
       "volumeDay": 10893700,
-      "market": "P"
+      "market": "P",
+      "mondayOpen": 1016.0,
+      "fridayClose": 1014.0
     },
     {
       "code": "4598",
@@ -20,7 +22,9 @@
       "gainPct": 50.0,
       "turnoverThousand": 5432139,
       "volumeDay": 59382700,
-      "market": "G"
+      "market": "G",
+      "mondayOpen": 95.0,
+      "fridayClose": 103.0
     },
     {
       "code": "6190",
@@ -29,7 +33,9 @@
       "gainPct": 45.21,
       "turnoverThousand": 1535997,
       "volumeDay": 4492400,
-      "market": "G"
+      "market": "G",
+      "mondayOpen": 317.0,
+      "fridayClose": 281.0
     },
     {
       "code": "6085",
@@ -38,7 +44,9 @@
       "gainPct": 38.64,
       "turnoverThousand": 1103070,
       "volumeDay": 20692200,
-      "market": "G"
+      "market": "G",
+      "mondayOpen": 57.0,
+      "fridayClose": 47.0
     },
     {
       "code": "4422",
@@ -49,7 +57,9 @@
       "volumeDay": 5391200,
       "market": "G",
       "earnings": "2026-12-10",
-      "earningsSource": "Traders-web earnings calendar (partial listing); confirm company IR"
+      "earningsSource": "Traders-web earnings calendar (partial listing); confirm company IR",
+      "mondayOpen": 750.0,
+      "fridayClose": 679.0
     },
     {
       "code": "7376",
@@ -58,7 +68,9 @@
       "gainPct": 32.66,
       "turnoverThousand": 454782,
       "volumeDay": 1072700,
-      "market": "G"
+      "market": "G",
+      "mondayOpen": 443.0,
+      "fridayClose": 377.0
     },
     {
       "code": "9235",
@@ -69,7 +81,9 @@
       "volumeDay": 1628700,
       "market": "G",
       "earnings": "2026-12-14",
-      "earningsSource": "Traders-web earnings calendar (partial listing); confirm company IR"
+      "earningsSource": "Traders-web earnings calendar (partial listing); confirm company IR",
+      "mondayOpen": 281.0,
+      "fridayClose": 272.0
     },
     {
       "code": "3070",
@@ -80,7 +94,9 @@
       "volumeDay": 11115500,
       "market": "G",
       "earnings": "2026-12-15",
-      "earningsSource": "Traders-web earnings calendar (partial listing); confirm company IR"
+      "earningsSource": "Traders-web earnings calendar (partial listing); confirm company IR",
+      "mondayOpen": 43.0,
+      "fridayClose": 41.0
     },
     {
       "code": "281A",
@@ -89,7 +105,9 @@
       "gainPct": 30.61,
       "turnoverThousand": 567984,
       "volumeDay": 1931600,
-      "market": "G"
+      "market": "G",
+      "mondayOpen": 344.0,
+      "fridayClose": 400.0
     },
     {
       "code": "4563",
@@ -98,7 +116,9 @@
       "gainPct": 29.17,
       "turnoverThousand": 637668,
       "volumeDay": 22414500,
-      "market": "G"
+      "market": "G",
+      "mondayOpen": 31.0,
+      "fridayClose": 31.0
     },
     {
       "code": "6787",
@@ -107,7 +127,9 @@
       "gainPct": 28.24,
       "turnoverThousand": 87176902,
       "volumeDay": 10013800,
-      "market": "P"
+      "market": "P",
+      "mondayOpen": 10300.0,
+      "fridayClose": 10820.0
     },
     {
       "code": "4565",
@@ -116,7 +138,9 @@
       "gainPct": 28.19,
       "turnoverThousand": 22511822,
       "volumeDay": 11922600,
-      "market": "P"
+      "market": "P",
+      "mondayOpen": 2060.0,
+      "fridayClose": 2183.0
     },
     {
       "code": "9240",
@@ -127,7 +151,9 @@
       "volumeDay": 546600,
       "market": "G",
       "earnings": "2026-12-14",
-      "earningsSource": "Traders-web earnings calendar (partial listing); confirm company IR"
+      "earningsSource": "Traders-web earnings calendar (partial listing); confirm company IR",
+      "mondayOpen": 426.0,
+      "fridayClose": 417.0
     },
     {
       "code": "4883",
@@ -136,7 +162,9 @@
       "gainPct": 25.0,
       "turnoverThousand": 554109,
       "volumeDay": 16405800,
-      "market": "G"
+      "market": "G",
+      "mondayOpen": 37.0,
+      "fridayClose": 43.0
     },
     {
       "code": "5255",
@@ -145,7 +173,9 @@
       "gainPct": 25.0,
       "turnoverThousand": 1814713,
       "volumeDay": 30452400,
-      "market": "G"
+      "market": "G",
+      "mondayOpen": 57.0,
+      "fridayClose": 56.0
     },
     {
       "code": "3133",
@@ -154,7 +184,9 @@
       "gainPct": 23.81,
       "turnoverThousand": 152731,
       "volumeDay": 6122400,
-      "market": "G"
+      "market": "G",
+      "mondayOpen": 26.0,
+      "fridayClose": 31.0
     },
     {
       "code": "4588",
@@ -297,8 +329,9 @@
       },
       "mondayOpen": 8800.0,
       "mondayOpenDate": "2026-11-30",
-      "latestClose": 10750.0,
-      "latestCloseDate": "2026-12-03"
+      "latestClose": 10040.0,
+      "latestCloseDate": "2026-12-04",
+      "fridayClose": 10040.0
     },
     {
       "code": "4120",
@@ -441,8 +474,9 @@
       },
       "mondayOpen": 3110.0,
       "mondayOpenDate": "2026-11-30",
-      "latestClose": 3450.0,
-      "latestCloseDate": "2026-12-03"
+      "latestClose": 3380.0,
+      "latestCloseDate": "2026-12-04",
+      "fridayClose": 3380.0
     },
     {
       "code": "4582",
@@ -451,7 +485,9 @@
       "gainPct": 23.19,
       "turnoverThousand": 5366658,
       "volumeDay": 66722800,
-      "market": "G"
+      "market": "G",
+      "mondayOpen": 90.0,
+      "fridayClose": 91.0
     },
     {
       "code": "656A",
@@ -463,8 +499,9 @@
       "market": "G",
       "mondayOpen": 1449.0,
       "mondayOpenDate": "2026-11-30",
-      "latestClose": 1172.0,
-      "latestCloseDate": "2026-12-03"
+      "latestClose": 1045.0,
+      "latestCloseDate": "2026-12-04",
+      "fridayClose": 1045.0
     },
     {
       "code": "9238",
@@ -473,7 +510,9 @@
       "gainPct": 22.36,
       "turnoverThousand": 26735,
       "volumeDay": 101800,
-      "market": "G"
+      "market": "G",
+      "mondayOpen": 285.0,
+      "fridayClose": 339.0
     },
     {
       "code": "6620",
@@ -616,8 +655,9 @@
       },
       "mondayOpen": 670.0,
       "mondayOpenDate": "2026-11-30",
-      "latestClose": 690.0,
-      "latestCloseDate": "2026-12-03"
+      "latestClose": 672.0,
+      "latestCloseDate": "2026-12-04",
+      "fridayClose": 672.0
     },
     {
       "code": "4572",
@@ -761,7 +801,8 @@
       "mondayOpen": 350.0,
       "mondayOpenDate": "2026-11-30",
       "latestClose": 335.0,
-      "latestCloseDate": "2026-12-03"
+      "latestCloseDate": "2026-12-04",
+      "fridayClose": 335.0
     },
     {
       "code": "520A",
@@ -901,8 +942,9 @@
       },
       "mondayOpen": 383.0,
       "mondayOpenDate": "2026-11-30",
-      "latestClose": 379.0,
-      "latestCloseDate": "2026-12-03"
+      "latestClose": 384.0,
+      "latestCloseDate": "2026-12-04",
+      "fridayClose": 384.0
     },
     {
       "code": "4258",
@@ -1045,8 +1087,9 @@
       },
       "mondayOpen": 6300.0,
       "mondayOpenDate": "2026-11-30",
-      "latestClose": 6710.0,
-      "latestCloseDate": "2026-12-03"
+      "latestClose": 7180.0,
+      "latestCloseDate": "2026-12-04",
+      "fridayClose": 7180.0
     },
     {
       "code": "4591",
@@ -1055,7 +1098,9 @@
       "gainPct": 20.0,
       "turnoverThousand": 136655,
       "volumeDay": 2507300,
-      "market": "G"
+      "market": "G",
+      "mondayOpen": 60.0,
+      "fridayClose": 57.0
     },
     {
       "code": "4875",
@@ -1064,7 +1109,9 @@
       "gainPct": 20.0,
       "turnoverThousand": 187853,
       "volumeDay": 744500,
-      "market": "S"
+      "market": "S",
+      "mondayOpen": 246.0,
+      "fridayClose": 258.0
     },
     {
       "code": "3997",
@@ -1207,8 +1254,9 @@
       },
       "mondayOpen": 380.0,
       "mondayOpenDate": "2026-11-30",
-      "latestClose": 394.0,
-      "latestCloseDate": "2026-12-03"
+      "latestClose": 398.0,
+      "latestCloseDate": "2026-12-04",
+      "fridayClose": 398.0
     },
     {
       "code": "4475",
@@ -1351,8 +1399,9 @@
       },
       "mondayOpen": 2788.0,
       "mondayOpenDate": "2026-11-30",
-      "latestClose": 2979.0,
-      "latestCloseDate": "2026-12-03"
+      "latestClose": 3015.0,
+      "latestCloseDate": "2026-12-04",
+      "fridayClose": 3015.0
     },
     {
       "code": "4437",
@@ -1361,7 +1410,9 @@
       "gainPct": 19.42,
       "turnoverThousand": 8947,
       "volumeDay": 15300,
-      "market": "G"
+      "market": "G",
+      "mondayOpen": 594.0,
+      "fridayClose": 560.0
     },
     {
       "code": "3192",
@@ -1370,7 +1421,9 @@
       "gainPct": 19.32,
       "turnoverThousand": 41247,
       "volumeDay": 205700,
-      "market": "S"
+      "market": "S",
+      "mondayOpen": 210.0,
+      "fridayClose": 181.0
     },
     {
       "code": "3237",
@@ -1379,7 +1432,9 @@
       "gainPct": 19.23,
       "turnoverThousand": 3332143,
       "volumeDay": 49238300,
-      "market": "G"
+      "market": "G",
+      "mondayOpen": 66.0,
+      "fridayClose": 60.0
     },
     {
       "code": "8237",
@@ -1522,8 +1577,9 @@
       },
       "mondayOpen": 2995.0,
       "mondayOpenDate": "2026-11-30",
-      "latestClose": 2831.0,
-      "latestCloseDate": "2026-12-03"
+      "latestClose": 2791.0,
+      "latestCloseDate": "2026-12-04",
+      "fridayClose": 2791.0
     },
     {
       "code": "2370",
@@ -1532,7 +1588,9 @@
       "gainPct": 18.75,
       "turnoverThousand": 109560,
       "volumeDay": 6545700,
-      "market": "G"
+      "market": "G",
+      "mondayOpen": 19.0,
+      "fridayClose": 15.0
     },
     {
       "code": "4593",
@@ -1541,7 +1599,9 @@
       "gainPct": 18.69,
       "turnoverThousand": 1369526,
       "volumeDay": 6153700,
-      "market": "G"
+      "market": "G",
+      "mondayOpen": 239.0,
+      "fridayClose": 231.0
     },
     {
       "code": "6081",
@@ -1562,8 +1622,9 @@
       "market": "G",
       "mondayOpen": 780.0,
       "mondayOpenDate": "2026-11-30",
-      "latestClose": 655.0,
-      "latestCloseDate": "2026-12-03"
+      "latestClose": 608.0,
+      "latestCloseDate": "2026-12-04",
+      "fridayClose": 608.0
     },
     {
       "code": "3321",
@@ -1708,8 +1769,9 @@
       "earningsSource": "Traders-web earnings calendar (partial listing); confirm company IR",
       "mondayOpen": 1772.0,
       "mondayOpenDate": "2026-11-30",
-      "latestClose": 1789.0,
-      "latestCloseDate": "2026-12-03"
+      "latestClose": 1772.0,
+      "latestCloseDate": "2026-12-04",
+      "fridayClose": 1772.0
     },
     {
       "code": "3905",
@@ -1852,8 +1914,9 @@
       },
       "mondayOpen": 763.0,
       "mondayOpenDate": "2026-11-30",
-      "latestClose": 999.0,
-      "latestCloseDate": "2026-12-03"
+      "latestClose": 906.0,
+      "latestCloseDate": "2026-12-04",
+      "fridayClose": 906.0
     },
     {
       "code": "6573",
@@ -2018,8 +2081,9 @@
       },
       "mondayOpen": 2839.0,
       "mondayOpenDate": "2026-11-30",
-      "latestClose": 3050.0,
-      "latestCloseDate": "2026-12-03"
+      "latestClose": 2995.0,
+      "latestCloseDate": "2026-12-04",
+      "fridayClose": 2995.0
     },
     {
       "code": "6492",
@@ -2162,8 +2226,9 @@
       },
       "mondayOpen": 9100.0,
       "mondayOpenDate": "2026-11-30",
-      "latestClose": 10120.0,
-      "latestCloseDate": "2026-12-03"
+      "latestClose": 9040.0,
+      "latestCloseDate": "2026-12-04",
+      "fridayClose": 9040.0
     },
     {
       "code": "485A",
@@ -2306,8 +2371,9 @@
       "earningsSource": "Traders-web earnings calendar (partial listing); confirm company IR",
       "mondayOpen": 1800.0,
       "mondayOpenDate": "2026-11-30",
-      "latestClose": 1790.0,
-      "latestCloseDate": "2026-12-03"
+      "latestClose": 1714.0,
+      "latestCloseDate": "2026-12-04",
+      "fridayClose": 1714.0
     },
     {
       "code": "558A",
@@ -2447,8 +2513,9 @@
       },
       "mondayOpen": 7000.0,
       "mondayOpenDate": "2026-11-30",
-      "latestClose": 6450.0,
-      "latestCloseDate": "2026-12-03"
+      "latestClose": 6080.0,
+      "latestCloseDate": "2026-12-04",
+      "fridayClose": 6080.0
     },
     {
       "code": "1980",
@@ -2591,8 +2658,9 @@
       },
       "mondayOpen": 3450.0,
       "mondayOpenDate": "2026-11-30",
-      "latestClose": 3685.0,
-      "latestCloseDate": "2026-12-03"
+      "latestClose": 3600.0,
+      "latestCloseDate": "2026-12-04",
+      "fridayClose": 3600.0
     },
     {
       "code": "3529",
@@ -2735,8 +2803,9 @@
       },
       "mondayOpen": 1007.0,
       "mondayOpenDate": "2026-11-30",
-      "latestClose": 992.0,
-      "latestCloseDate": "2026-12-03"
+      "latestClose": 983.0,
+      "latestCloseDate": "2026-12-04",
+      "fridayClose": 983.0
     },
     {
       "code": "4579",
@@ -2879,8 +2948,9 @@
       },
       "mondayOpen": 854.0,
       "mondayOpenDate": "2026-11-30",
-      "latestClose": 916.0,
-      "latestCloseDate": "2026-12-03"
+      "latestClose": 844.0,
+      "latestCloseDate": "2026-12-04",
+      "fridayClose": 844.0
     },
     {
       "code": "6941",
@@ -3023,8 +3093,9 @@
       },
       "mondayOpen": 7450.0,
       "mondayOpenDate": "2026-11-30",
-      "latestClose": 7840.0,
-      "latestCloseDate": "2026-12-03"
+      "latestClose": 7240.0,
+      "latestCloseDate": "2026-12-04",
+      "fridayClose": 7240.0
     },
     {
       "code": "7806",
@@ -3167,12 +3238,13 @@
       },
       "mondayOpen": 7190.0,
       "mondayOpenDate": "2026-11-30",
-      "latestClose": 6520.0,
-      "latestCloseDate": "2026-12-03"
+      "latestClose": 5910.0,
+      "latestCloseDate": "2026-12-04",
+      "fridayClose": 5910.0
     }
   ],
   "gainFallbackEnabled": true,
   "rankingCoverageMinPct": 16.72,
-  "quotesCheckedAt": "2026-12-03 17:19 JST",
+  "quotesCheckedAt": "2026-12-04 16:10 JST",
   "quoteSource": "Yahoo Finance via unofficial yfinance (best effort)"
 }
