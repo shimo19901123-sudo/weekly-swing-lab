@@ -1,5 +1,3255 @@
 [
   {
+    "asOf": "2026-11-27",
+    "source": "traders.co.jp weekly ranking; Yahoo Finance charts where available",
+    "sourceStatus": "automatic-partial",
+    "lastCheckedAt": "2026-12-04 16:10 JST",
+    "candidates": [
+      {
+        "code": "6727",
+        "name": "ワコム",
+        "close": 1015.0,
+        "gainPct": 52.63,
+        "turnoverThousand": 10940966,
+        "volumeDay": 10893700,
+        "market": "P",
+        "mondayOpen": 1016.0,
+        "fridayClose": 1014.0
+      },
+      {
+        "code": "4598",
+        "name": "ＤＥＬＴＡ－Ｐ",
+        "close": 90.0,
+        "gainPct": 50.0,
+        "turnoverThousand": 5432139,
+        "volumeDay": 59382700,
+        "market": "G",
+        "mondayOpen": 95.0,
+        "fridayClose": 103.0
+      },
+      {
+        "code": "6190",
+        "name": "ＰＸＢ",
+        "close": 318.0,
+        "gainPct": 45.21,
+        "turnoverThousand": 1535997,
+        "volumeDay": 4492400,
+        "market": "G",
+        "mondayOpen": 317.0,
+        "fridayClose": 281.0
+      },
+      {
+        "code": "6085",
+        "name": "アーキテクツＳＪ",
+        "close": 61.0,
+        "gainPct": 38.64,
+        "turnoverThousand": 1103070,
+        "volumeDay": 20692200,
+        "market": "G",
+        "mondayOpen": 57.0,
+        "fridayClose": 47.0
+      },
+      {
+        "code": "4422",
+        "name": "ＶＡＬＵＥＮＥＸ",
+        "close": 685.0,
+        "gainPct": 32.75,
+        "turnoverThousand": 3714387,
+        "volumeDay": 5391200,
+        "market": "G",
+        "earnings": "2026-12-10",
+        "earningsSource": "Traders-web earnings calendar (partial listing); confirm company IR",
+        "mondayOpen": 750.0,
+        "fridayClose": 679.0
+      },
+      {
+        "code": "7376",
+        "name": "ＢＣＣ",
+        "close": 459.0,
+        "gainPct": 32.66,
+        "turnoverThousand": 454782,
+        "volumeDay": 1072700,
+        "market": "G",
+        "mondayOpen": 443.0,
+        "fridayClose": 377.0
+      },
+      {
+        "code": "9235",
+        "name": "売れるネＧ",
+        "close": 285.0,
+        "gainPct": 31.94,
+        "turnoverThousand": 459398,
+        "volumeDay": 1628700,
+        "market": "G",
+        "earnings": "2026-12-14",
+        "earningsSource": "Traders-web earnings calendar (partial listing); confirm company IR",
+        "mondayOpen": 281.0,
+        "fridayClose": 272.0
+      },
+      {
+        "code": "3070",
+        "name": "ジェリービー",
+        "close": 42.0,
+        "gainPct": 31.25,
+        "turnoverThousand": 456790,
+        "volumeDay": 11115500,
+        "market": "G",
+        "earnings": "2026-12-15",
+        "earningsSource": "Traders-web earnings calendar (partial listing); confirm company IR",
+        "mondayOpen": 43.0,
+        "fridayClose": 41.0
+      },
+      {
+        "code": "281A",
+        "name": "インフォメティス",
+        "close": 320.0,
+        "gainPct": 30.61,
+        "turnoverThousand": 567984,
+        "volumeDay": 1931600,
+        "market": "G",
+        "mondayOpen": 344.0,
+        "fridayClose": 400.0
+      },
+      {
+        "code": "4563",
+        "name": "アンジェス",
+        "close": 31.0,
+        "gainPct": 29.17,
+        "turnoverThousand": 637668,
+        "volumeDay": 22414500,
+        "market": "G",
+        "mondayOpen": 31.0,
+        "fridayClose": 31.0
+      },
+      {
+        "code": "6787",
+        "name": "メイコー",
+        "close": 9900.0,
+        "gainPct": 28.24,
+        "turnoverThousand": 87176902,
+        "volumeDay": 10013800,
+        "market": "P",
+        "mondayOpen": 10300.0,
+        "fridayClose": 10820.0
+      },
+      {
+        "code": "4565",
+        "name": "ネクセラファーマ",
+        "close": 2051.0,
+        "gainPct": 28.19,
+        "turnoverThousand": 22511822,
+        "volumeDay": 11922600,
+        "market": "P",
+        "mondayOpen": 2060.0,
+        "fridayClose": 2183.0
+      },
+      {
+        "code": "9240",
+        "name": "デリバリコン",
+        "close": 430.0,
+        "gainPct": 27.22,
+        "turnoverThousand": 226349,
+        "volumeDay": 546600,
+        "market": "G",
+        "earnings": "2026-12-14",
+        "earningsSource": "Traders-web earnings calendar (partial listing); confirm company IR",
+        "mondayOpen": 426.0,
+        "fridayClose": 417.0
+      },
+      {
+        "code": "4883",
+        "name": "モダリス",
+        "close": 35.0,
+        "gainPct": 25.0,
+        "turnoverThousand": 554109,
+        "volumeDay": 16405800,
+        "market": "G",
+        "mondayOpen": 37.0,
+        "fridayClose": 43.0
+      },
+      {
+        "code": "5255",
+        "name": "モンスターラボ",
+        "close": 55.0,
+        "gainPct": 25.0,
+        "turnoverThousand": 1814713,
+        "volumeDay": 30452400,
+        "market": "G",
+        "mondayOpen": 57.0,
+        "fridayClose": 56.0
+      },
+      {
+        "code": "3133",
+        "name": "海 帆",
+        "close": 26.0,
+        "gainPct": 23.81,
+        "turnoverThousand": 152731,
+        "volumeDay": 6122400,
+        "market": "G",
+        "mondayOpen": 26.0,
+        "fridayClose": 31.0
+      },
+      {
+        "code": "4588",
+        "name": "オンコリス",
+        "close": 8580.0,
+        "gainPct": 23.63,
+        "turnoverThousand": 43694866,
+        "volumeDay": 5507700,
+        "market": "G",
+        "rsi": 63.5,
+        "volumeRatio": 1.15,
+        "volumeAvg20": 1792675,
+        "priceAsOf": "2026-11-27",
+        "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+        "ma5": 7720.0,
+        "ma25": 7453.2,
+        "ma75": 5786.35,
+        "ma100": 4984.44,
+        "ma200": 3786.95,
+        "ma250": 3282.01,
+        "ma300": 2855.43,
+        "volumeProfile": {
+          "method": "daily-high-low-uniform-estimate",
+          "periodBars": 120,
+          "poc": 2717.73,
+          "support": 2717.73,
+          "resistance": null,
+          "bins": [
+            {
+              "low": 2280.0,
+              "high": 2571.82,
+              "volume": 17210941
+            },
+            {
+              "low": 2571.82,
+              "high": 2863.64,
+              "volume": 23278234
+            },
+            {
+              "low": 2863.64,
+              "high": 3155.45,
+              "volume": 5136353
+            },
+            {
+              "low": 3155.45,
+              "high": 3447.27,
+              "volume": 5186416
+            },
+            {
+              "low": 3447.27,
+              "high": 3739.09,
+              "volume": 6710435
+            },
+            {
+              "low": 3739.09,
+              "high": 4030.91,
+              "volume": 4689468
+            },
+            {
+              "low": 4030.91,
+              "high": 4322.73,
+              "volume": 5923853
+            },
+            {
+              "low": 4322.73,
+              "high": 4614.55,
+              "volume": 3367709
+            },
+            {
+              "low": 4614.55,
+              "high": 4906.36,
+              "volume": 3204442
+            },
+            {
+              "low": 4906.36,
+              "high": 5198.18,
+              "volume": 3778469
+            },
+            {
+              "low": 5198.18,
+              "high": 5490.0,
+              "volume": 4933537
+            },
+            {
+              "low": 5490.0,
+              "high": 5781.82,
+              "volume": 9807516
+            },
+            {
+              "low": 5781.82,
+              "high": 6073.64,
+              "volume": 11448175
+            },
+            {
+              "low": 6073.64,
+              "high": 6365.45,
+              "volume": 11391185
+            },
+            {
+              "low": 6365.45,
+              "high": 6657.27,
+              "volume": 8842278
+            },
+            {
+              "low": 6657.27,
+              "high": 6949.09,
+              "volume": 5517969
+            },
+            {
+              "low": 6949.09,
+              "high": 7240.91,
+              "volume": 4688633
+            },
+            {
+              "low": 7240.91,
+              "high": 7532.73,
+              "volume": 7506336
+            },
+            {
+              "low": 7532.73,
+              "high": 7824.55,
+              "volume": 9739113
+            },
+            {
+              "low": 7824.55,
+              "high": 8116.36,
+              "volume": 8823278
+            },
+            {
+              "low": 8116.36,
+              "high": 8408.18,
+              "volume": 4409004
+            },
+            {
+              "low": 8408.18,
+              "high": 8700.0,
+              "volume": 1885354
+            }
+          ]
+        },
+        "mondayOpen": 8800.0,
+        "mondayOpenDate": "2026-11-30",
+        "latestClose": 10040.0,
+        "latestCloseDate": "2026-12-04",
+        "fridayClose": 10040.0
+      },
+      {
+        "code": "4120",
+        "name": "スガイ化",
+        "close": 3180.0,
+        "gainPct": 23.21,
+        "turnoverThousand": 280605,
+        "volumeDay": 99500,
+        "market": "S",
+        "rsi": 69.8,
+        "volumeRatio": 7.07,
+        "volumeAvg20": 5435,
+        "priceAsOf": "2026-11-27",
+        "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+        "ma5": 2792.0,
+        "ma25": 2788.36,
+        "ma75": 2937.0,
+        "ma100": 2978.8,
+        "ma200": 2680.0,
+        "ma250": 2600.01,
+        "ma300": 2537.19,
+        "volumeProfile": {
+          "method": "daily-high-low-uniform-estimate",
+          "periodBars": 120,
+          "poc": 2958.52,
+          "support": 2958.52,
+          "resistance": null,
+          "bins": [
+            {
+              "low": 2450.0,
+              "high": 2490.68,
+              "volume": 1690
+            },
+            {
+              "low": 2490.68,
+              "high": 2531.36,
+              "volume": 6721
+            },
+            {
+              "low": 2531.36,
+              "high": 2572.05,
+              "volume": 1812
+            },
+            {
+              "low": 2572.05,
+              "high": 2612.73,
+              "volume": 2619
+            },
+            {
+              "low": 2612.73,
+              "high": 2653.41,
+              "volume": 11432
+            },
+            {
+              "low": 2653.41,
+              "high": 2694.09,
+              "volume": 15009
+            },
+            {
+              "low": 2694.09,
+              "high": 2734.77,
+              "volume": 14909
+            },
+            {
+              "low": 2734.77,
+              "high": 2775.45,
+              "volume": 16477
+            },
+            {
+              "low": 2775.45,
+              "high": 2816.14,
+              "volume": 11122
+            },
+            {
+              "low": 2816.14,
+              "high": 2856.82,
+              "volume": 11200
+            },
+            {
+              "low": 2856.82,
+              "high": 2897.5,
+              "volume": 14423
+            },
+            {
+              "low": 2897.5,
+              "high": 2938.18,
+              "volume": 17315
+            },
+            {
+              "low": 2938.18,
+              "high": 2978.86,
+              "volume": 18264
+            },
+            {
+              "low": 2978.86,
+              "high": 3019.55,
+              "volume": 12761
+            },
+            {
+              "low": 3019.55,
+              "high": 3060.23,
+              "volume": 15947
+            },
+            {
+              "low": 3060.23,
+              "high": 3100.91,
+              "volume": 16188
+            },
+            {
+              "low": 3100.91,
+              "high": 3141.59,
+              "volume": 13904
+            },
+            {
+              "low": 3141.59,
+              "high": 3182.27,
+              "volume": 13049
+            },
+            {
+              "low": 3182.27,
+              "high": 3222.95,
+              "volume": 4748
+            },
+            {
+              "low": 3222.95,
+              "high": 3263.64,
+              "volume": 1969
+            },
+            {
+              "low": 3263.64,
+              "high": 3304.32,
+              "volume": 879
+            },
+            {
+              "low": 3304.32,
+              "high": 3345.0,
+              "volume": 662
+            }
+          ]
+        },
+        "mondayOpen": 3110.0,
+        "mondayOpenDate": "2026-11-30",
+        "latestClose": 3380.0,
+        "latestCloseDate": "2026-12-04",
+        "fridayClose": 3380.0
+      },
+      {
+        "code": "4582",
+        "name": "シンバイオ",
+        "close": 85.0,
+        "gainPct": 23.19,
+        "turnoverThousand": 5366658,
+        "volumeDay": 66722800,
+        "market": "G",
+        "mondayOpen": 90.0,
+        "fridayClose": 91.0
+      },
+      {
+        "code": "656A",
+        "name": "オルガナイズ",
+        "close": 1365.0,
+        "gainPct": 22.42,
+        "turnoverThousand": 1708148,
+        "volumeDay": 1358600,
+        "market": "G",
+        "mondayOpen": 1449.0,
+        "mondayOpenDate": "2026-11-30",
+        "latestClose": 1045.0,
+        "latestCloseDate": "2026-12-04",
+        "fridayClose": 1045.0
+      },
+      {
+        "code": "9238",
+        "name": "バリューＣ",
+        "close": 301.0,
+        "gainPct": 22.36,
+        "turnoverThousand": 26735,
+        "volumeDay": 101800,
+        "market": "G",
+        "mondayOpen": 285.0,
+        "fridayClose": 339.0
+      },
+      {
+        "code": "6620",
+        "name": "宮越ＨＤ",
+        "close": 660.0,
+        "gainPct": 21.1,
+        "turnoverThousand": 462333,
+        "volumeDay": 748700,
+        "market": "P",
+        "rsi": 61.4,
+        "volumeRatio": 0.77,
+        "volumeAvg20": 115590,
+        "priceAsOf": "2026-11-27",
+        "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+        "ma5": 617.2,
+        "ma25": 591.96,
+        "ma75": 646.12,
+        "ma100": 662.64,
+        "ma200": 679.24,
+        "ma250": 714.06,
+        "ma300": 751.9,
+        "volumeProfile": {
+          "method": "daily-high-low-uniform-estimate",
+          "periodBars": 120,
+          "poc": 667.43,
+          "support": 618.07,
+          "resistance": 667.43,
+          "bins": [
+            {
+              "low": 507.0,
+              "high": 531.68,
+              "volume": 268037
+            },
+            {
+              "low": 531.68,
+              "high": 556.36,
+              "volume": 335587
+            },
+            {
+              "low": 556.36,
+              "high": 581.05,
+              "volume": 514870
+            },
+            {
+              "low": 581.05,
+              "high": 605.73,
+              "volume": 804108
+            },
+            {
+              "low": 605.73,
+              "high": 630.41,
+              "volume": 1599490
+            },
+            {
+              "low": 630.41,
+              "high": 655.09,
+              "volume": 1306230
+            },
+            {
+              "low": 655.09,
+              "high": 679.77,
+              "volume": 1760495
+            },
+            {
+              "low": 679.77,
+              "high": 704.45,
+              "volume": 1517847
+            },
+            {
+              "low": 704.45,
+              "high": 729.14,
+              "volume": 907211
+            },
+            {
+              "low": 729.14,
+              "high": 753.82,
+              "volume": 676102
+            },
+            {
+              "low": 753.82,
+              "high": 778.5,
+              "volume": 522352
+            },
+            {
+              "low": 778.5,
+              "high": 803.18,
+              "volume": 651862
+            },
+            {
+              "low": 803.18,
+              "high": 827.86,
+              "volume": 824561
+            },
+            {
+              "low": 827.86,
+              "high": 852.55,
+              "volume": 733723
+            },
+            {
+              "low": 852.55,
+              "high": 877.23,
+              "volume": 831678
+            },
+            {
+              "low": 877.23,
+              "high": 901.91,
+              "volume": 769701
+            },
+            {
+              "low": 901.91,
+              "high": 926.59,
+              "volume": 434495
+            },
+            {
+              "low": 926.59,
+              "high": 951.27,
+              "volume": 347388
+            },
+            {
+              "low": 951.27,
+              "high": 975.95,
+              "volume": 347388
+            },
+            {
+              "low": 975.95,
+              "high": 1000.64,
+              "volume": 347388
+            },
+            {
+              "low": 1000.64,
+              "high": 1025.32,
+              "volume": 237178
+            },
+            {
+              "low": 1025.32,
+              "high": 1050.0,
+              "volume": 169808
+            }
+          ]
+        },
+        "mondayOpen": 670.0,
+        "mondayOpenDate": "2026-11-30",
+        "latestClose": 672.0,
+        "latestCloseDate": "2026-12-04",
+        "fridayClose": 672.0
+      },
+      {
+        "code": "4572",
+        "name": "カルナバイオ",
+        "close": 351.0,
+        "gainPct": 20.62,
+        "turnoverThousand": 274314,
+        "volumeDay": 864700,
+        "market": "G",
+        "rsi": 54.4,
+        "volumeRatio": 0.68,
+        "volumeAvg20": 236985,
+        "priceAsOf": "2026-11-27",
+        "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+        "ma5": 318.0,
+        "ma25": 336.16,
+        "ma75": 376.76,
+        "ma100": 363.32,
+        "ma200": 368.0,
+        "ma250": 363.55,
+        "ma300": 338.69,
+        "volumeProfile": {
+          "method": "daily-high-low-uniform-estimate",
+          "periodBars": 120,
+          "poc": 335.43,
+          "support": 335.43,
+          "resistance": 352.8,
+          "bins": [
+            {
+              "low": 279.0,
+              "high": 287.68,
+              "volume": 140364
+            },
+            {
+              "low": 287.68,
+              "high": 296.36,
+              "volume": 556876
+            },
+            {
+              "low": 296.36,
+              "high": 305.05,
+              "volume": 1162030
+            },
+            {
+              "low": 305.05,
+              "high": 313.73,
+              "volume": 1387989
+            },
+            {
+              "low": 313.73,
+              "high": 322.41,
+              "volume": 1580391
+            },
+            {
+              "low": 322.41,
+              "high": 331.09,
+              "volume": 1453215
+            },
+            {
+              "low": 331.09,
+              "high": 339.77,
+              "volume": 1793100
+            },
+            {
+              "low": 339.77,
+              "high": 348.45,
+              "volume": 1656058
+            },
+            {
+              "low": 348.45,
+              "high": 357.14,
+              "volume": 1647794
+            },
+            {
+              "low": 357.14,
+              "high": 365.82,
+              "volume": 1595701
+            },
+            {
+              "low": 365.82,
+              "high": 374.5,
+              "volume": 1506365
+            },
+            {
+              "low": 374.5,
+              "high": 383.18,
+              "volume": 1107772
+            },
+            {
+              "low": 383.18,
+              "high": 391.86,
+              "volume": 612953
+            },
+            {
+              "low": 391.86,
+              "high": 400.55,
+              "volume": 596450
+            },
+            {
+              "low": 400.55,
+              "high": 409.23,
+              "volume": 862254
+            },
+            {
+              "low": 409.23,
+              "high": 417.91,
+              "volume": 986258
+            },
+            {
+              "low": 417.91,
+              "high": 426.59,
+              "volume": 735323
+            },
+            {
+              "low": 426.59,
+              "high": 435.27,
+              "volume": 663163
+            },
+            {
+              "low": 435.27,
+              "high": 443.95,
+              "volume": 447815
+            },
+            {
+              "low": 443.95,
+              "high": 452.64,
+              "volume": 511635
+            },
+            {
+              "low": 452.64,
+              "high": 461.32,
+              "volume": 366781
+            },
+            {
+              "low": 461.32,
+              "high": 470.0,
+              "volume": 99914
+            }
+          ]
+        },
+        "mondayOpen": 350.0,
+        "mondayOpenDate": "2026-11-30",
+        "latestClose": 335.0,
+        "latestCloseDate": "2026-12-04",
+        "fridayClose": 335.0
+      },
+      {
+        "code": "520A",
+        "name": "ジェイファーマ",
+        "close": 382.0,
+        "gainPct": 20.5,
+        "turnoverThousand": 87212,
+        "volumeDay": 247000,
+        "market": "G",
+        "rsi": 54.6,
+        "volumeRatio": 0.58,
+        "volumeAvg20": 86955,
+        "priceAsOf": "2026-11-27",
+        "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+        "ma5": 351.0,
+        "ma25": 372.64,
+        "ma75": 369.55,
+        "ma100": 348.49,
+        "volumeProfile": {
+          "method": "daily-high-low-uniform-estimate",
+          "periodBars": 120,
+          "poc": 422.5,
+          "support": 344.5,
+          "resistance": 422.5,
+          "bins": [
+            {
+              "low": 260.0,
+              "high": 273.0,
+              "volume": 417302
+            },
+            {
+              "low": 273.0,
+              "high": 286.0,
+              "volume": 1032128
+            },
+            {
+              "low": 286.0,
+              "high": 299.0,
+              "volume": 1126412
+            },
+            {
+              "low": 299.0,
+              "high": 312.0,
+              "volume": 607857
+            },
+            {
+              "low": 312.0,
+              "high": 325.0,
+              "volume": 559066
+            },
+            {
+              "low": 325.0,
+              "high": 338.0,
+              "volume": 1050095
+            },
+            {
+              "low": 338.0,
+              "high": 351.0,
+              "volume": 1508960
+            },
+            {
+              "low": 351.0,
+              "high": 364.0,
+              "volume": 1107619
+            },
+            {
+              "low": 364.0,
+              "high": 377.0,
+              "volume": 1260541
+            },
+            {
+              "low": 377.0,
+              "high": 390.0,
+              "volume": 1525201
+            },
+            {
+              "low": 390.0,
+              "high": 403.0,
+              "volume": 2129326
+            },
+            {
+              "low": 403.0,
+              "high": 416.0,
+              "volume": 1906768
+            },
+            {
+              "low": 416.0,
+              "high": 429.0,
+              "volume": 2132460
+            },
+            {
+              "low": 429.0,
+              "high": 442.0,
+              "volume": 1855398
+            },
+            {
+              "low": 442.0,
+              "high": 455.0,
+              "volume": 2009213
+            },
+            {
+              "low": 455.0,
+              "high": 468.0,
+              "volume": 2059506
+            },
+            {
+              "low": 468.0,
+              "high": 481.0,
+              "volume": 1587491
+            },
+            {
+              "low": 481.0,
+              "high": 494.0,
+              "volume": 1024642
+            },
+            {
+              "low": 494.0,
+              "high": 507.0,
+              "volume": 862985
+            },
+            {
+              "low": 507.0,
+              "high": 520.0,
+              "volume": 862985
+            },
+            {
+              "low": 520.0,
+              "high": 533.0,
+              "volume": 671530
+            },
+            {
+              "low": 533.0,
+              "high": 546.0,
+              "volume": 380615
+            }
+          ]
+        },
+        "mondayOpen": 383.0,
+        "mondayOpenDate": "2026-11-30",
+        "latestClose": 384.0,
+        "latestCloseDate": "2026-12-04",
+        "fridayClose": 384.0
+      },
+      {
+        "code": "4258",
+        "name": "網 屋",
+        "close": 6110.0,
+        "gainPct": 20.04,
+        "turnoverThousand": 2621917,
+        "volumeDay": 471700,
+        "market": "G",
+        "rsi": 57.6,
+        "volumeRatio": 0.57,
+        "volumeAvg20": 175385,
+        "priceAsOf": "2026-11-27",
+        "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+        "ma5": 5548.0,
+        "ma25": 5731.6,
+        "ma75": 5344.4,
+        "ma100": 5101.55,
+        "ma200": 4084.66,
+        "ma250": 3891.44,
+        "ma300": 3871.85,
+        "volumeProfile": {
+          "method": "daily-high-low-uniform-estimate",
+          "periodBars": 120,
+          "poc": 6335.0,
+          "support": 5944.09,
+          "resistance": 6335.0,
+          "bins": [
+            {
+              "low": 3110.0,
+              "high": 3305.45,
+              "volume": 210365
+            },
+            {
+              "low": 3305.45,
+              "high": 3500.91,
+              "volume": 309844
+            },
+            {
+              "low": 3500.91,
+              "high": 3696.36,
+              "volume": 221171
+            },
+            {
+              "low": 3696.36,
+              "high": 3891.82,
+              "volume": 69860
+            },
+            {
+              "low": 3891.82,
+              "high": 4087.27,
+              "volume": 134804
+            },
+            {
+              "low": 4087.27,
+              "high": 4282.73,
+              "volume": 539826
+            },
+            {
+              "low": 4282.73,
+              "high": 4478.18,
+              "volume": 779739
+            },
+            {
+              "low": 4478.18,
+              "high": 4673.64,
+              "volume": 747757
+            },
+            {
+              "low": 4673.64,
+              "high": 4869.09,
+              "volume": 925907
+            },
+            {
+              "low": 4869.09,
+              "high": 5064.55,
+              "volume": 875337
+            },
+            {
+              "low": 5064.55,
+              "high": 5260.0,
+              "volume": 870475
+            },
+            {
+              "low": 5260.0,
+              "high": 5455.45,
+              "volume": 788233
+            },
+            {
+              "low": 5455.45,
+              "high": 5650.91,
+              "volume": 633359
+            },
+            {
+              "low": 5650.91,
+              "high": 5846.36,
+              "volume": 1018438
+            },
+            {
+              "low": 5846.36,
+              "high": 6041.82,
+              "volume": 1097254
+            },
+            {
+              "low": 6041.82,
+              "high": 6237.27,
+              "volume": 1369202
+            },
+            {
+              "low": 6237.27,
+              "high": 6432.73,
+              "volume": 1552671
+            },
+            {
+              "low": 6432.73,
+              "high": 6628.18,
+              "volume": 1027174
+            },
+            {
+              "low": 6628.18,
+              "high": 6823.64,
+              "volume": 431124
+            },
+            {
+              "low": 6823.64,
+              "high": 7019.09,
+              "volume": 336020
+            },
+            {
+              "low": 7019.09,
+              "high": 7214.55,
+              "volume": 328720
+            },
+            {
+              "low": 7214.55,
+              "high": 7410.0,
+              "volume": 237921
+            }
+          ]
+        },
+        "mondayOpen": 6300.0,
+        "mondayOpenDate": "2026-11-30",
+        "latestClose": 7180.0,
+        "latestCloseDate": "2026-12-04",
+        "fridayClose": 7180.0
+      },
+      {
+        "code": "4591",
+        "name": "リボミック",
+        "close": 60.0,
+        "gainPct": 20.0,
+        "turnoverThousand": 136655,
+        "volumeDay": 2507300,
+        "market": "G",
+        "mondayOpen": 60.0,
+        "fridayClose": 57.0
+      },
+      {
+        "code": "4875",
+        "name": "メディシノバ",
+        "close": 246.0,
+        "gainPct": 20.0,
+        "turnoverThousand": 187853,
+        "volumeDay": 744500,
+        "market": "S",
+        "mondayOpen": 246.0,
+        "fridayClose": 258.0
+      },
+      {
+        "code": "3997",
+        "name": "トレードワクス",
+        "close": 371.0,
+        "gainPct": 19.68,
+        "turnoverThousand": 130559,
+        "volumeDay": 378800,
+        "market": "S",
+        "rsi": 50.4,
+        "volumeRatio": 0.51,
+        "volumeAvg20": 134790,
+        "priceAsOf": "2026-11-27",
+        "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+        "ma5": 343.2,
+        "ma25": 364.36,
+        "ma75": 392.91,
+        "ma100": 385.3,
+        "ma200": 396.06,
+        "ma250": 400.61,
+        "ma300": 387.54,
+        "volumeProfile": {
+          "method": "daily-high-low-uniform-estimate",
+          "periodBars": 120,
+          "poc": 393.27,
+          "support": 364.91,
+          "resistance": 393.27,
+          "bins": [
+            {
+              "low": 294.0,
+              "high": 303.45,
+              "volume": 159922
+            },
+            {
+              "low": 303.45,
+              "high": 312.91,
+              "volume": 866230
+            },
+            {
+              "low": 312.91,
+              "high": 322.36,
+              "volume": 1130678
+            },
+            {
+              "low": 322.36,
+              "high": 331.82,
+              "volume": 1414937
+            },
+            {
+              "low": 331.82,
+              "high": 341.27,
+              "volume": 1243316
+            },
+            {
+              "low": 341.27,
+              "high": 350.73,
+              "volume": 1504987
+            },
+            {
+              "low": 350.73,
+              "high": 360.18,
+              "volume": 1499547
+            },
+            {
+              "low": 360.18,
+              "high": 369.64,
+              "volume": 1907136
+            },
+            {
+              "low": 369.64,
+              "high": 379.09,
+              "volume": 2290555
+            },
+            {
+              "low": 379.09,
+              "high": 388.55,
+              "volume": 3172884
+            },
+            {
+              "low": 388.55,
+              "high": 398.0,
+              "volume": 3500848
+            },
+            {
+              "low": 398.0,
+              "high": 407.45,
+              "volume": 2025600
+            },
+            {
+              "low": 407.45,
+              "high": 416.91,
+              "volume": 1561769
+            },
+            {
+              "low": 416.91,
+              "high": 426.36,
+              "volume": 1385903
+            },
+            {
+              "low": 426.36,
+              "high": 435.82,
+              "volume": 1364989
+            },
+            {
+              "low": 435.82,
+              "high": 445.27,
+              "volume": 1036308
+            },
+            {
+              "low": 445.27,
+              "high": 454.73,
+              "volume": 650323
+            },
+            {
+              "low": 454.73,
+              "high": 464.18,
+              "volume": 617322
+            },
+            {
+              "low": 464.18,
+              "high": 473.64,
+              "volume": 362385
+            },
+            {
+              "low": 473.64,
+              "high": 483.09,
+              "volume": 209930
+            },
+            {
+              "low": 483.09,
+              "high": 492.55,
+              "volume": 175815
+            },
+            {
+              "low": 492.55,
+              "high": 502.0,
+              "volume": 175815
+            }
+          ]
+        },
+        "mondayOpen": 380.0,
+        "mondayOpenDate": "2026-11-30",
+        "latestClose": 398.0,
+        "latestCloseDate": "2026-12-04",
+        "fridayClose": 398.0
+      },
+      {
+        "code": "4475",
+        "name": "ＨＥＮＮＧＥ",
+        "close": 2832.0,
+        "gainPct": 19.44,
+        "turnoverThousand": 19645382,
+        "volumeDay": 7405000,
+        "market": "P",
+        "rsi": 67.7,
+        "volumeRatio": 2.44,
+        "volumeAvg20": 1613040,
+        "priceAsOf": "2026-11-27",
+        "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+        "ma5": 2566.6,
+        "ma25": 2338.52,
+        "ma75": 1902.75,
+        "ma100": 1747.8,
+        "ma200": 1382.95,
+        "ma250": 1363.06,
+        "ma300": 1396.88,
+        "volumeProfile": {
+          "method": "daily-high-low-uniform-estimate",
+          "periodBars": 120,
+          "poc": 2465.82,
+          "support": 2465.82,
+          "resistance": null,
+          "bins": [
+            {
+              "low": 999.0,
+              "high": 1082.82,
+              "volume": 3546251
+            },
+            {
+              "low": 1082.82,
+              "high": 1166.64,
+              "volume": 2524031
+            },
+            {
+              "low": 1166.64,
+              "high": 1250.45,
+              "volume": 3867860
+            },
+            {
+              "low": 1250.45,
+              "high": 1334.27,
+              "volume": 4627609
+            },
+            {
+              "low": 1334.27,
+              "high": 1418.09,
+              "volume": 1581997
+            },
+            {
+              "low": 1418.09,
+              "high": 1501.91,
+              "volume": 4665257
+            },
+            {
+              "low": 1501.91,
+              "high": 1585.73,
+              "volume": 6469700
+            },
+            {
+              "low": 1585.73,
+              "high": 1669.55,
+              "volume": 4705655
+            },
+            {
+              "low": 1669.55,
+              "high": 1753.36,
+              "volume": 7523726
+            },
+            {
+              "low": 1753.36,
+              "high": 1837.18,
+              "volume": 10516542
+            },
+            {
+              "low": 1837.18,
+              "high": 1921.0,
+              "volume": 6894964
+            },
+            {
+              "low": 1921.0,
+              "high": 2004.82,
+              "volume": 6770100
+            },
+            {
+              "low": 2004.82,
+              "high": 2088.64,
+              "volume": 4194354
+            },
+            {
+              "low": 2088.64,
+              "high": 2172.45,
+              "volume": 3339296
+            },
+            {
+              "low": 2172.45,
+              "high": 2256.27,
+              "volume": 5407846
+            },
+            {
+              "low": 2256.27,
+              "high": 2340.09,
+              "volume": 4484372
+            },
+            {
+              "low": 2340.09,
+              "high": 2423.91,
+              "volume": 8970578
+            },
+            {
+              "low": 2423.91,
+              "high": 2507.73,
+              "volume": 10838733
+            },
+            {
+              "low": 2507.73,
+              "high": 2591.55,
+              "volume": 6505063
+            },
+            {
+              "low": 2591.55,
+              "high": 2675.36,
+              "volume": 3174121
+            },
+            {
+              "low": 2675.36,
+              "high": 2759.18,
+              "volume": 1552869
+            },
+            {
+              "low": 2759.18,
+              "high": 2843.0,
+              "volume": 1184277
+            }
+          ]
+        },
+        "mondayOpen": 2788.0,
+        "mondayOpenDate": "2026-11-30",
+        "latestClose": 3015.0,
+        "latestCloseDate": "2026-12-04",
+        "fridayClose": 3015.0
+      },
+      {
+        "code": "4437",
+        "name": "ＧＤＨ",
+        "close": 664.0,
+        "gainPct": 19.42,
+        "turnoverThousand": 8947,
+        "volumeDay": 15300,
+        "market": "G",
+        "mondayOpen": 594.0,
+        "fridayClose": 560.0
+      },
+      {
+        "code": "3192",
+        "name": "白 鳩",
+        "close": 210.0,
+        "gainPct": 19.32,
+        "turnoverThousand": 41247,
+        "volumeDay": 205700,
+        "market": "S",
+        "mondayOpen": 210.0,
+        "fridayClose": 181.0
+      },
+      {
+        "code": "3237",
+        "name": "イントランス",
+        "close": 62.0,
+        "gainPct": 19.23,
+        "turnoverThousand": 3332143,
+        "volumeDay": 49238300,
+        "market": "G",
+        "mondayOpen": 66.0,
+        "fridayClose": 60.0
+      },
+      {
+        "code": "8237",
+        "name": "松 屋",
+        "close": 3005.0,
+        "gainPct": 19.06,
+        "turnoverThousand": 4000485,
+        "volumeDay": 1428700,
+        "market": "P",
+        "rsi": 67.4,
+        "volumeRatio": 1.3,
+        "volumeAvg20": 316925,
+        "priceAsOf": "2026-11-27",
+        "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+        "ma5": 2737.0,
+        "ma25": 2646.56,
+        "ma75": 2399.73,
+        "ma100": 2246.02,
+        "ma200": 2054.76,
+        "ma250": 2011.12,
+        "ma300": 1938.55,
+        "volumeProfile": {
+          "method": "daily-high-low-uniform-estimate",
+          "periodBars": 120,
+          "poc": 2223.91,
+          "support": 2223.91,
+          "resistance": null,
+          "bins": [
+            {
+              "low": 1424.0,
+              "high": 1500.18,
+              "volume": 1839159
+            },
+            {
+              "low": 1500.18,
+              "high": 1576.36,
+              "volume": 2499202
+            },
+            {
+              "low": 1576.36,
+              "high": 1652.55,
+              "volume": 1354822
+            },
+            {
+              "low": 1652.55,
+              "high": 1728.73,
+              "volume": 2523475
+            },
+            {
+              "low": 1728.73,
+              "high": 1804.91,
+              "volume": 3522444
+            },
+            {
+              "low": 1804.91,
+              "high": 1881.09,
+              "volume": 1847444
+            },
+            {
+              "low": 1881.09,
+              "high": 1957.27,
+              "volume": 1033224
+            },
+            {
+              "low": 1957.27,
+              "high": 2033.45,
+              "volume": 1339978
+            },
+            {
+              "low": 2033.45,
+              "high": 2109.64,
+              "volume": 1694438
+            },
+            {
+              "low": 2109.64,
+              "high": 2185.82,
+              "volume": 3215512
+            },
+            {
+              "low": 2185.82,
+              "high": 2262.0,
+              "volume": 4857883
+            },
+            {
+              "low": 2262.0,
+              "high": 2338.18,
+              "volume": 3013680
+            },
+            {
+              "low": 2338.18,
+              "high": 2414.36,
+              "volume": 2260684
+            },
+            {
+              "low": 2414.36,
+              "high": 2490.55,
+              "volume": 1470716
+            },
+            {
+              "low": 2490.55,
+              "high": 2566.73,
+              "volume": 1839271
+            },
+            {
+              "low": 2566.73,
+              "high": 2642.91,
+              "volume": 2021810
+            },
+            {
+              "low": 2642.91,
+              "high": 2719.09,
+              "volume": 2087763
+            },
+            {
+              "low": 2719.09,
+              "high": 2795.27,
+              "volume": 2300415
+            },
+            {
+              "low": 2795.27,
+              "high": 2871.45,
+              "volume": 1383197
+            },
+            {
+              "low": 2871.45,
+              "high": 2947.64,
+              "volume": 761223
+            },
+            {
+              "low": 2947.64,
+              "high": 3023.82,
+              "volume": 1000104
+            },
+            {
+              "low": 3023.82,
+              "high": 3100.0,
+              "volume": 369354
+            }
+          ]
+        },
+        "mondayOpen": 2995.0,
+        "mondayOpenDate": "2026-11-30",
+        "latestClose": 2791.0,
+        "latestCloseDate": "2026-12-04",
+        "fridayClose": 2791.0
+      },
+      {
+        "code": "2370",
+        "name": "ＭＤＮＴ",
+        "close": 19.0,
+        "gainPct": 18.75,
+        "turnoverThousand": 109560,
+        "volumeDay": 6545700,
+        "market": "G",
+        "mondayOpen": 19.0,
+        "fridayClose": 15.0
+      },
+      {
+        "code": "4593",
+        "name": "ヘリオス",
+        "close": 235.0,
+        "gainPct": 18.69,
+        "turnoverThousand": 1369526,
+        "volumeDay": 6153700,
+        "market": "G",
+        "mondayOpen": 239.0,
+        "fridayClose": 231.0
+      },
+      {
+        "code": "6081",
+        "name": "アライドアーキ",
+        "close": 121.0,
+        "gainPct": 18.63,
+        "turnoverThousand": 43809,
+        "volumeDay": 392300,
+        "market": "G"
+      },
+      {
+        "code": "658A",
+        "name": "ｅｓｔｉｅ",
+        "close": 772.0,
+        "gainPct": 18.59,
+        "turnoverThousand": 616265,
+        "volumeDay": 848500,
+        "market": "G",
+        "mondayOpen": 780.0,
+        "mondayOpenDate": "2026-11-30",
+        "latestClose": 608.0,
+        "latestCloseDate": "2026-12-04",
+        "fridayClose": 608.0
+      },
+      {
+        "code": "3321",
+        "name": "ミタチ",
+        "close": 1748.0,
+        "gainPct": 18.19,
+        "turnoverThousand": 1498940,
+        "volumeDay": 874000,
+        "market": "S",
+        "rsi": 63.9,
+        "volumeRatio": 1.67,
+        "volumeAvg20": 76000,
+        "priceAsOf": "2026-11-27",
+        "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+        "ma5": 1689.0,
+        "ma25": 1583.88,
+        "ma75": 1671.53,
+        "ma100": 1654.08,
+        "ma200": 1819.37,
+        "ma250": 1848.26,
+        "ma300": 1803.9,
+        "volumeProfile": {
+          "method": "daily-high-low-uniform-estimate",
+          "periodBars": 120,
+          "poc": 1565.02,
+          "support": 1565.02,
+          "resistance": 1763.2,
+          "bins": [
+            {
+              "low": 1404.0,
+              "high": 1428.77,
+              "volume": 34211
+            },
+            {
+              "low": 1428.77,
+              "high": 1453.55,
+              "volume": 34211
+            },
+            {
+              "low": 1453.55,
+              "high": 1478.32,
+              "volume": 65710
+            },
+            {
+              "low": 1478.32,
+              "high": 1503.09,
+              "volume": 96983
+            },
+            {
+              "low": 1503.09,
+              "high": 1527.86,
+              "volume": 281918
+            },
+            {
+              "low": 1527.86,
+              "high": 1552.64,
+              "volume": 513368
+            },
+            {
+              "low": 1552.64,
+              "high": 1577.41,
+              "volume": 678644
+            },
+            {
+              "low": 1577.41,
+              "high": 1602.18,
+              "volume": 500989
+            },
+            {
+              "low": 1602.18,
+              "high": 1626.95,
+              "volume": 408632
+            },
+            {
+              "low": 1626.95,
+              "high": 1651.73,
+              "volume": 244559
+            },
+            {
+              "low": 1651.73,
+              "high": 1676.5,
+              "volume": 498979
+            },
+            {
+              "low": 1676.5,
+              "high": 1701.27,
+              "volume": 465201
+            },
+            {
+              "low": 1701.27,
+              "high": 1726.05,
+              "volume": 432749
+            },
+            {
+              "low": 1726.05,
+              "high": 1750.82,
+              "volume": 438921
+            },
+            {
+              "low": 1750.82,
+              "high": 1775.59,
+              "volume": 503822
+            },
+            {
+              "low": 1775.59,
+              "high": 1800.36,
+              "volume": 390338
+            },
+            {
+              "low": 1800.36,
+              "high": 1825.14,
+              "volume": 364024
+            },
+            {
+              "low": 1825.14,
+              "high": 1849.91,
+              "volume": 257957
+            },
+            {
+              "low": 1849.91,
+              "high": 1874.68,
+              "volume": 178244
+            },
+            {
+              "low": 1874.68,
+              "high": 1899.45,
+              "volume": 210134
+            },
+            {
+              "low": 1899.45,
+              "high": 1924.23,
+              "volume": 172992
+            },
+            {
+              "low": 1924.23,
+              "high": 1949.0,
+              "volume": 64112
+            }
+          ]
+        },
+        "earnings": "2026-12-25",
+        "earningsSource": "Traders-web earnings calendar (partial listing); confirm company IR",
+        "mondayOpen": 1772.0,
+        "mondayOpenDate": "2026-11-30",
+        "latestClose": 1772.0,
+        "latestCloseDate": "2026-12-04",
+        "fridayClose": 1772.0
+      },
+      {
+        "code": "3905",
+        "name": "データＳＥＣ",
+        "close": 740.0,
+        "gainPct": 18.02,
+        "turnoverThousand": 37256523,
+        "volumeDay": 51820100,
+        "market": "G",
+        "rsi": 31.6,
+        "volumeRatio": 0.36,
+        "volumeAvg20": 18297090,
+        "priceAsOf": "2026-11-27",
+        "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+        "ma5": 709.4,
+        "ma25": 1354.6,
+        "ma75": 1567.96,
+        "ma100": 1821.66,
+        "ma200": 2211.12,
+        "ma250": 2190.1,
+        "ma300": 2181.49,
+        "volumeProfile": {
+          "method": "daily-high-low-uniform-estimate",
+          "periodBars": 120,
+          "poc": 1700.68,
+          "support": 729.41,
+          "resistance": 1700.68,
+          "bins": [
+            {
+              "low": 608.0,
+              "high": 850.82,
+              "volume": 108088075
+            },
+            {
+              "low": 850.82,
+              "high": 1093.64,
+              "volume": 3459125
+            },
+            {
+              "low": 1093.64,
+              "high": 1336.45,
+              "volume": 41695314
+            },
+            {
+              "low": 1336.45,
+              "high": 1579.27,
+              "volume": 127030841
+            },
+            {
+              "low": 1579.27,
+              "high": 1822.09,
+              "volume": 185605703
+            },
+            {
+              "low": 1822.09,
+              "high": 2064.91,
+              "volume": 143798199
+            },
+            {
+              "low": 2064.91,
+              "high": 2307.73,
+              "volume": 151494858
+            },
+            {
+              "low": 2307.73,
+              "high": 2550.55,
+              "volume": 47686581
+            },
+            {
+              "low": 2550.55,
+              "high": 2793.36,
+              "volume": 38598838
+            },
+            {
+              "low": 2793.36,
+              "high": 3036.18,
+              "volume": 15552641
+            },
+            {
+              "low": 3036.18,
+              "high": 3279.0,
+              "volume": 4805484
+            },
+            {
+              "low": 3279.0,
+              "high": 3521.82,
+              "volume": 2895032
+            },
+            {
+              "low": 3521.82,
+              "high": 3764.64,
+              "volume": 2664702
+            },
+            {
+              "low": 3764.64,
+              "high": 4007.45,
+              "volume": 1163178
+            },
+            {
+              "low": 4007.45,
+              "high": 4250.27,
+              "volume": 2526268
+            },
+            {
+              "low": 4250.27,
+              "high": 4493.09,
+              "volume": 5772021
+            },
+            {
+              "low": 4493.09,
+              "high": 4735.91,
+              "volume": 10110182
+            },
+            {
+              "low": 4735.91,
+              "high": 4978.73,
+              "volume": 13770569
+            },
+            {
+              "low": 4978.73,
+              "high": 5221.55,
+              "volume": 9897101
+            },
+            {
+              "low": 5221.55,
+              "high": 5464.36,
+              "volume": 6080294
+            },
+            {
+              "low": 5464.36,
+              "high": 5707.18,
+              "volume": 4633979
+            },
+            {
+              "low": 5707.18,
+              "high": 5950.0,
+              "volume": 1269716
+            }
+          ]
+        },
+        "mondayOpen": 763.0,
+        "mondayOpenDate": "2026-11-30",
+        "latestClose": 906.0,
+        "latestCloseDate": "2026-12-04",
+        "fridayClose": 906.0
+      },
+      {
+        "code": "6573",
+        "name": "ＣＲＡＶＩＡ",
+        "close": 20.0,
+        "gainPct": 17.65,
+        "turnoverThousand": 563679,
+        "volumeDay": 23821300,
+        "market": "G",
+        "earnings": "2026-02-15",
+        "earningsSource": "Traders-web earnings calendar (partial listing); confirm company IR"
+      },
+      {
+        "code": "7640",
+        "name": "トップカルチャ",
+        "close": 160.0,
+        "gainPct": 17.65,
+        "turnoverThousand": 684329,
+        "volumeDay": 4123500,
+        "market": "S",
+        "earnings": "2026-12-10",
+        "earningsSource": "Traders-web earnings calendar (partial listing); confirm company IR"
+      },
+      {
+        "code": "3652",
+        "name": "ＤＭＰ",
+        "close": 2800.0,
+        "gainPct": 17.55,
+        "turnoverThousand": 524233,
+        "volumeDay": 202300,
+        "market": "G",
+        "rsi": 55.7,
+        "volumeRatio": 1.49,
+        "volumeAvg20": 52540,
+        "priceAsOf": "2026-11-27",
+        "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+        "ma5": 2535.8,
+        "ma25": 2573.96,
+        "ma75": 2678.27,
+        "ma100": 2586.03,
+        "ma200": 2588.05,
+        "ma250": 2536.31,
+        "ma300": 2490.83,
+        "volumeProfile": {
+          "method": "daily-high-low-uniform-estimate",
+          "periodBars": 120,
+          "poc": 2491.77,
+          "support": 2491.77,
+          "resistance": 3055.5,
+          "bins": [
+            {
+              "low": 2022.0,
+              "high": 2084.64,
+              "volume": 73582
+            },
+            {
+              "low": 2084.64,
+              "high": 2147.27,
+              "volume": 139242
+            },
+            {
+              "low": 2147.27,
+              "high": 2209.91,
+              "volume": 221224
+            },
+            {
+              "low": 2209.91,
+              "high": 2272.55,
+              "volume": 257795
+            },
+            {
+              "low": 2272.55,
+              "high": 2335.18,
+              "volume": 387370
+            },
+            {
+              "low": 2335.18,
+              "high": 2397.82,
+              "volume": 420885
+            },
+            {
+              "low": 2397.82,
+              "high": 2460.45,
+              "volume": 531462
+            },
+            {
+              "low": 2460.45,
+              "high": 2523.09,
+              "volume": 641922
+            },
+            {
+              "low": 2523.09,
+              "high": 2585.73,
+              "volume": 413921
+            },
+            {
+              "low": 2585.73,
+              "high": 2648.36,
+              "volume": 300413
+            },
+            {
+              "low": 2648.36,
+              "high": 2711.0,
+              "volume": 217394
+            },
+            {
+              "low": 2711.0,
+              "high": 2773.64,
+              "volume": 199436
+            },
+            {
+              "low": 2773.64,
+              "high": 2836.27,
+              "volume": 207159
+            },
+            {
+              "low": 2836.27,
+              "high": 2898.91,
+              "volume": 228661
+            },
+            {
+              "low": 2898.91,
+              "high": 2961.55,
+              "volume": 310026
+            },
+            {
+              "low": 2961.55,
+              "high": 3024.18,
+              "volume": 308926
+            },
+            {
+              "low": 3024.18,
+              "high": 3086.82,
+              "volume": 334831
+            },
+            {
+              "low": 3086.82,
+              "high": 3149.45,
+              "volume": 313358
+            },
+            {
+              "low": 3149.45,
+              "high": 3212.09,
+              "volume": 151032
+            },
+            {
+              "low": 3212.09,
+              "high": 3274.73,
+              "volume": 124698
+            },
+            {
+              "low": 3274.73,
+              "high": 3337.36,
+              "volume": 67775
+            },
+            {
+              "low": 3337.36,
+              "high": 3400.0,
+              "volume": 21888
+            }
+          ]
+        },
+        "mondayOpen": 2839.0,
+        "mondayOpenDate": "2026-11-30",
+        "latestClose": 2995.0,
+        "latestCloseDate": "2026-12-04",
+        "fridayClose": 2995.0
+      },
+      {
+        "code": "6492",
+        "name": "岡野バル",
+        "close": 9050.0,
+        "gainPct": 17.53,
+        "turnoverThousand": 472588,
+        "volumeDay": 55900,
+        "market": "S",
+        "rsi": 40.7,
+        "volumeRatio": 0.81,
+        "volumeAvg20": 28820,
+        "priceAsOf": "2026-11-27",
+        "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+        "ma5": 8264.0,
+        "ma25": 10110.0,
+        "ma75": 12991.33,
+        "ma100": 13697.0,
+        "ma200": 13417.6,
+        "ma250": 12324.28,
+        "ma300": 11696.77,
+        "volumeProfile": {
+          "method": "daily-high-low-uniform-estimate",
+          "periodBars": 120,
+          "poc": 14441.82,
+          "support": null,
+          "resistance": 14441.82,
+          "bins": [
+            {
+              "low": 7550.0,
+              "high": 8206.36,
+              "volume": 63335
+            },
+            {
+              "low": 8206.36,
+              "high": 8862.73,
+              "volume": 70638
+            },
+            {
+              "low": 8862.73,
+              "high": 9519.09,
+              "volume": 103582
+            },
+            {
+              "low": 9519.09,
+              "high": 10175.45,
+              "volume": 134939
+            },
+            {
+              "low": 10175.45,
+              "high": 10831.82,
+              "volume": 91972
+            },
+            {
+              "low": 10831.82,
+              "high": 11488.18,
+              "volume": 106170
+            },
+            {
+              "low": 11488.18,
+              "high": 12144.55,
+              "volume": 108376
+            },
+            {
+              "low": 12144.55,
+              "high": 12800.91,
+              "volume": 158649
+            },
+            {
+              "low": 12800.91,
+              "high": 13457.27,
+              "volume": 212132
+            },
+            {
+              "low": 13457.27,
+              "high": 14113.64,
+              "volume": 367975
+            },
+            {
+              "low": 14113.64,
+              "high": 14770.0,
+              "volume": 443380
+            },
+            {
+              "low": 14770.0,
+              "high": 15426.36,
+              "volume": 401879
+            },
+            {
+              "low": 15426.36,
+              "high": 16082.73,
+              "volume": 330109
+            },
+            {
+              "low": 16082.73,
+              "high": 16739.09,
+              "volume": 255406
+            },
+            {
+              "low": 16739.09,
+              "high": 17395.45,
+              "volume": 187704
+            },
+            {
+              "low": 17395.45,
+              "high": 18051.82,
+              "volume": 98811
+            },
+            {
+              "low": 18051.82,
+              "high": 18708.18,
+              "volume": 46652
+            },
+            {
+              "low": 18708.18,
+              "high": 19364.55,
+              "volume": 54669
+            },
+            {
+              "low": 19364.55,
+              "high": 20020.91,
+              "volume": 47886
+            },
+            {
+              "low": 20020.91,
+              "high": 20677.27,
+              "volume": 47379
+            },
+            {
+              "low": 20677.27,
+              "high": 21333.64,
+              "volume": 35681
+            },
+            {
+              "low": 21333.64,
+              "high": 21990.0,
+              "volume": 25179
+            }
+          ]
+        },
+        "mondayOpen": 9100.0,
+        "mondayOpenDate": "2026-11-30",
+        "latestClose": 9040.0,
+        "latestCloseDate": "2026-12-04",
+        "fridayClose": 9040.0
+      },
+      {
+        "code": "485A",
+        "name": "パワーエックス",
+        "close": 1798.0,
+        "gainPct": 17.21,
+        "turnoverThousand": 26059501,
+        "volumeDay": 15558100,
+        "market": "G",
+        "rsi": 53.8,
+        "volumeRatio": 1.4,
+        "volumeAvg20": 4589310,
+        "priceAsOf": "2026-11-27",
+        "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+        "ma5": 1631.8,
+        "ma25": 1694.0,
+        "ma75": 1855.15,
+        "ma100": 1849.32,
+        "ma200": 2092.05,
+        "volumeProfile": {
+          "method": "daily-high-low-uniform-estimate",
+          "periodBars": 120,
+          "poc": 1850.34,
+          "support": 1734.93,
+          "resistance": 1850.34,
+          "bins": [
+            {
+              "low": 1331.0,
+              "high": 1446.41,
+              "volume": 6630580
+            },
+            {
+              "low": 1446.41,
+              "high": 1561.82,
+              "volume": 21357643
+            },
+            {
+              "low": 1561.82,
+              "high": 1677.23,
+              "volume": 57904237
+            },
+            {
+              "low": 1677.23,
+              "high": 1792.64,
+              "volume": 65443104
+            },
+            {
+              "low": 1792.64,
+              "high": 1908.05,
+              "volume": 118771363
+            },
+            {
+              "low": 1908.05,
+              "high": 2023.45,
+              "volume": 117491231
+            },
+            {
+              "low": 2023.45,
+              "high": 2138.86,
+              "volume": 100158724
+            },
+            {
+              "low": 2138.86,
+              "high": 2254.27,
+              "volume": 80413142
+            },
+            {
+              "low": 2254.27,
+              "high": 2369.68,
+              "volume": 45603224
+            },
+            {
+              "low": 2369.68,
+              "high": 2485.09,
+              "volume": 25574338
+            },
+            {
+              "low": 2485.09,
+              "high": 2600.5,
+              "volume": 9729058
+            },
+            {
+              "low": 2600.5,
+              "high": 2715.91,
+              "volume": 8192278
+            },
+            {
+              "low": 2715.91,
+              "high": 2831.32,
+              "volume": 4440614
+            },
+            {
+              "low": 2831.32,
+              "high": 2946.73,
+              "volume": 3418249
+            },
+            {
+              "low": 2946.73,
+              "high": 3062.14,
+              "volume": 1221775
+            },
+            {
+              "low": 3062.14,
+              "high": 3177.55,
+              "volume": 1080129
+            },
+            {
+              "low": 3177.55,
+              "high": 3292.95,
+              "volume": 1344909
+            },
+            {
+              "low": 3292.95,
+              "high": 3408.36,
+              "volume": 1344909
+            },
+            {
+              "low": 3408.36,
+              "high": 3523.77,
+              "volume": 1344909
+            },
+            {
+              "low": 3523.77,
+              "high": 3639.18,
+              "volume": 1325773
+            },
+            {
+              "low": 3639.18,
+              "high": 3754.59,
+              "volume": 816806
+            },
+            {
+              "low": 3754.59,
+              "high": 3870.0,
+              "volume": 816806
+            }
+          ]
+        },
+        "earnings": "2026-02-12",
+        "earningsSource": "Traders-web earnings calendar (partial listing); confirm company IR",
+        "mondayOpen": 1800.0,
+        "mondayOpenDate": "2026-11-30",
+        "latestClose": 1714.0,
+        "latestCloseDate": "2026-12-04",
+        "fridayClose": 1714.0
+      },
+      {
+        "code": "558A",
+        "name": "ＳＱＵＥＥＺＥ",
+        "close": 7020.0,
+        "gainPct": 17.2,
+        "turnoverThousand": 834179,
+        "volumeDay": 125200,
+        "market": "G",
+        "rsi": 72.7,
+        "volumeRatio": 2.12,
+        "volumeAvg20": 25765,
+        "priceAsOf": "2026-11-27",
+        "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+        "ma5": 6460.0,
+        "ma25": 5907.2,
+        "ma75": 5780.2,
+        "ma100": 5438.7,
+        "volumeProfile": {
+          "method": "daily-high-low-uniform-estimate",
+          "periodBars": 120,
+          "poc": 5705.57,
+          "support": 5705.57,
+          "resistance": null,
+          "bins": [
+            {
+              "low": 4025.0,
+              "high": 4171.14,
+              "volume": 84909
+            },
+            {
+              "low": 4171.14,
+              "high": 4317.27,
+              "volume": 145673
+            },
+            {
+              "low": 4317.27,
+              "high": 4463.41,
+              "volume": 302797
+            },
+            {
+              "low": 4463.41,
+              "high": 4609.55,
+              "volume": 227705
+            },
+            {
+              "low": 4609.55,
+              "high": 4755.68,
+              "volume": 134660
+            },
+            {
+              "low": 4755.68,
+              "high": 4901.82,
+              "volume": 81001
+            },
+            {
+              "low": 4901.82,
+              "high": 5047.95,
+              "volume": 42683
+            },
+            {
+              "low": 5047.95,
+              "high": 5194.09,
+              "volume": 43954
+            },
+            {
+              "low": 5194.09,
+              "high": 5340.23,
+              "volume": 66509
+            },
+            {
+              "low": 5340.23,
+              "high": 5486.36,
+              "volume": 133160
+            },
+            {
+              "low": 5486.36,
+              "high": 5632.5,
+              "volume": 206859
+            },
+            {
+              "low": 5632.5,
+              "high": 5778.64,
+              "volume": 313654
+            },
+            {
+              "low": 5778.64,
+              "high": 5924.77,
+              "volume": 245018
+            },
+            {
+              "low": 5924.77,
+              "high": 6070.91,
+              "volume": 272003
+            },
+            {
+              "low": 6070.91,
+              "high": 6217.05,
+              "volume": 204038
+            },
+            {
+              "low": 6217.05,
+              "high": 6363.18,
+              "volume": 102146
+            },
+            {
+              "low": 6363.18,
+              "high": 6509.32,
+              "volume": 52093
+            },
+            {
+              "low": 6509.32,
+              "high": 6655.45,
+              "volume": 24558
+            },
+            {
+              "low": 6655.45,
+              "high": 6801.59,
+              "volume": 19310
+            },
+            {
+              "low": 6801.59,
+              "high": 6947.73,
+              "volume": 20319
+            },
+            {
+              "low": 6947.73,
+              "high": 7093.86,
+              "volume": 16336
+            },
+            {
+              "low": 7093.86,
+              "high": 7240.0,
+              "volume": 14117
+            }
+          ]
+        },
+        "mondayOpen": 7000.0,
+        "mondayOpenDate": "2026-11-30",
+        "latestClose": 6080.0,
+        "latestCloseDate": "2026-12-04",
+        "fridayClose": 6080.0
+      },
+      {
+        "code": "1980",
+        "name": "ダイダン",
+        "close": 3350.0,
+        "gainPct": 17.17,
+        "turnoverThousand": 8354836,
+        "volumeDay": 2667100,
+        "market": "P",
+        "rsi": 63.2,
+        "volumeRatio": 0.82,
+        "volumeAvg20": 880280,
+        "priceAsOf": "2026-11-27",
+        "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+        "ma5": 3099.8,
+        "ma25": 2935.84,
+        "ma75": 2876.75,
+        "ma100": 2822.9,
+        "ma200": 2835.7,
+        "ma250": 2772.82,
+        "ma300": 2667.85,
+        "volumeProfile": {
+          "method": "daily-high-low-uniform-estimate",
+          "periodBars": 120,
+          "poc": 2954.64,
+          "support": 2954.64,
+          "resistance": null,
+          "bins": [
+            {
+              "low": 2287.0,
+              "high": 2336.45,
+              "volume": 1030705
+            },
+            {
+              "low": 2336.45,
+              "high": 2385.91,
+              "volume": 2461638
+            },
+            {
+              "low": 2385.91,
+              "high": 2435.36,
+              "volume": 3387357
+            },
+            {
+              "low": 2435.36,
+              "high": 2484.82,
+              "volume": 2255423
+            },
+            {
+              "low": 2484.82,
+              "high": 2534.27,
+              "volume": 2717077
+            },
+            {
+              "low": 2534.27,
+              "high": 2583.73,
+              "volume": 3218043
+            },
+            {
+              "low": 2583.73,
+              "high": 2633.18,
+              "volume": 4973316
+            },
+            {
+              "low": 2633.18,
+              "high": 2682.64,
+              "volume": 5173077
+            },
+            {
+              "low": 2682.64,
+              "high": 2732.09,
+              "volume": 6171306
+            },
+            {
+              "low": 2732.09,
+              "high": 2781.55,
+              "volume": 7064140
+            },
+            {
+              "low": 2781.55,
+              "high": 2831.0,
+              "volume": 5942280
+            },
+            {
+              "low": 2831.0,
+              "high": 2880.45,
+              "volume": 5274862
+            },
+            {
+              "low": 2880.45,
+              "high": 2929.91,
+              "volume": 5787465
+            },
+            {
+              "low": 2929.91,
+              "high": 2979.36,
+              "volume": 7424954
+            },
+            {
+              "low": 2979.36,
+              "high": 3028.82,
+              "volume": 6062887
+            },
+            {
+              "low": 3028.82,
+              "high": 3078.27,
+              "volume": 4536052
+            },
+            {
+              "low": 3078.27,
+              "high": 3127.73,
+              "volume": 2422590
+            },
+            {
+              "low": 3127.73,
+              "high": 3177.18,
+              "volume": 2067352
+            },
+            {
+              "low": 3177.18,
+              "high": 3226.64,
+              "volume": 1457937
+            },
+            {
+              "low": 3226.64,
+              "high": 3276.09,
+              "volume": 661502
+            },
+            {
+              "low": 3276.09,
+              "high": 3325.55,
+              "volume": 167368
+            },
+            {
+              "low": 3325.55,
+              "high": 3375.0,
+              "volume": 167368
+            }
+          ]
+        },
+        "mondayOpen": 3450.0,
+        "mondayOpenDate": "2026-11-30",
+        "latestClose": 3600.0,
+        "latestCloseDate": "2026-12-04",
+        "fridayClose": 3600.0
+      },
+      {
+        "code": "3529",
+        "name": "アツギ",
+        "close": 1010.0,
+        "gainPct": 17.17,
+        "turnoverThousand": 272036,
+        "volumeDay": 288500,
+        "market": "S",
+        "rsi": 53.2,
+        "volumeRatio": 1.04,
+        "volumeAvg20": 83315,
+        "priceAsOf": "2026-11-27",
+        "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+        "ma5": 936.8,
+        "ma25": 1002.04,
+        "ma75": 1024.99,
+        "ma100": 1039.92,
+        "ma200": 1031.29,
+        "ma250": 1069.78,
+        "ma300": 1076.51,
+        "volumeProfile": {
+          "method": "daily-high-low-uniform-estimate",
+          "periodBars": 120,
+          "poc": 1052.86,
+          "support": 901.5,
+          "resistance": 1052.86,
+          "bins": [
+            {
+              "low": 809.0,
+              "high": 825.82,
+              "volume": 98027
+            },
+            {
+              "low": 825.82,
+              "high": 842.64,
+              "volume": 210457
+            },
+            {
+              "low": 842.64,
+              "high": 859.45,
+              "volume": 251624
+            },
+            {
+              "low": 859.45,
+              "high": 876.27,
+              "volume": 371654
+            },
+            {
+              "low": 876.27,
+              "high": 893.09,
+              "volume": 418326
+            },
+            {
+              "low": 893.09,
+              "high": 909.91,
+              "volume": 587576
+            },
+            {
+              "low": 909.91,
+              "high": 926.73,
+              "volume": 436697
+            },
+            {
+              "low": 926.73,
+              "high": 943.55,
+              "volume": 339322
+            },
+            {
+              "low": 943.55,
+              "high": 960.36,
+              "volume": 165354
+            },
+            {
+              "low": 960.36,
+              "high": 977.18,
+              "volume": 287487
+            },
+            {
+              "low": 977.18,
+              "high": 994.0,
+              "volume": 501025
+            },
+            {
+              "low": 994.0,
+              "high": 1010.82,
+              "volume": 464890
+            },
+            {
+              "low": 1010.82,
+              "high": 1027.64,
+              "volume": 662323
+            },
+            {
+              "low": 1027.64,
+              "high": 1044.45,
+              "volume": 741721
+            },
+            {
+              "low": 1044.45,
+              "high": 1061.27,
+              "volume": 828162
+            },
+            {
+              "low": 1061.27,
+              "high": 1078.09,
+              "volume": 614291
+            },
+            {
+              "low": 1078.09,
+              "high": 1094.91,
+              "volume": 528330
+            },
+            {
+              "low": 1094.91,
+              "high": 1111.73,
+              "volume": 455100
+            },
+            {
+              "low": 1111.73,
+              "high": 1128.55,
+              "volume": 232814
+            },
+            {
+              "low": 1128.55,
+              "high": 1145.36,
+              "volume": 129837
+            },
+            {
+              "low": 1145.36,
+              "high": 1162.18,
+              "volume": 74707
+            },
+            {
+              "low": 1162.18,
+              "high": 1179.0,
+              "volume": 35978
+            }
+          ]
+        },
+        "mondayOpen": 1007.0,
+        "mondayOpenDate": "2026-11-30",
+        "latestClose": 983.0,
+        "latestCloseDate": "2026-12-04",
+        "fridayClose": 983.0
+      },
+      {
+        "code": "4579",
+        "name": "ラクオリア",
+        "close": 867.0,
+        "gainPct": 17.16,
+        "turnoverThousand": 2425204,
+        "volumeDay": 2912800,
+        "market": "G",
+        "rsi": 75.9,
+        "volumeRatio": 2.35,
+        "volumeAvg20": 454255,
+        "priceAsOf": "2026-11-27",
+        "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+        "ma5": 810.6,
+        "ma25": 684.16,
+        "ma75": 611.31,
+        "ma100": 576.63,
+        "ma200": 668.49,
+        "ma250": 740.01,
+        "ma300": 709.07,
+        "volumeProfile": {
+          "method": "daily-high-low-uniform-estimate",
+          "periodBars": 120,
+          "poc": 470.18,
+          "support": 470.18,
+          "resistance": null,
+          "bins": [
+            {
+              "low": 438.0,
+              "high": 459.45,
+              "volume": 1306325
+            },
+            {
+              "low": 459.45,
+              "high": 480.91,
+              "volume": 2889023
+            },
+            {
+              "low": 480.91,
+              "high": 502.36,
+              "volume": 2175791
+            },
+            {
+              "low": 502.36,
+              "high": 523.82,
+              "volume": 1461662
+            },
+            {
+              "low": 523.82,
+              "high": 545.27,
+              "volume": 845480
+            },
+            {
+              "low": 545.27,
+              "high": 566.73,
+              "volume": 1932530
+            },
+            {
+              "low": 566.73,
+              "high": 588.18,
+              "volume": 1657014
+            },
+            {
+              "low": 588.18,
+              "high": 609.64,
+              "volume": 1953558
+            },
+            {
+              "low": 609.64,
+              "high": 631.09,
+              "volume": 2194518
+            },
+            {
+              "low": 631.09,
+              "high": 652.55,
+              "volume": 1004012
+            },
+            {
+              "low": 652.55,
+              "high": 674.0,
+              "volume": 886180
+            },
+            {
+              "low": 674.0,
+              "high": 695.45,
+              "volume": 455802
+            },
+            {
+              "low": 695.45,
+              "high": 716.91,
+              "volume": 936728
+            },
+            {
+              "low": 716.91,
+              "high": 738.36,
+              "volume": 1129011
+            },
+            {
+              "low": 738.36,
+              "high": 759.82,
+              "volume": 678052
+            },
+            {
+              "low": 759.82,
+              "high": 781.27,
+              "volume": 178584
+            },
+            {
+              "low": 781.27,
+              "high": 802.73,
+              "volume": 682170
+            },
+            {
+              "low": 802.73,
+              "high": 824.18,
+              "volume": 587074
+            },
+            {
+              "low": 824.18,
+              "high": 845.64,
+              "volume": 384476
+            },
+            {
+              "low": 845.64,
+              "high": 867.09,
+              "volume": 377881
+            },
+            {
+              "low": 867.09,
+              "high": 888.55,
+              "volume": 373802
+            },
+            {
+              "low": 888.55,
+              "high": 910.0,
+              "volume": 217428
+            }
+          ]
+        },
+        "mondayOpen": 854.0,
+        "mondayOpenDate": "2026-11-30",
+        "latestClose": 844.0,
+        "latestCloseDate": "2026-12-04",
+        "fridayClose": 844.0
+      },
+      {
+        "code": "6941",
+        "name": "山一電",
+        "close": 7200.0,
+        "gainPct": 17.07,
+        "turnoverThousand": 15573607,
+        "volumeDay": 2293400,
+        "market": "P",
+        "rsi": 51.7,
+        "volumeRatio": 0.68,
+        "volumeAvg20": 550360,
+        "priceAsOf": "2026-11-27",
+        "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+        "ma5": 6740.0,
+        "ma25": 6838.8,
+        "ma75": 7892.13,
+        "ma100": 8151.6,
+        "ma200": 8641.6,
+        "ma250": 8089.36,
+        "ma300": 7400.03,
+        "volumeProfile": {
+          "method": "daily-high-low-uniform-estimate",
+          "periodBars": 120,
+          "poc": 8398.86,
+          "support": 6384.77,
+          "resistance": 8398.86,
+          "bins": [
+            {
+              "low": 5090.0,
+              "high": 5377.73,
+              "volume": 522891
+            },
+            {
+              "low": 5377.73,
+              "high": 5665.45,
+              "volume": 522891
+            },
+            {
+              "low": 5665.45,
+              "high": 5953.18,
+              "volume": 705945
+            },
+            {
+              "low": 5953.18,
+              "high": 6240.91,
+              "volume": 1407409
+            },
+            {
+              "low": 6240.91,
+              "high": 6528.64,
+              "volume": 2592022
+            },
+            {
+              "low": 6528.64,
+              "high": 6816.36,
+              "volume": 2148717
+            },
+            {
+              "low": 6816.36,
+              "high": 7104.09,
+              "volume": 1825670
+            },
+            {
+              "low": 7104.09,
+              "high": 7391.82,
+              "volume": 2058890
+            },
+            {
+              "low": 7391.82,
+              "high": 7679.55,
+              "volume": 3077886
+            },
+            {
+              "low": 7679.55,
+              "high": 7967.27,
+              "volume": 3467986
+            },
+            {
+              "low": 7967.27,
+              "high": 8255.0,
+              "volume": 2459607
+            },
+            {
+              "low": 8255.0,
+              "high": 8542.73,
+              "volume": 4123446
+            },
+            {
+              "low": 8542.73,
+              "high": 8830.45,
+              "volume": 3660033
+            },
+            {
+              "low": 8830.45,
+              "high": 9118.18,
+              "volume": 3662842
+            },
+            {
+              "low": 9118.18,
+              "high": 9405.91,
+              "volume": 2937135
+            },
+            {
+              "low": 9405.91,
+              "high": 9693.64,
+              "volume": 2232916
+            },
+            {
+              "low": 9693.64,
+              "high": 9981.36,
+              "volume": 2966444
+            },
+            {
+              "low": 9981.36,
+              "high": 10269.09,
+              "volume": 2571591
+            },
+            {
+              "low": 10269.09,
+              "high": 10556.82,
+              "volume": 1195294
+            },
+            {
+              "low": 10556.82,
+              "high": 10844.55,
+              "volume": 603685
+            },
+            {
+              "low": 10844.55,
+              "high": 11132.27,
+              "volume": 489327
+            },
+            {
+              "low": 11132.27,
+              "high": 11420.0,
+              "volume": 163872
+            }
+          ]
+        },
+        "mondayOpen": 7450.0,
+        "mondayOpenDate": "2026-11-30",
+        "latestClose": 7240.0,
+        "latestCloseDate": "2026-12-04",
+        "fridayClose": 7240.0
+      },
+      {
+        "code": "7806",
+        "name": "ＭＴＧ",
+        "close": 7190.0,
+        "gainPct": 16.72,
+        "turnoverThousand": 7913005,
+        "volumeDay": 1198600,
+        "market": "G",
+        "rsi": 45.5,
+        "volumeRatio": 0.96,
+        "volumeAvg20": 371090,
+        "priceAsOf": "2026-11-27",
+        "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+        "ma5": 6518.0,
+        "ma25": 7790.8,
+        "ma75": 8211.87,
+        "ma100": 8076.7,
+        "ma200": 7165.02,
+        "ma250": 6652.38,
+        "ma300": 6253.8,
+        "volumeProfile": {
+          "method": "daily-high-low-uniform-estimate",
+          "periodBars": 120,
+          "poc": 8178.64,
+          "support": null,
+          "resistance": 8178.64,
+          "bins": [
+            {
+              "low": 6080.0,
+              "high": 6235.45,
+              "volume": 315100
+            },
+            {
+              "low": 6235.45,
+              "high": 6390.91,
+              "volume": 415564
+            },
+            {
+              "low": 6390.91,
+              "high": 6546.36,
+              "volume": 382162
+            },
+            {
+              "low": 6546.36,
+              "high": 6701.82,
+              "volume": 424792
+            },
+            {
+              "low": 6701.82,
+              "high": 6857.27,
+              "volume": 478290
+            },
+            {
+              "low": 6857.27,
+              "high": 7012.73,
+              "volume": 533623
+            },
+            {
+              "low": 7012.73,
+              "high": 7168.18,
+              "volume": 738789
+            },
+            {
+              "low": 7168.18,
+              "high": 7323.64,
+              "volume": 894792
+            },
+            {
+              "low": 7323.64,
+              "high": 7479.09,
+              "volume": 1183162
+            },
+            {
+              "low": 7479.09,
+              "high": 7634.55,
+              "volume": 1403140
+            },
+            {
+              "low": 7634.55,
+              "high": 7790.0,
+              "volume": 1495719
+            },
+            {
+              "low": 7790.0,
+              "high": 7945.45,
+              "volume": 1372325
+            },
+            {
+              "low": 7945.45,
+              "high": 8100.91,
+              "volume": 1849104
+            },
+            {
+              "low": 8100.91,
+              "high": 8256.36,
+              "volume": 2333204
+            },
+            {
+              "low": 8256.36,
+              "high": 8411.82,
+              "volume": 1584855
+            },
+            {
+              "low": 8411.82,
+              "high": 8567.27,
+              "volume": 976153
+            },
+            {
+              "low": 8567.27,
+              "high": 8722.73,
+              "volume": 1099485
+            },
+            {
+              "low": 8722.73,
+              "high": 8878.18,
+              "volume": 1262433
+            },
+            {
+              "low": 8878.18,
+              "high": 9033.64,
+              "volume": 1397775
+            },
+            {
+              "low": 9033.64,
+              "high": 9189.09,
+              "volume": 2160882
+            },
+            {
+              "low": 9189.09,
+              "high": 9344.55,
+              "volume": 1144119
+            },
+            {
+              "low": 9344.55,
+              "high": 9500.0,
+              "volume": 174733
+            }
+          ]
+        },
+        "mondayOpen": 7190.0,
+        "mondayOpenDate": "2026-11-30",
+        "latestClose": 5910.0,
+        "latestCloseDate": "2026-12-04",
+        "fridayClose": 5910.0
+      }
+    ],
+    "gainFallbackEnabled": true,
+    "rankingCoverageMinPct": 16.72,
+    "quotesCheckedAt": "2026-12-04 16:10 JST",
+    "quoteSource": "Yahoo Finance via unofficial yfinance (best effort)"
+  },
+  {
     "asOf": "2026-11-20",
     "tradeMonday": "2026-11-24",
     "tradeFriday": "2026-11-27",
