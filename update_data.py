@@ -180,6 +180,8 @@ def maybe_price_history(code: str, until: str):
         'volumeDay': int(last['Volume']),
         'volumeDayAsOf': until,
         'turnoverEstimateThousand': round(float(last['Close'])*float(last['Volume'])/1000),
+        'turnoverThousand': math.floor(float(last['Low'])*float(last['Volume'])/1000),
+        'turnoverBasis': 'daily-low-times-volume-lower-bound',
         'turnoverEstimateMethod': 'close times daily volume; not actual traded value',
         'priceSource': 'Yahoo Finance via yfinance / auto, cross-check recommended',
     }
@@ -257,7 +259,7 @@ def friday_update():
         if saved.get('asOf')==asof:
             print(f'[INFO] Ranking {asof} already saved; refreshing enrichment')
             previous = {x['code']: x for x in saved.get('candidates', [])}
-            stocks = [{**previous.get(x['code'], {}), **x} for x in stocks]
+            stocks = [{**{k:v for k,v in previous.get(x['code'], {}).items() if k not in ('volumeDay','turnoverThousand','volumeDayAsOf','turnoverBasis')}, **x} for x in stocks]
     # User-authorized fallback bands; retain strict candidates first.
     eligible = [s for s in stocks if 3 <= s['gainPct'] <= 25 and s['close'] >= 250]
     def tier(s):
@@ -269,6 +271,8 @@ def friday_update():
     for s in eligible[:40]:
         try:s.update(maybe_price_history(s['code'],asof))
         except Exception as exc:print(f"[WARN] technicals for {s['code']}: {exc}",file=sys.stderr)
+    for stock in stocks:
+        stock['dailyLiquidityVerified'] = bool(stock.get('volumeDayAsOf') == asof and stock.get('volumeDay', 0) >= 10000 and stock.get('turnoverThousand', 0) >= 50000 and stock.get('close', 0) >= 250)
     enrich_earnings(stocks)
     out={"asOf":asof,"source":"traders.co.jp weekly ranking; Yahoo Finance charts where available", "sourceStatus":"automatic-partial","lastCheckedAt":now.strftime('%Y-%m-%d %H:%M JST'), "candidates":stocks,"gainFallbackEnabled":True,"rankingCoverageMinPct":min(s['gainPct'] for s in stocks)}
     assert len(out['candidates'])>=10
