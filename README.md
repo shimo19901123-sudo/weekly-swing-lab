@@ -85,3 +85,13 @@
 - 事前固定済みなら `sunday_picks.json` の対象週 `pickedCodes` の順番と `universe` の保存情報を使い、ランキング再取得や端末の手入力で差し替えない。日次価格だけは更新する。保存済み0件と未固定は別表示。
 - 候補ごとの判定は次の固定時に記録される。古い記録には後から入れず、金曜振り返りは当時と同じ判定を表示。
 - 開発確認：`python -m unittest discover -s tests`。
+
+
+## JPX信用残・空売り取得と公開利用許諾
+
+- jpx_margin.py は銘柄別信用取引残高の日次PDFの株数・前日比を解析し、内訳合計と照合する実装です。jpx_shorts.py は空売り公表Excelの報告者別情報を解析します。公表されない残高はゼロと扱いません。
+- JPXの[サイト利用条件](https://www.jpx.co.jp/term-of-use/)には二次利用・再配信の制限があります。公開GitHub Pagesへのデータ自動保存は許諾を確認するまで無効です。許諾の範囲で公開が認められた場合に限って、リポジトリのActions変数 JPX_REPUBLICATION_AUTHORIZED を true に設定してください。変数が未設定の場合は取得せず、管理画面に利用許諾待ちを表示します。
+- JPX公表元：[信用残](https://www.jpx.co.jp/markets/statistics-equities/margin/01.html)・[空売り](https://www.jpx.co.jp/markets/public/short-selling/)。自動取得未確認の場合は公式資料を直接参照してください。認証情報は公開リポジトリに保存しません。
+- 12:00・18:00 JSTの補助更新と既存ワークフローは同じconcurrency groupを使います。実行予定時刻は厳密な保証ではありません。
+- 新しい累積成績は完全な事前固定週の100株紙上損益のみを集計し、週末確定損益による最大下落額を示します。日中最大ドローダウンや実取引成績ではありません。
+- Pythonの回帰テストは python -m unittest -v test_refresh_safety。外部取得・公開画面の運用確認はActionsログとデータ基準日で別途確認してください。
