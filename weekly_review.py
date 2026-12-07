@@ -6,6 +6,8 @@ A historical seed is labeled retrospective and excluded from strategy learning.
 """
 from __future__ import annotations
 
+from safe_json import atomic_json_write
+
 from strategy_evidence import analyze_ohlcv, evidence
 
 import argparse
@@ -40,7 +42,7 @@ def write_json(path, obj):
     path.parent.mkdir(parents=True, exist_ok=True)
     txt = json.dumps(obj, ensure_ascii=False, indent=2, allow_nan=False) + '\n'
     if not path.exists() or path.read_text(encoding='utf-8') != txt:
-        path.write_text(txt, encoding='utf-8')
+        atomic_json_write(path,obj)
 
 
 def finite(n):
