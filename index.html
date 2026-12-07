@@ -307,7 +307,7 @@
     <p class="note">※株価・出来高はYahoo Finance経由の非公式データであり、遅延・欠損・後日訂正があります。基準日より後に遡って作成した記録は「過去日足から復元」と明示します。売買主体、信用残、企業IR、翌日の方向は確定できません。メモはこの端末内に保存され、他端末には自動同期されません。</p>
   </div>
 </section>
-<section id="tab-review" class="hide">
+<section id="tab-review" class="hide"><div class="panel"><h2 class="sect">累積成績（事前固定・完全な週のみ）</h2><div id="performanceSummary" class="note">集計待ち</div></div>
  <div class="panel"><h2 class="sect">金曜日の結果・振り返り記録</h2>
   <p class="note">選定時に固定した候補を、翌週の初営業日の始値で100株買い、金曜終値で売った<strong>仮想取引</strong>として検証。過去の結果を見て選び直した銘柄は「遡及参考」で区別し、学習データには使いません。未取得価格は損益ゼロ扱いしません。</p>
   <div class="tools"><label class="toggle">記録週 <select id="reviewSelect"><option value="">確認中</option></select></label><button class="btn" id="reviewRefresh">結果を再読込</button><span class="grow"></span><button class="btn" id="reviewExport" disabled>表示中レポートをJSON保存</button></div>
@@ -1036,6 +1036,7 @@ function renderRefreshHealth(){
  const el=$('refreshHealth');if(!el)return;
  const arr=data.candidates||[];
  const specs=[
+ ['基準日のテクニカル','technicalFetchStatus','technicalCheckedAt','priceAsOf','priceSource','technicalLastSuccessAt','technicalFetchError','Yahoo Finance'],
  ['株価','latestQuoteStatus','latestQuoteCheckedAt','latestQuoteAsOf','latestQuoteSource',null,null,'Yahoo Finance'],
  ['信用残','creditFetchStatus','creditCheckedAt','creditAsOf','creditSource','creditLastSuccessAt','creditFetchError','JPX'],
  ['機関空売り','shortFetchStatus','shortCheckedAt','shortPublicationCheckedThrough',null,'shortLastSuccessAt','shortFetchError','JPX（公表日の範囲）'],
@@ -1218,7 +1219,18 @@ function researchRiskHtml(r){
  if(typeof q.entryRR==='number'&&q.entryRR<2)warnings.push('寄付仮RR2未満');
  return '<div class="reviewpoints"><b>追加リスク評価（研究用・点数変更なし）</b><p>25MA乖離 '+fmt(q.ma25DeviationPct,'%')+' ／ 寄付ギャップ '+fmt(q.entryGapPct,'%')+'</p><p>事前仮RR '+fmt(q.estimatedRR)+' ／ 寄付仮RR '+fmt(q.entryRR)+'</p><p>支持帯距離 '+fmt(q.supportDistancePct,'%')+'</p><p class="negative">'+esc(warnings.join(' ／ ')||'該当警戒なし（未検証項目は別途確認）')+'</p></div>';
 }
+function renderPerformanceSummary(){
+ const el=$('performanceSummary');if(!el)return;
+ const p=learningState?.performance;
+ if(!p){el.textContent='集計待ち：週次学習処理で生成します。';return;}
+ const money=v=>has(v)?yen(Number(v)):'未算出';
+ el.innerHTML='<p>対象 '+esc(p.completeWeeks)+'週・'+esc(p.trades)+'銘柄 ／ 勝率 '+(has(p.winRatePct)?pct(p.winRatePct):'未算出')+'</p>'+
+ '<p>累積損益 '+money(p.grossProfit100Total)+' ／ 1取引の平均損益 '+money(p.expectancy100)+'</p>'+
+ '<p>平均利益 '+money(p.averageProfit)+' ／ 平均損失 '+money(p.averageLoss)+' ／ PF '+(has(p.profitFactor)?esc(p.profitFactor):'未算出（損失なし又はデータなし）')+'</p>'+
+ '<p>週末確定損益の最大下落額 '+money(p.weeklyRealizedDrawdownYen)+'</p><p class="note">'+esc(p.limitations||'')+'</p>';
+}
 function renderReview(preferred){
+ renderPerformanceSummary();
  const opts=reviewList.map(r=>`<option value="${esc(r.asOf)}" ${r.asOf===preferred?'selected':''}>${esc(r.tradeFriday||r.asOf)}（基準 ${esc(r.asOf)}）</option>`);
  const select=$('reviewSelect');const previous=preferred||select.value;
  select.innerHTML=opts.join('')||'<option value="">まだ記録なし</option>';
