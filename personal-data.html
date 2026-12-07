@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SWING LAB 個人用データ</title><style>
+:root{color-scheme:light dark}body{font:16px system-ui,sans-serif;margin:auto;padding:16px;max-width:900px}section{border:1px solid #8885;border-radius:12px;padding:14px;margin:16px 0}h1{font-size:1.5rem}h2{font-size:1.15rem}p{line-height:1.5}button,select,input{font:inherit;max-width:100%;margin:6px 0;padding:8px}button{cursor:pointer}table{border-collapse:collapse;font-size:.9rem;min-width:580px}th,td{border-bottom:1px solid #8885;padding:9px;text-align:left;white-space:nowrap}td:last-child{white-space:normal}.scroll{overflow:auto}.note{font-size:.86rem;opacity:.8}a{overflow-wrap:anywhere}
+</style></head><body><a href="./index.html">← アプリへ戻る</a><h1>個人用データ取込</h1><p>CSVはブラウザのメモリ内のみで処理します。外部送信・GitHub保存・固定銘柄や選定スコアの変更は行いません。再読込すると消えます。利用条件に従い、ご自身が利用できるデータだけを選択してください。</p>
+<section><h2>CSVの種類</h2><label>データ種別 <select id="kind"><option value="credit">信用残</option><option value="short">機関空売り</option><option value="market">市場指標（任意の時系列）</option></select></label><p class="note" id="format"></p><button id="template">空のCSVひな形</button><div><input id="file" type="file" accept=".csv,text/csv" aria-label="CSVファイル"></div><button id="clear">取込結果を消去</button><p id="status" role="status"></p><div class="scroll"><table id="out"></table></div></section>
+<section><h2>情報取得元・経済イベント</h2><p><a href="https://www.jpx.co.jp/markets/statistics-equities/margin/01.html" target="_blank" rel="noopener noreferrer">JPX 信用残</a> ／ <a href="https://www.jpx.co.jp/markets/public/short-selling/" target="_blank" rel="noopener noreferrer">JPX 空売り</a> ／ <a href="https://www.jpx.co.jp/listing/event-schedules/financial-announcement/index.html" target="_blank" rel="noopener noreferrer">JPX 決算予定</a></p><p><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener noreferrer">FOMC</a> ／ <a href="https://www.bls.gov/schedule/" target="_blank" rel="noopener noreferrer">米CPI・雇用統計の予定</a> ／ <a href="https://www.boj.or.jp/about/calendar" target="_blank" rel="noopener noreferrer">日銀公表予定</a></p><p><a href="https://www.traders.co.jp/market_jp/stock_ranking/price_up/week/all/all" target="_blank" rel="noopener noreferrer">週間ランキング</a> ／ <a href="https://jp.kabumap.com/" target="_blank" rel="noopener noreferrer">株マップ</a></p><p class="note">リンクは公式確認用です。値の自動取得・決算安全確認を意味しません。市場指標CSVは日経平均、TOPIX、NYダウ、NASDAQ、S&P500、SOX、ドル円、金利、VIX、原油などの手持ちデータを個別の名称・単位で比較します。</p></section>
+<script>
+'use strict';
+const defs={credit:['code','asOf','publishedOn','buy','sell','source'],short:['code','reporter','asOf','publishedOn','shares','ratioPct','source'],market:['name','asOf','value','unit','source']};
+function csvRows(raw){
+ let rows=[],row=[],field='',quoted=false;
+ raw=raw.replace(/^\uFEFF/,'');
+ for(let i=0;i<raw.length;i++){const ch=raw[i];if(quoted){if(ch==='"'){if(raw[i+1]==='"'){field+='"';i++;}else quoted=false;}else field+=ch;}
+ else if(ch==='"'&&field==='')quoted=true;else if(ch===','){row.push(field.trim());field='';}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&raw[i+1]==='\n')i++;row.push(field.trim());if(row.some(Boolean))rows.push(row);row=[];field='';}else field+=ch;}
+ if(quoted)throw Error('引用符が閉じていません');row.push(field.trim());if(row.some(Boolean))rows.push(row);return rows;
+}
+function iso(v){return /^\d{4}-\d{2}-\d{2}$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v}
+function num(v){if(!v||!/^[-+]?\d+(?:\.\d+)?$/.test(v)||!Number.isFinite(Number(v)))throw Error('数値の形式が不正です');return Number(v)}
+function parse(raw,kind,today){
+ const [head,...lines]=csvRows(raw);const def=defs[kind];if(!head||!def||new Set(head).size!==head.length||def.some(k=>!head.includes(k)))throw Error('指定された列名が必要です');
+ if(!lines.length)throw Error('データがありません');const groups=new Map();
+ for(let i=0;i<lines.length;i++){const l=lines[i];if(l.length!==head.length)throw Error((i+2)+'行目：列数が不一致');const r=Object.fromEntries(def.map(k=>[k,l[head.indexOf(k)]]));
+ if(!iso(r.asOf)||r.asOf>today||!/^https:\/\//.test(r.source))throw Error((i+2)+'行目：基準日または出典が不正');
+ if(kind!=='market'&&(!/^[0-9]{3}[0-9A-Z]$/.test(r.code)||!iso(r.publishedOn)||r.publishedOn<r.asOf||r.publishedOn>today))throw Error((i+2)+'行目：銘柄コードまたは公表日が不正');
+ let k;if(kind==='credit'){r.buy=num(r.buy);r.sell=num(r.sell);if(![r.buy,r.sell].every(x=>Number.isSafeInteger(x)&&x>=0))throw Error('株数は非負の整数');k=r.code;}
+ else if(kind==='short'){r.shares=num(r.shares);r.ratioPct=num(r.ratioPct);if(!r.reporter||!Number.isSafeInteger(r.shares)||r.shares<0||r.ratioPct<0||r.ratioPct>100)throw Error('報告者・残高・割合を確認');k=JSON.stringify([r.code,r.reporter]);}
+ else{r.value=num(r.value);if(!r.name||!r.unit)throw Error('名称と単位が必要');k=JSON.stringify([r.name,r.unit]);}
+ if(!groups.has(k))groups.set(k,new Map());const m=groups.get(k),old=m.get(r.asOf);if(old&&JSON.stringify(old)!==JSON.stringify(r))throw Error('同一項目・基準日の重複が不一致');m.set(r.asOf,r);
+ }
+ const results=[];for(const m of groups.values()){const rows=[...m.values()].sort((a,b)=>b.asOf.localeCompare(a.asOf)),a=rows[0],b=rows[1];const pct=(x,y)=>y!==0?((x-y)/Math.abs(y)*100).toFixed(2)+'%':'算出不可';const ratio=(x,y)=>y>0?(x/y).toFixed(2):'算出不可';
+ if(kind==='credit')results.push([a.code,a.asOf,a.publishedOn,a.buy,a.sell,ratio(a.buy,a.sell),b?.asOf||'未取得',b? a.buy-b.buy:'未取得',b?a.sell-b.sell:'未取得',b?pct(a.buy,b.buy):'未取得',b?pct(a.sell,b.sell):'未取得',a.source]);
+ else if(kind==='short')results.push([a.code,a.reporter,a.asOf,a.publishedOn,a.shares,a.ratioPct,b?.asOf||'未取得',b?(a.ratioPct-b.ratioPct).toFixed(4):'未取得',a.source]);
+ else results.push([a.name,a.unit,a.asOf,a.value,b?.asOf||'未取得',b?(a.value-b.value).toFixed(6):'未取得',b&&b.value>0&&a.value>=0?pct(a.value,b.value):'算出不可',a.source]);
+ }return results;
+}
+const labels={credit:['コード','基準日','公表日','買残(株)','売残(株)','信用倍率','比較日','買残増減','売残増減','買残増減率','売残増減率','出典'],short:['コード','報告者','計算日','公表日','残高(株)','割合(%)','比較日','増減(pt)','出典'],market:['指標','単位','基準日','値','比較日','値の差','参考変化率','出典']};
+const $=id=>document.getElementById(id);function clear(){ $('out').replaceChildren();$('status').textContent='未取込';$('file').value='';}
+function setup(){$('format').textContent='UTF-8 CSV列：'+defs[$('kind').value].join(', ')+'。比較は同一項目の取込済み最新2日（前営業日とは限りません）。未公表・未取得はゼロではありません。';clear();}
+$('kind').onchange=setup;$('clear').onclick=clear;$('template').onclick=()=>{const url=URL.createObjectURL(new Blob(['\uFEFF'+defs[$('kind').value].join(',')+'\n'],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download=$('kind').value+'-template.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+$('file').onchange=async()=>{const file=$('file').files[0];if(!file)return;const kind=$('kind').value;try{if(file.size>5e6)throw Error('5MB以下のCSVを選択');const raw=await file.text();if(kind!==$('kind').value||$('file').files[0]!==file)return;const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10), rows=parse(raw,kind,today);$('out').replaceChildren();for(const [i,values] of [labels[kind],...rows].entries()){const tr=document.createElement('tr');for(const value of values){const td=document.createElement(i?'td':'th');td.textContent=String(value);tr.append(td);}$('out').append(tr);}$('status').textContent=rows.length+'項目を端末内で表示。自動選定には反映しません。';}catch(e){$('out').replaceChildren();$('status').textContent='取込失敗：'+e.message;}};
+setup();
+</script></body></html>
