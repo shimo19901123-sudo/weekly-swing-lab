@@ -1021,6 +1021,43 @@ def calculate_learning(reports, min_weeks=16):
     return result
 
 
+def performance_summary(reports):
+    """Descriptive paper-trade statistics, separate from score learning."""
+    weeks=sorted((r for r in reports if r.get('complete') and r.get('selectionMode')=='pretrade_locked'
+                  and r.get('learningEligible') is True),key=lambda r:r['asOf'])
+    trades=[]; weekly=[]; excluded=0
+    for r in weeks:
+        picks=r.get('picks') or []
+        if not picks or len(picks)!=r.get('expectedCount') or any(not finite(p.get('grossProfit100')) for p in picks):
+            excluded+=1
+            continue
+        values=[float(p['grossProfit100']) for p in picks]
+        weekly.append(sum(values)); trades.extend(picks)
+    def stats(rows):
+        v=[float(x['grossProfit100']) for x in rows]
+        wins=[x for x in v if x>0]; losses=[x for x in v if x<0]
+        return dict(trades=len(v),winRatePct=round(100*len(wins)/len(v),2) if v else None,
+            grossProfit100Total=round(sum(v),2) if v else None,
+            averageProfit=round(sum(wins)/len(wins),2) if wins else None,
+            averageLoss=round(sum(losses)/len(losses),2) if losses else None,
+            profitFactor=round(sum(wins)/-sum(losses),4) if losses else None,
+            expectancy100=round(sum(v)/len(v),2) if v else None)
+    equity=peak=drawdown=0.0
+    for change in weekly:
+        equity+=change
+        peak=max(peak,equity)
+        drawdown=max(drawdown,peak-equity)
+    groups={}
+    for p in trades:
+        for k,v in (p.get('features') or {}).items():
+            if isinstance(v,bool):
+                groups.setdefault(k+('=true' if v else '=false'),[]).append(p)
+    return dict(**stats(trades),completeWeeks=len(weekly),excludedInvalidWeeks=excluded,
+        weeklyRealizedDrawdownYen=round(drawdown,2) if weekly else None,
+        byFeature={k:stats(v) for k,v in sorted(groups.items())},
+        limitations='税・手数料前の100株紙上損益。最大下落額は週末確定損益の累積値から算出し、日中の最大ドローダウンではない。少数標本のため戦略優位性の証明ではない。')
+
+
 def learn():
     idx=read_json(INDEX,{'reports':[]})
     reports=[]
@@ -1028,6 +1065,7 @@ def learn():
         f=ROOT/x['reportPath']
         if f.exists():reports.append(read_json(f,{}))
     latest=calculate_learning(reports)
+    latest['performance']=performance_summary(reports)
     previous=read_json(LEARNING,{})
     # Preserve prior active weights unless a new validated config supersedes it.
     # Never silently discard live weights due to temporary data incompleteness.
