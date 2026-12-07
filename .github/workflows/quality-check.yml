@@ -4,6 +4,7 @@ on:
     paths:
       - '**.py'
       - 'index.html'
+      - 'personal-data.html'
       - 'tests/**'
       - 'requirements.txt'
       - '.github/workflows/**'
@@ -35,10 +36,12 @@ jobs:
         run: |
           node - <<'NODE'
           const fs=require('node:fs');
-          const html=fs.readFileSync('index.html','utf8');
+          for(const file of ['index.html','personal-data.html']){
+          const html=fs.readFileSync(file,'utf8');
           for(const m of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)){
             if(/application\/json/.test(m[1])) JSON.parse(m[2]);
             else new Function(m[2]);
+          }
           }
           console.log('Embedded JavaScript and JSON parse successfully');
           NODE
