@@ -120,6 +120,31 @@ class RefreshSafety(unittest.TestCase):
         row['learningPolicyVersion']=2
         self.assertEqual(review.calculate_learning([row])['totalCompleteWeeks'],1)
 
+    def test_rank_market_coverage_and_permissions(self):
+        from unittest.mock import Mock
+        fetch=Mock(side_effect=AssertionError('should not download'))
+        with patch.dict('os.environ',{'TRADERS_REPUBLICATION_AUTHORIZED':''}):
+            with self.assertRaises(PermissionError):
+                updater.fetch_weekly_universe(fetcher=fetch)
+        fetch.assert_not_called()
+        def row(code,market,pct):
+            return {'code':code,'market':market,'close':1000,'gainPct':pct}
+        pages=[('2026-12-04',[row('1234','P',10)]),
+               ('2026-12-04',[row('1234','P',10),row('2345','P',9)]),
+               ('2026-11-27',[row('3456','S',8)]),
+               ('2026-12-04',[row('4567','G',7)])]
+        coverage={}
+        with patch.dict('os.environ',{'TRADERS_REPUBLICATION_AUTHORIZED':'true'}), patch.object(updater,'parse_ranking',side_effect=pages):
+            fetch=Mock(return_value='fixture')
+            day,rows=updater.fetch_weekly_universe(coverage,fetch)
+        self.assertEqual(day,'2026-12-04')
+        self.assertEqual([x['code'] for x in rows],['1234','2345','4567'])
+        self.assertEqual(coverage['shortfall'],297)
+        self.assertEqual(coverage['pages'][2]['status'],'failed')
+        self.assertIn('/week/tp/all',fetch.call_args_list[1].args[0])
+        self.assertIn('/week/ts/all',fetch.call_args_list[2].args[0])
+        self.assertIn('/week/tg/all',fetch.call_args_list[3].args[0])
+
     def test_secondary_earnings_gate(self):
         self.assertTrue(review.earnings_in_week({'earningsSecondaryDates':['2026-12-09']},
             '2026-12-07', '2026-12-11'))
