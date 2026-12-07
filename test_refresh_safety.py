@@ -43,15 +43,61 @@ class RefreshSafety(unittest.TestCase):
 
     def test_jpx_margin_share_row(self):
         from jpx_margin import parse_line
-        line = 'B 極洋 普通株式 プライム 貸 13010 JP3257200000 株数 Shs. 12,700 3,700 0.1% 93,400 6,300 0.8% 5,300 2,000 7,400 1,700 40,800 ▲ 300 52,600 6,600'
+        line = 'B テスト株式 プライム 貸 12340 JP0000000000 株数 Shs. 12,700 3,700 0.1% 93,400 6,300 0.8% 5,300 2,000 7,400 1,700 40,800 ▲ 300 52,600 6,600'
         code, row = parse_line(line)
-        self.assertEqual(code, '1301')
+        self.assertEqual(code, '1234')
         self.assertEqual(row['creditBuy'], 93400)
         self.assertEqual(row['creditSell'], 12700)
         self.assertEqual(row['creditPreviousBuy'], 87100)
         self.assertEqual(row['creditPreviousSell'], 9000)
         self.assertIsNone(parse_line(line.replace('93,400','93,401')))
         self.assertIsNone(parse_line(line.replace('株数 Shs.','金額 Val.')))
+
+    def test_short_disclosure_fraction_and_prior_report(self):
+        from jpx_shorts import parse_sheet
+        df=pd.DataFrame([
+            ['銘柄コード','商号・名称・氏名','計算年月日','空売り残高割合',
+             '空売り残高数量','直近計算年月日','直近空売り残高割合'],
+            ['1234','Example Fund','2026-12-03',0.006,10000,'2026-12-01',0.005],
+            ['1234','個人','2026-12-03',0.006,10000,'2026-12-01',0.005],
+        ])
+        rows=parse_sheet(df,'2026-12-07','https://www.jpx.co.jp/example.xls',{'1234'})
+        self.assertEqual(len(rows),1)
+        self.assertEqual(rows[0]['ratioPct'],0.6)
+        self.assertEqual(rows[0]['deltaPp'],0.1)
+        self.assertEqual(rows[0]['publishedOn'],'2026-12-07')
+        self.assertEqual(parse_sheet(df,'2026-12-07','',{'9999'}),[])
+
+    def test_permission_guard_prevents_download(self):
+        import jpx_margin, jpx_shorts
+        for module,refresh,key in ((jpx_margin,jpx_margin.refresh_margin,'credit'),
+                                   (jpx_shorts,jpx_shorts.refresh_shorts,'short')):
+            stocks=[{'code':'1234','creditBuy':100}]
+            with patch.dict('os.environ',{'JPX_REPUBLICATION_AUTHORIZED':''}), patch.object(module,'get') as get:
+                refresh(stocks)
+                get.assert_not_called()
+            self.assertEqual(stocks[0][key+'FetchStatus'],'license_required')
+            self.assertEqual(stocks[0]['creditBuy'],100)
+
+    def test_legacy_candidates_retried(self):
+        rows=[{'code':'1234','gainPct':10,'close':1000},
+              {'code':'5678','gainPct':20,'close':1000},
+              {'code':'9999','gainPct':30,'close':1000}]
+        self.assertEqual([x['code'] for x in updater.refresh_targets(rows)],['1234','5678'])
+
+    def test_performance_excludes_retrospective_and_incomplete(self):
+        def report(asof,mode,complete,profits):
+            return dict(asOf=asof,selectionMode=mode,complete=complete,learningEligible=True,
+                        expectedCount=len(profits),picks=[{'grossProfit100':x} for x in profits])
+        rows=[report('2026-11-06','pretrade_locked',True,[1000,-500]),
+              report('2026-11-13','pretrade_locked',True,[-1000]),
+              report('2026-11-20','pretrade_locked',False,[99999]),
+              report('2026-10-30','retrospective_initial_reference',True,[99999])]
+        result=review.performance_summary(rows)
+        self.assertEqual(result['grossProfit100Total'],-500)
+        self.assertEqual(result['weeklyRealizedDrawdownYen'],1000)
+        self.assertEqual(result['trades'],3)
+        self.assertEqual(result['profitFactor'],0.6667)
 
     def test_secondary_earnings_gate(self):
         self.assertTrue(review.earnings_in_week({'earningsSecondaryDates':['2026-12-09']},
