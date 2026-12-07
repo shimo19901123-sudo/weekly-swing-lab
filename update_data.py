@@ -313,8 +313,6 @@ def enrich_sector_metadata(stocks, asof):
     for stock in stocks:
         stock['sectorMetadataStatus'] = 'not-attempted'
     for stock in stocks:
-        if stock.get('volumeDayAsOf') != asof:
-            continue
         stock['sectorMetadataCheckedAt'] = datetime.now(JST).isoformat()
         stock['sectorMetadataSource'] = 'https://finance.yahoo.com/quote/' + stock['code'] + '.T/'
         try:
@@ -338,8 +336,6 @@ def enrich_earnings_secondary(stocks, asof):
     from datetime import date
     for stock in stocks:
         stock['earningsSecondaryStatus'] = 'not-attempted'
-        if stock.get('volumeDayAsOf') != asof:
-            continue
         stock['earningsSecondaryCheckedAt'] = datetime.now(JST).isoformat()
         stock['earningsSecondarySource'] = 'https://finance.yahoo.com/quote/' + stock['code'] + '.T/'
         try:
@@ -402,6 +398,13 @@ def friday_update():
     print(f'[OK] Friday ranking updated: {asof}, {len(stocks)} stocks')
 
 
+def refresh_targets(stocks):
+    def tier(s):
+        g=s.get('gainPct',0)
+        return next((i for i,(lo,hi) in enumerate(((5,12),(5,15),(5,20),(3,25))) if lo<=g<=hi),4)
+    return sorted((s for s in stocks if 3<=s.get('gainPct',0)<=25 and s.get('close',0)>=250),key=tier)[:40]
+
+
 def refresh_week_quotes(data, now=None, history_fn=None):
     """Refresh only dated quotes; never alter frozen picks or selection inputs."""
     now = now or datetime.now(JST)
@@ -439,8 +442,7 @@ def refresh_week_quotes(data, now=None, history_fn=None):
     # Separate quote records support fixed codes absent from the current ranking.
     records = data.setdefault('fixedQuoteRecords', {})
     wanted = list(dict.fromkeys(sorted(codes) + [
-        str(s['code']) for s in data['candidates']
-        if s.get('volumeDayAsOf') == data['asOf'] and 3 <= s.get('gainPct', 0) <= 25][:40]))
+        str(s['code']) for s in refresh_targets(data['candidates'])]))
     if today < mon:
         return
     for code in wanted:
@@ -495,7 +497,25 @@ def daily_update():
         return
     before=json.dumps(data,sort_keys=True)
     asof=data['asOf']
-    candidates=[x for x in data['candidates'] if x.get('volumeDayAsOf')==asof and 3<=x.get('gainPct',0)<=25][:40]
+    candidates=refresh_targets(data['candidates'])
+    # The ranking can predate the upgraded schema. Retry missing Friday evidence,
+    # but never substitute the current trading day's volume or price.
+    for stock in candidates:
+        if stock.get('volumeDayAsOf')==asof and all(stock.get(k) is not None for k in
+            ('ma5','ma25','ma75','ma100','ma200','ma250','ma300','rsi','volumeRatio')):
+            continue
+        stock['technicalCheckedAt']=datetime.now(JST).isoformat()
+        try:
+            result=maybe_price_history(stock['code'],asof)
+            bars=result.get('ohlcvEvidence') or []
+            if not bars or bars[-1]['date']!=asof or abs(float(bars[-1]['close'])-float(stock['close']))>0.01:
+                raise ValueError('Ranking close and exact-date history do not match')
+            stock.update(result,technicalFetchStatus='retrieved',technicalLastSuccessAt=stock['technicalCheckedAt'])
+        except Exception as exc:
+            stock.update(technicalFetchStatus='failed',technicalFetchError=str(exc)[:180])
+        stock['dailyLiquidityVerified']=bool(stock.get('volumeDayAsOf')==asof and
+            stock.get('volumeDay',0)>=10000 and stock.get('turnoverThousand',0)>=50000 and stock.get('close',0)>=250)
+
     enrich_earnings(data['candidates'])
     enrich_earnings_secondary(candidates, asof)
     enrich_sector_metadata([x for x in candidates if x.get('sectorMetadataStatus')!='retrieved'], asof)
