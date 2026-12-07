@@ -514,6 +514,40 @@ def refresh_week_quotes(data, now=None, history_fn=None):
             ) if k in stock}
 
 
+def run_refresh_stage(data, key, action, rows=None, status_key=None):
+    """One stage failure must not suppress independent data updates."""
+    health=data.setdefault('refreshStages',{})
+    old=health.get(key) or {}
+    result={'checkedAt':datetime.now(JST).isoformat(),
+            'lastSuccessAt':old.get('lastSuccessAt'),
+            'consecutiveFailures':old.get('consecutiveFailures',0)}
+    try:
+        action()
+        states=[row.get(status_key) for row in rows] if rows is not None and status_key else []
+        result['attempted']=len(states)
+        result['failedCount']=states.count('failed')
+        result['retrievedCount']=sum(x in ('retrieved','no_new_disclosure') for x in states)
+        result['otherCount']=len(states)-result['failedCount']-result['retrievedCount']
+        if states and result['failedCount']==len(states):
+            result['status']='failed'
+        elif states and all(x=='license_required' for x in states):
+            result['status']='license_required'
+        elif states and result['retrievedCount']!=len(states):
+            result['status']='partial'
+        elif states:
+            result['status']='retrieved'
+        else:
+            result['status']='completed_unverified'
+        if result['status']=='retrieved':
+            result['lastSuccessAt']=datetime.now(JST).isoformat()
+        result['consecutiveFailures']=int(result['consecutiveFailures'] or 0)+1 if result['status']=='failed' else 0
+    except Exception as exc:
+        result.update(status='failed',error=type(exc).__name__,consecutiveFailures=int(result['consecutiveFailures'] or 0)+1)
+        print(f'[WARN] Refresh stage {key}: {type(exc).__name__}',file=sys.stderr)
+    health[key]=result
+    return result
+
+
 def daily_update():
     if not DATA.exists():return
     data=json.loads(DATA.read_text())
@@ -541,14 +575,15 @@ def daily_update():
         stock['dailyLiquidityVerified']=bool(stock.get('volumeDayAsOf')==asof and
             stock.get('volumeDay',0)>=10000 and stock.get('turnoverThousand',0)>=50000 and stock.get('close',0)>=250)
 
-    enrich_earnings(data['candidates'])
-    enrich_earnings_secondary(candidates, asof)
-    enrich_sector_metadata([x for x in candidates if x.get('sectorMetadataStatus')!='retrieved'], asof)
-    refresh_margin(candidates)
-    refresh_shorts(candidates)
-    data['dailyRefreshCheckedAt']=datetime.now(JST).isoformat()
+    run_refresh_stage(data,'earningsListing',lambda:enrich_earnings(data['candidates']))
+    run_refresh_stage(data,'earningsSecondary',lambda:enrich_earnings_secondary(candidates,asof),candidates,'earningsSecondaryStatus')
+    sector_targets=[x for x in candidates if x.get('sectorMetadataStatus')!='retrieved']
+    run_refresh_stage(data,'sectorMetadata',lambda:enrich_sector_metadata(sector_targets,asof),sector_targets,'sectorMetadataStatus')
+    run_refresh_stage(data,'credit',lambda:refresh_margin(candidates),candidates,'creditFetchStatus')
+    run_refresh_stage(data,'short',lambda:refresh_shorts(candidates),candidates,'shortFetchStatus')
     # Existing UI consumes dated session closes, never a noon bar as final.
-    refresh_week_quotes(data)
+    run_refresh_stage(data,'quotes',lambda:refresh_week_quotes(data),candidates,'latestQuoteStatus')
+    data['dailyRefreshCheckedAt']=datetime.now(JST).isoformat()
     if json.dumps(data,sort_keys=True)!=before:
         data['lastCheckedAt']=datetime.now(JST).strftime('%Y-%m-%d %H:%M JST')
         atomic_json_write(DATA,data)
