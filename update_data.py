@@ -19,6 +19,7 @@ from zoneinfo import ZoneInfo
 import requests
 from bs4 import BeautifulSoup
 from jpx_margin import refresh_margin
+from jpx_shorts import refresh_shorts
 
 ROOT = Path(__file__).parent
 DATA = ROOT / "data.json"
@@ -387,6 +388,7 @@ def friday_update():
     enrich_earnings_secondary(eligible[:40], asof)
     enrich_sector_metadata(eligible[:40], asof)
     refresh_margin(eligible[:40])
+    refresh_shorts(eligible[:40])
     out={"asOf":asof,"source":"traders.co.jp weekly ranking; Yahoo Finance charts where available", "sourceStatus":"automatic-partial","lastCheckedAt":now.strftime('%Y-%m-%d %H:%M JST'), "candidates":stocks,"gainFallbackEnabled":True,"rankingCoverageCount":len(stocks),"rankingCoverageTarget":300,"rankingCoverageMinPct":min(s['gainPct'] for s in stocks)}
     assert len(out['candidates'])>=10
     if DATA.exists():
@@ -498,6 +500,7 @@ def daily_update():
     enrich_earnings_secondary(candidates, asof)
     enrich_sector_metadata([x for x in candidates if x.get('sectorMetadataStatus')!='retrieved'], asof)
     refresh_margin(candidates)
+    refresh_shorts(candidates)
     data['dailyRefreshCheckedAt']=datetime.now(JST).isoformat()
     # Existing UI consumes dated session closes, never a noon bar as final.
     refresh_week_quotes(data)
