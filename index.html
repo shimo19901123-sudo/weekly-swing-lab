@@ -771,16 +771,19 @@ let pool=sortedCandidates(),chosen=[];if(data.gainFallbackEnabled)pool.sort((a,b
 for(let s of pool)if(verdict(s)==='条件確認済'&&chosen.length<5)chosen.push(s);return chosen}
 function maSummary(s){let z=info(s);if(!has(z.ma5)||!has(z.ma25))return 'MA未確認';let label=s.close>Number(z.ma5)&&Number(z.ma5)>Number(z.ma25)?'短期上向き':'短期要警戒';return label+' '+(['ma75','ma100','ma200','ma250','ma300'].filter(k=>has(z[k])).length)+'/5長期MA'}
 function badges(s){let z=info(s),v=verdict(s),[m,f]=weekDays(data.asOf),q=profileValues(s),res=[];let risk=pickSnapshots.find(x=>x.asOf===data.asOf)?.universe?.find(x=>x.code===s.code)?.weekendRisk;if(risk?.needsReview)res.push('<span class="chip bad">週末の懸念見出しあり・一次情報待ち</span>');res.push(`<span class="chip ${v==='条件確認済'?'good':v.startsWith('除外')?'bad':'alert'}">${esc(v)}</span>`);res.push(`<span class="chip ${has(z.volumeDay)&&Number(z.volumeDay)>=10000?'good':'alert'}">出来高 ${has(z.volumeDay)?num(z.volumeDay)+'株':'未確認'}</span>`);res.push(`<span class="chip">${esc(maSummary(s))}</span>`);const dowLabels={'higher-highs-higher-lows':'高値・安値切り上げ','lower-highs-lower-lows':'高値・安値切り下げ','mixed':'方向不一致','unconfirmed':'未確定'};if(z.dowEvidence)res.push('<span class="chip">ダウ '+esc(dowLabels[z.dowEvidence.trend]||'未確定')+'</span>');const nLabels={'breakout':'高値突破','pullback-watch':'押し目監視','unconfirmed':'未確定'};if(z.nWaveEvidence)res.push('<span class="chip">N字 '+esc(nLabels[z.nWaveEvidence.status]||'未確定')+'</span>');if(z.bollinger20&&has(z.bollinger20.upper3)&&has(z.bollinger20.lower3))res.push('<span class="chip">BB±3σ '+num(z.bollinger20.lower3)+'〜'+num(z.bollinger20.upper3)+'円</span>');if(q.sup!==null)res.push(`<span class="chip">支持参考 ${num(q.sup)}円</span>`);if(q.res!==null)res.push(`<span class="chip">抵抗参考 ${num(q.res)}円</span>`);if(z.rsi!==undefined)res.push(`<span class="chip">RSI ${esc(z.rsi)}</span>`);if(has(z.creditBuy)&&has(z.creditSell))res.push(`<span class="chip">信用倍率 ${Number(z.creditSell)>0?(Number(z.creditBuy)/Number(z.creditSell)).toFixed(1)+'倍':'売残0'}</span>`);if(z.sector){let sig=flowSignal(flowRecords[z.sector]);res.push(`<span class="chip">業種・テーマ ${esc(z.sector)} ${sig.score===null?'（未判定）':esc(sig.grade)}</span>`)}if(z.earnings)res.push(`<span class="chip ${z.earnings>=m&&z.earnings<=f?'bad':''}">決算 ${esc(fmtDate(z.earnings))}</span>`);return res.join('')}
+function referenceIntraday(s,mon,fri){
+ return s.latestQuoteStatus==='retrieved'&&s.latestQuoteIsIntraday===true&&has(s.latestQuote)&&Number(s.latestQuote)>0&&s.latestQuoteAsOf>=mon&&s.latestQuoteAsOf<=fri&&s.latestQuoteAsOf>(s.latestCloseDate||'');
+}
 function weekPriceMarkup(s){
  let [mon,fri]=weekDays(data.asOf),hasMon=has(s.mondayOpen)&&s.mondayOpenDate===mon,
- closeDay=s.latestCloseDate||'',hasClose=has(s.latestClose)&&closeDay>=mon&&closeDay<=fri,
- move=hasMon&&hasClose?(Number(s.latestClose)-Number(s.mondayOpen))/Number(s.mondayOpen)*100:null,
- profit=hasMon&&hasClose?(Number(s.latestClose)-Number(s.mondayOpen))*100:null,
- final=hasClose&&closeDay===fri&&has(s.fridayClose),
+ intraday=referenceIntraday(s,mon,fri),closeDay=intraday?s.latestQuoteAsOf:(s.latestCloseDate||''),value=intraday?s.latestQuote:s.latestClose,hasClose=has(value)&&closeDay>=mon&&closeDay<=fri,
+ move=hasMon&&hasClose?(Number(value)-Number(s.mondayOpen))/Number(s.mondayOpen)*100:null,
+ profit=hasMon&&hasClose?(Number(value)-Number(s.mondayOpen))*100:null,
+ final=!intraday&&hasClose&&closeDay===fri&&has(s.fridayClose),
  source=s.priceSource||data.quoteSource||'未取得';
  return `<div class="weekprices"><div class="pricehead"><span>想定売買週 ${esc(fmtDate(mon))}〜${esc(fmtDate(fri))}</span><span>${final?'金曜確定':'途中経過 / 未確定'}</span></div>
  <div class="pricedata"><div><span class="muted">週初始値 (${fmtDate(mon)})</span><b class="${hasMon?'':'missing'}">${hasMon?num(Number(s.mondayOpen))+'円':'未取得'}</b></div>
- <div><span class="muted">${hasClose?fmtDate(closeDay)+' 終値':'最新終値'}</span><b class="${hasClose?'':'missing'}">${hasClose?num(Number(s.latestClose))+'円':'未取得'}</b></div></div>
+ <div><span class="muted">${hasClose?fmtDate(closeDay)+(intraday?' 途中株価（参考）':' 終値'):'最新終値'}</span><b class="${hasClose?'':'missing'}">${hasClose?num(Number(value))+'円':'未取得'}</b></div></div>
  <div class="pricefoot"><span>週初始値比 <strong class="${move===null?'':move>=0?'positive':'negative'}">${move===null?'--':pct(move)}</strong></span><span>100株参考損益 <strong class="${profit===null?'':profit>=0?'positive':'negative'}">${profit===null?'--':yen(profit)}</strong></span></div>
  <div class="muted" style="font-size:10px;margin-top:7px">週間 ${pct(s.gainPct)} は前週末比。終値は基準日を表示。${s.latestQuoteStatus==='failed'?'最新取得失敗・前回値を保持。':''}${s.latestQuoteIsIntraday&&has(s.latestQuote)?'参考途中株価 '+num(s.latestQuote)+'円（'+esc(s.latestQuoteAsOf)+'、遅延あり）。':''}100株は手数料・税前${final?'（金曜終値での評価）':'（途中時点の評価）'}。</div></div>`
 }
@@ -1047,10 +1050,10 @@ function renderSim(){
  let pick=choices().filter(s=>!s._snapshotMissing),lots=Math.max(1,Math.floor(Number(settings.lots)||100)),fees=Math.max(0,Number(settings.fees)||0),total=0,capital=0,covered=0,provisional=0;
  let content=pick.map(s=>{let u=sim[s.code]||{},[mon,fri]=weekDays(data.asOf),
  a=has(u.buy)?Number(u.buy):(has(s.mondayOpen)&&s.mondayOpenDate===mon?Number(s.mondayOpen):null),
- final=has(s.fridayClose)&&s.latestCloseDate===fri,
- b=has(u.sell)?Number(u.sell):(final?Number(s.fridayClose):(has(s.latestClose)&&s.latestCloseDate>=mon&&s.latestCloseDate<=fri?Number(s.latestClose):null)),
+ final=has(s.fridayClose)&&s.latestCloseDate===fri,intraday=!final&&referenceIntraday(s,mon,fri),
+ b=has(u.sell)?Number(u.sell):(final?Number(s.fridayClose):intraday?Number(s.latestQuote):(has(s.latestClose)&&s.latestCloseDate>=mon&&s.latestCloseDate<=fri?Number(s.latestClose):null)),
  manual=has(u.buy)||has(u.sell),valid=a!==null&&b!==null&&a>0&&b>0,
- status=(manual?'手入力の試算':final?'金曜終値での計算':b!==null?'途中評価 '+fmtDate(s.latestCloseDate):'未取得')+(s.latestQuoteStatus==='failed'?' / 最新取得失敗':''),
+ status=(manual?'手入力の試算':final?'金曜終値での計算':intraday?'途中株価（参考・遅延あり） '+fmtDate(s.latestQuoteAsOf):b!==null?'途中評価 '+fmtDate(s.latestCloseDate):'未取得')+(s.latestQuoteStatus==='failed'?' / 最新取得失敗':''),
  profit=valid?(b-a)*lots-fees:null;
  if(valid){covered++;total+=profit;capital+=a*lots;if(!final||manual)provisional++}
  return `<tr><td><b>${esc(s.name)}</b><br><span class="muted">${esc(s.code)} / ${esc(status)}</span></td>
