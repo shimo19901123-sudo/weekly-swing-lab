@@ -5,6 +5,10 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+
+env:
+  # Only set this repository variable to true after written permission for republication.
+  JPX_REPUBLICATION_AUTHORIZED: ${{ vars.JPX_REPUBLICATION_AUTHORIZED }}
 concurrency:
   group: swing-lab-market-data
   cancel-in-progress: false
