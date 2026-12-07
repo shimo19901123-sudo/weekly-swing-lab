@@ -74,11 +74,19 @@ def enrich_one(stock, asof, today, history_fn=None, trade_dates=None, relaxed=Fa
     df = normalize_dates(df.dropna(subset=['Open', 'High', 'Low', 'Close', 'Volume']))
     changed = False
     cutoff = df.loc[df['_date'] <= asof]
-    if len(cutoff) >= 27 and str(cutoff.iloc[-1]['_date']) == asof:
+    if (len(cutoff) >= 27 and str(cutoff.iloc[-1]['_date']) == asof
+            and abs(float(cutoff.iloc[-1]['Close'])-float(stock['close'])) <= 0.01):
         closes = cutoff['Close'].astype(float)
         volumes = cutoff['Volume'].astype(float)
         tech = {'priceAsOf': asof,
                 'priceSource': 'Yahoo Finance via yfinance (非公式・要照合)'}
+        last=cutoff.iloc[-1]
+        if all(math.isfinite(float(last[k])) for k in ('Low','Volume')) and float(last['Low'])>0 and float(last['Volume'])>=0:
+            vol=int(last['Volume'])
+            floor=math.floor(float(last['Low'])*vol/1000)
+            tech.update(volumeDay=vol,volumeDayAsOf=asof,turnoverThousand=floor,
+                        turnoverBasis='daily-low-times-volume-lower-bound',
+                        dailyLiquidityVerified=vol>=10000 and floor>=50000 and float(stock['close'])>=250)
         for period in PERIODS:
             if len(closes) >= period:
                 v = float(closes.iloc[-period:].mean())
