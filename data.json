@@ -323,7 +323,115 @@
       "mondayOpen": 376.0,
       "mondayOpenDate": "2026-12-07",
       "latestClose": 390.0,
-      "latestCloseDate": "2026-12-07"
+      "latestCloseDate": "2026-12-07",
+      "technicalEvidence": {
+        "asOf": "2026-12-04",
+        "availableBars": 305,
+        "firstDate": "2025-09-02",
+        "structure": null,
+        "pivots": {
+          "highs": [
+            [
+              "2026-11-11",
+              308.0
+            ],
+            [
+              "2026-11-17",
+              331.0
+            ]
+          ],
+          "lows": [
+            [
+              "2026-11-06",
+              258.0
+            ],
+            [
+              "2026-11-26",
+              232.0
+            ]
+          ]
+        },
+        "pullback": {
+          "priorLow": 258.0,
+          "high": 331.0,
+          "low": 232.0,
+          "lowDate": "2026-11-26",
+          "highDate": "2026-11-17",
+          "holds": false,
+          "breaks": true,
+          "volumeRatio": 0.53
+        },
+        "ma200Slope5": 0.37,
+        "ma300Slope5": -3.45,
+        "fridayChange": -4.31,
+        "precedingFourChange": 30.62,
+        "fridayVolumeRatio": 2.15,
+        "upDownVolumeRatio": 2.16,
+        "patterns": [],
+        "candleObserved": true
+      },
+      "strategyEvidence": {
+        "version": 1,
+        "asOf": "2026-12-04",
+        "items": [
+          {
+            "key": "sakata",
+            "label": "酒田57分類",
+            "status": "no_match",
+            "detail": "2026-12-04 完成日足：機械判定で一致なし（優位性の証明ではない）"
+          },
+          {
+            "key": "dow",
+            "label": "ダウ理論",
+            "status": "unavailable",
+            "detail": "交互に確定した山・谷が不足。"
+          },
+          {
+            "key": "pullback",
+            "label": "N字・押し目",
+            "status": "observed",
+            "detail": "押し安値維持の条件外。戻り高値 331円／押し安値 232円。調整時／上昇時の平均出来高 0.53倍。"
+          },
+          {
+            "key": "keith",
+            "label": "Keith（上昇の持続性）",
+            "status": "partial",
+            "detail": "上昇日／下落日の平均出来高 2.16倍。公表空売りの変化は未取得。 買い戻し主導・新規買いは断定不可。"
+          },
+          {
+            "key": "haru",
+            "label": "はるくん（長期線・過熱）",
+            "status": "partial",
+            "detail": "200MAの5営業日前比 +0.37%／300MAの5営業日前比 -3.45%／25MA乖離 +30.16%。 押し安値の維持条件外。 業種比較は別欄。"
+          },
+          {
+            "key": "future",
+            "label": "未来手法（金曜の先行・初動）",
+            "status": "partial",
+            "detail": "金曜 -4.31%／その前4営業日 +30.62%。 直近の戻り高値の終値上抜けを観測。 過去ランキングの初回／2回目は未確認。"
+          },
+          {
+            "key": "short",
+            "label": "機関空売り",
+            "status": "unavailable",
+            "detail": "比較可能な公表残高の推移を未取得。非公表を残高ゼロとみなさない。",
+            "source": "https://www.jpx.co.jp/markets/public/short-selling/index.html"
+          },
+          {
+            "key": "sector",
+            "label": "セクター資金集中",
+            "status": "unavailable",
+            "detail": "同一基準日の業種・TOPIX週次値と売買代金・騰落銘柄比率を未取得。",
+            "source": "https://www.jpx.co.jp/markets/indices/realvalues/01.html"
+          },
+          {
+            "key": "learning",
+            "label": "過去の反省・学習",
+            "status": "unavailable",
+            "detail": "事前スナップショットに学習状況未保存。"
+          }
+        ]
+      }
     },
     {
       "code": "265A",
@@ -467,7 +575,115 @@
       "mondayOpen": 634.0,
       "mondayOpenDate": "2026-12-07",
       "latestClose": 600.0,
-      "latestCloseDate": "2026-12-07"
+      "latestCloseDate": "2026-12-07",
+      "technicalEvidence": {
+        "asOf": "2026-12-04",
+        "availableBars": 305,
+        "firstDate": "2025-09-02",
+        "structure": "mixed",
+        "pivots": {
+          "highs": [
+            [
+              "2026-11-12",
+              693.0
+            ],
+            [
+              "2026-12-02",
+              866.0
+            ]
+          ],
+          "lows": [
+            [
+              "2026-11-06",
+              573.0
+            ],
+            [
+              "2026-11-25",
+              486.0
+            ]
+          ]
+        },
+        "pullback": {
+          "priorLow": 573.0,
+          "high": 693.0,
+          "low": 486.0,
+          "lowDate": "2026-11-25",
+          "highDate": "2026-11-12",
+          "holds": false,
+          "breaks": false,
+          "volumeRatio": 1.13
+        },
+        "ma200Slope5": -1.21,
+        "ma300Slope5": -1.16,
+        "fridayChange": -10.06,
+        "precedingFourChange": 38.76,
+        "fridayVolumeRatio": 1.55,
+        "upDownVolumeRatio": 2.45,
+        "patterns": [],
+        "candleObserved": true
+      },
+      "strategyEvidence": {
+        "version": 1,
+        "asOf": "2026-12-04",
+        "items": [
+          {
+            "key": "sakata",
+            "label": "酒田57分類",
+            "status": "no_match",
+            "detail": "2026-12-04 完成日足：機械判定で一致なし（優位性の証明ではない）"
+          },
+          {
+            "key": "dow",
+            "label": "ダウ理論",
+            "status": "observed",
+            "detail": "高値と安値の方向が揃わない。 高値 693円（2026-11-12） → 866円（2026-12-02）／安値 573円（2026-11-06） → 486円（2026-11-25）"
+          },
+          {
+            "key": "pullback",
+            "label": "N字・押し目",
+            "status": "observed",
+            "detail": "押し安値維持の条件外。戻り高値 693円／押し安値 486円。調整時／上昇時の平均出来高 1.13倍。"
+          },
+          {
+            "key": "keith",
+            "label": "Keith（上昇の持続性）",
+            "status": "partial",
+            "detail": "上昇日／下落日の平均出来高 2.45倍。公表空売りの変化は未取得。 買い戻し主導・新規買いは断定不可。"
+          },
+          {
+            "key": "haru",
+            "label": "はるくん（長期線・過熱）",
+            "status": "partial",
+            "detail": "200MAの5営業日前比 -1.21%／300MAの5営業日前比 -1.16%／25MA乖離 +2.77%。 押し安値の維持条件外。 業種比較は別欄。"
+          },
+          {
+            "key": "future",
+            "label": "未来手法（金曜の先行・初動）",
+            "status": "partial",
+            "detail": "金曜 -10.06%／その前4営業日 +38.76%。 過去ランキングの初回／2回目は未確認。"
+          },
+          {
+            "key": "short",
+            "label": "機関空売り",
+            "status": "unavailable",
+            "detail": "比較可能な公表残高の推移を未取得。非公表を残高ゼロとみなさない。",
+            "source": "https://www.jpx.co.jp/markets/public/short-selling/index.html"
+          },
+          {
+            "key": "sector",
+            "label": "セクター資金集中",
+            "status": "unavailable",
+            "detail": "同一基準日の業種・TOPIX週次値と売買代金・騰落銘柄比率を未取得。",
+            "source": "https://www.jpx.co.jp/markets/indices/realvalues/01.html"
+          },
+          {
+            "key": "learning",
+            "label": "過去の反省・学習",
+            "status": "unavailable",
+            "detail": "事前スナップショットに学習状況未保存。"
+          }
+        ]
+      }
     },
     {
       "code": "4371",
@@ -611,7 +827,117 @@
       "mondayOpen": 1535.0,
       "mondayOpenDate": "2026-12-07",
       "latestClose": 1610.0,
-      "latestCloseDate": "2026-12-07"
+      "latestCloseDate": "2026-12-07",
+      "technicalEvidence": {
+        "asOf": "2026-12-04",
+        "availableBars": 305,
+        "firstDate": "2025-09-02",
+        "structure": null,
+        "pivots": {
+          "highs": [
+            [
+              "2026-11-04",
+              1521.0
+            ],
+            [
+              "2026-11-10",
+              1501.0
+            ]
+          ],
+          "lows": [
+            [
+              "2026-11-24",
+              1106.0
+            ],
+            [
+              "2026-12-02",
+              1191.0
+            ]
+          ]
+        },
+        "pullback": {
+          "priorLow": 1336.0,
+          "high": 1501.0,
+          "low": 1191.0,
+          "lowDate": "2026-12-02",
+          "highDate": "2026-11-10",
+          "holds": false,
+          "breaks": true,
+          "volumeRatio": 0.94
+        },
+        "ma200Slope5": 0.1,
+        "ma300Slope5": 0.32,
+        "fridayChange": 24.79,
+        "precedingFourChange": -0.33,
+        "fridayVolumeRatio": 10.6,
+        "upDownVolumeRatio": 1.66,
+        "patterns": [
+          "陽の抱き線"
+        ],
+        "candleObserved": true
+      },
+      "strategyEvidence": {
+        "version": 1,
+        "asOf": "2026-12-04",
+        "items": [
+          {
+            "key": "sakata",
+            "label": "酒田57分類",
+            "status": "observed",
+            "detail": "2026-12-04 完成日足：陽の抱き線"
+          },
+          {
+            "key": "dow",
+            "label": "ダウ理論",
+            "status": "unavailable",
+            "detail": "交互に確定した山・谷が不足。"
+          },
+          {
+            "key": "pullback",
+            "label": "N字・押し目",
+            "status": "observed",
+            "detail": "押し安値維持の条件外。戻り高値 1501円／押し安値 1191円。調整時／上昇時の平均出来高 0.94倍。"
+          },
+          {
+            "key": "keith",
+            "label": "Keith（上昇の持続性）",
+            "status": "partial",
+            "detail": "上昇日／下落日の平均出来高 1.66倍。公表空売りの変化は未取得。 買い戻し主導・新規買いは断定不可。"
+          },
+          {
+            "key": "haru",
+            "label": "はるくん（長期線・過熱）",
+            "status": "partial",
+            "detail": "200MAの5営業日前比 +0.10%／300MAの5営業日前比 +0.32%／25MA乖離 +14.35%。 押し安値の維持条件外。 業種比較は別欄。"
+          },
+          {
+            "key": "future",
+            "label": "未来手法（金曜の先行・初動）",
+            "status": "partial",
+            "detail": "金曜 +24.79%／その前4営業日 -0.33%。 直近の戻り高値の終値上抜けを観測。 過去ランキングの初回／2回目は未確認。"
+          },
+          {
+            "key": "short",
+            "label": "機関空売り",
+            "status": "unavailable",
+            "detail": "比較可能な公表残高の推移を未取得。非公表を残高ゼロとみなさない。",
+            "source": "https://www.jpx.co.jp/markets/public/short-selling/index.html"
+          },
+          {
+            "key": "sector",
+            "label": "セクター資金集中",
+            "status": "unavailable",
+            "detail": "同一基準日の業種・TOPIX週次値と売買代金・騰落銘柄比率を未取得。",
+            "source": "https://www.jpx.co.jp/markets/indices/realvalues/01.html"
+          },
+          {
+            "key": "learning",
+            "label": "過去の反省・学習",
+            "status": "unavailable",
+            "detail": "事前スナップショットに学習状況未保存。"
+          }
+        ]
+      }
     },
     {
       "code": "8783",
@@ -764,7 +1090,115 @@
       "mondayOpen": 1098.0,
       "mondayOpenDate": "2026-12-07",
       "latestClose": 1039.0,
-      "latestCloseDate": "2026-12-07"
+      "latestCloseDate": "2026-12-07",
+      "technicalEvidence": {
+        "asOf": "2026-12-04",
+        "availableBars": 305,
+        "firstDate": "2025-09-02",
+        "structure": null,
+        "pivots": {
+          "highs": [
+            [
+              "2026-11-19",
+              1010.0
+            ],
+            [
+              "2026-12-01",
+              1080.0
+            ]
+          ],
+          "lows": [
+            [
+              "2026-11-19",
+              902.0
+            ],
+            [
+              "2026-11-26",
+              881.0
+            ]
+          ]
+        },
+        "pullback": {
+          "priorLow": 970.0,
+          "high": 1010.0,
+          "low": 881.0,
+          "lowDate": "2026-11-26",
+          "highDate": "2026-11-19",
+          "holds": false,
+          "breaks": true,
+          "volumeRatio": 0.51
+        },
+        "ma200Slope5": -0.06,
+        "ma300Slope5": 0.06,
+        "fridayChange": 8.88,
+        "precedingFourChange": 13.22,
+        "fridayVolumeRatio": 3.91,
+        "upDownVolumeRatio": 1.06,
+        "patterns": [],
+        "candleObserved": true
+      },
+      "strategyEvidence": {
+        "version": 1,
+        "asOf": "2026-12-04",
+        "items": [
+          {
+            "key": "sakata",
+            "label": "酒田57分類",
+            "status": "no_match",
+            "detail": "2026-12-04 完成日足：機械判定で一致なし（優位性の証明ではない）"
+          },
+          {
+            "key": "dow",
+            "label": "ダウ理論",
+            "status": "unavailable",
+            "detail": "交互に確定した山・谷が不足。"
+          },
+          {
+            "key": "pullback",
+            "label": "N字・押し目",
+            "status": "observed",
+            "detail": "押し安値維持の条件外。戻り高値 1010円／押し安値 881円。調整時／上昇時の平均出来高 0.51倍。"
+          },
+          {
+            "key": "keith",
+            "label": "Keith（上昇の持続性）",
+            "status": "partial",
+            "detail": "上昇日／下落日の平均出来高 1.06倍。公表空売りの変化は未取得。 買い戻し主導・新規買いは断定不可。"
+          },
+          {
+            "key": "haru",
+            "label": "はるくん（長期線・過熱）",
+            "status": "partial",
+            "detail": "200MAの5営業日前比 -0.06%／300MAの5営業日前比 +0.06%／25MA乖離 +8.47%。 押し安値の維持条件外。 業種比較は別欄。"
+          },
+          {
+            "key": "future",
+            "label": "未来手法（金曜の先行・初動）",
+            "status": "partial",
+            "detail": "金曜 +8.88%／その前4営業日 +13.22%。 直近の戻り高値の終値上抜けを観測。 過去ランキングの初回／2回目は未確認。"
+          },
+          {
+            "key": "short",
+            "label": "機関空売り",
+            "status": "unavailable",
+            "detail": "比較可能な公表残高の推移を未取得。非公表を残高ゼロとみなさない。",
+            "source": "https://www.jpx.co.jp/markets/public/short-selling/index.html"
+          },
+          {
+            "key": "sector",
+            "label": "セクター資金集中",
+            "status": "unavailable",
+            "detail": "同一基準日の業種・TOPIX週次値と売買代金・騰落銘柄比率を未取得。",
+            "source": "https://www.jpx.co.jp/markets/indices/realvalues/01.html"
+          },
+          {
+            "key": "learning",
+            "label": "過去の反省・学習",
+            "status": "unavailable",
+            "detail": "事前スナップショットに学習状況未保存。"
+          }
+        ]
+      }
     },
     {
       "code": "6507",
@@ -908,7 +1342,117 @@
       "mondayOpen": 10130.0,
       "mondayOpenDate": "2026-12-07",
       "latestClose": 9730.0,
-      "latestCloseDate": "2026-12-07"
+      "latestCloseDate": "2026-12-07",
+      "technicalEvidence": {
+        "asOf": "2026-12-04",
+        "availableBars": 305,
+        "firstDate": "2025-09-02",
+        "structure": null,
+        "pivots": {
+          "highs": [
+            [
+              "2026-11-12",
+              10570.0
+            ],
+            [
+              "2026-11-24",
+              8240.0
+            ]
+          ],
+          "lows": [
+            [
+              "2026-11-06",
+              7940.0
+            ],
+            [
+              "2026-11-25",
+              7100.0
+            ]
+          ]
+        },
+        "pullback": {
+          "priorLow": 7940.0,
+          "high": 8240.0,
+          "low": 7100.0,
+          "lowDate": "2026-11-25",
+          "highDate": "2026-11-24",
+          "holds": false,
+          "breaks": true,
+          "volumeRatio": 0.81
+        },
+        "ma200Slope5": -0.3,
+        "ma300Slope5": 0.26,
+        "fridayChange": -4.47,
+        "precedingFourChange": 28.62,
+        "fridayVolumeRatio": 1.41,
+        "upDownVolumeRatio": 0.87,
+        "patterns": [
+          "化け線（上昇相場）"
+        ],
+        "candleObserved": true
+      },
+      "strategyEvidence": {
+        "version": 1,
+        "asOf": "2026-12-04",
+        "items": [
+          {
+            "key": "sakata",
+            "label": "酒田57分類",
+            "status": "observed",
+            "detail": "2026-12-04 完成日足：化け線（上昇相場）"
+          },
+          {
+            "key": "dow",
+            "label": "ダウ理論",
+            "status": "unavailable",
+            "detail": "交互に確定した山・谷が不足。"
+          },
+          {
+            "key": "pullback",
+            "label": "N字・押し目",
+            "status": "observed",
+            "detail": "押し安値維持の条件外。戻り高値 8240円／押し安値 7100円。調整時／上昇時の平均出来高 0.81倍。"
+          },
+          {
+            "key": "keith",
+            "label": "Keith（上昇の持続性）",
+            "status": "partial",
+            "detail": "上昇日／下落日の平均出来高 0.87倍。公表空売りの変化は未取得。 買い戻し主導・新規買いは断定不可。"
+          },
+          {
+            "key": "haru",
+            "label": "はるくん（長期線・過熱）",
+            "status": "partial",
+            "detail": "200MAの5営業日前比 -0.30%／300MAの5営業日前比 +0.26%／25MA乖離 +8.01%。 押し安値の維持条件外。 業種比較は別欄。"
+          },
+          {
+            "key": "future",
+            "label": "未来手法（金曜の先行・初動）",
+            "status": "partial",
+            "detail": "金曜 -4.47%／その前4営業日 +28.62%。 直近の戻り高値の終値上抜けを観測。 過去ランキングの初回／2回目は未確認。"
+          },
+          {
+            "key": "short",
+            "label": "機関空売り",
+            "status": "unavailable",
+            "detail": "比較可能な公表残高の推移を未取得。非公表を残高ゼロとみなさない。",
+            "source": "https://www.jpx.co.jp/markets/public/short-selling/index.html"
+          },
+          {
+            "key": "sector",
+            "label": "セクター資金集中",
+            "status": "unavailable",
+            "detail": "同一基準日の業種・TOPIX週次値と売買代金・騰落銘柄比率を未取得。",
+            "source": "https://www.jpx.co.jp/markets/indices/realvalues/01.html"
+          },
+          {
+            "key": "learning",
+            "label": "過去の反省・学習",
+            "status": "unavailable",
+            "detail": "事前スナップショットに学習状況未保存。"
+          }
+        ]
+      }
     },
     {
       "code": "4883",
@@ -1061,7 +1605,117 @@
       "mondayOpen": 891.0,
       "mondayOpenDate": "2026-12-07",
       "latestClose": 856.0,
-      "latestCloseDate": "2026-12-07"
+      "latestCloseDate": "2026-12-07",
+      "technicalEvidence": {
+        "asOf": "2026-12-04",
+        "availableBars": 305,
+        "firstDate": "2025-09-02",
+        "structure": "lower",
+        "pivots": {
+          "highs": [
+            [
+              "2026-11-10",
+              1777.0
+            ],
+            [
+              "2026-11-26",
+              791.0
+            ]
+          ],
+          "lows": [
+            [
+              "2026-10-23",
+              1100.0
+            ],
+            [
+              "2026-11-20",
+              608.0
+            ]
+          ]
+        },
+        "pullback": {
+          "priorLow": 1100.0,
+          "high": 1777.0,
+          "low": 608.0,
+          "lowDate": "2026-11-20",
+          "highDate": "2026-11-10",
+          "holds": false,
+          "breaks": false,
+          "volumeRatio": 0.36
+        },
+        "ma200Slope5": -1.02,
+        "ma300Slope5": -1.3,
+        "fridayChange": -9.31,
+        "precedingFourChange": 35.0,
+        "fridayVolumeRatio": 0.56,
+        "upDownVolumeRatio": 0.67,
+        "patterns": [
+          "化け線（上昇相場）"
+        ],
+        "candleObserved": true
+      },
+      "strategyEvidence": {
+        "version": 1,
+        "asOf": "2026-12-04",
+        "items": [
+          {
+            "key": "sakata",
+            "label": "酒田57分類",
+            "status": "observed",
+            "detail": "2026-12-04 完成日足：化け線（上昇相場）"
+          },
+          {
+            "key": "dow",
+            "label": "ダウ理論",
+            "status": "observed",
+            "detail": "高値・安値とも切り下げ。 高値 1777円（2026-11-10） → 791円（2026-11-26）／安値 1100円（2026-10-23） → 608円（2026-11-20）"
+          },
+          {
+            "key": "pullback",
+            "label": "N字・押し目",
+            "status": "observed",
+            "detail": "押し安値維持の条件外。戻り高値 1777円／押し安値 608円。調整時／上昇時の平均出来高 0.36倍。"
+          },
+          {
+            "key": "keith",
+            "label": "Keith（上昇の持続性）",
+            "status": "partial",
+            "detail": "上昇日／下落日の平均出来高 0.67倍。公表空売りの変化は未取得。 買い戻し主導・新規買いは断定不可。"
+          },
+          {
+            "key": "haru",
+            "label": "はるくん（長期線・過熱）",
+            "status": "partial",
+            "detail": "200MAの5営業日前比 -1.02%／300MAの5営業日前比 -1.30%／25MA乖離 -22.46%。 押し安値の維持条件外。 業種比較は別欄。"
+          },
+          {
+            "key": "future",
+            "label": "未来手法（金曜の先行・初動）",
+            "status": "partial",
+            "detail": "金曜 -9.31%／その前4営業日 +35.00%。 過去ランキングの初回／2回目は未確認。"
+          },
+          {
+            "key": "short",
+            "label": "機関空売り",
+            "status": "unavailable",
+            "detail": "比較可能な公表残高の推移を未取得。非公表を残高ゼロとみなさない。",
+            "source": "https://www.jpx.co.jp/markets/public/short-selling/index.html"
+          },
+          {
+            "key": "sector",
+            "label": "セクター資金集中",
+            "status": "unavailable",
+            "detail": "同一基準日の業種・TOPIX週次値と売買代金・騰落銘柄比率を未取得。",
+            "source": "https://www.jpx.co.jp/markets/indices/realvalues/01.html"
+          },
+          {
+            "key": "learning",
+            "label": "過去の反省・学習",
+            "status": "unavailable",
+            "detail": "事前スナップショットに学習状況未保存。"
+          }
+        ]
+      }
     },
     {
       "code": "196A",
@@ -1205,7 +1859,117 @@
       "mondayOpen": 297.0,
       "mondayOpenDate": "2026-12-07",
       "latestClose": 293.0,
-      "latestCloseDate": "2026-12-07"
+      "latestCloseDate": "2026-12-07",
+      "technicalEvidence": {
+        "asOf": "2026-12-04",
+        "availableBars": 305,
+        "firstDate": "2025-09-02",
+        "structure": "lower",
+        "pivots": {
+          "highs": [
+            [
+              "2026-10-20",
+              339.0
+            ],
+            [
+              "2026-11-12",
+              282.0
+            ]
+          ],
+          "lows": [
+            [
+              "2026-11-10",
+              244.0
+            ],
+            [
+              "2026-11-25",
+              222.0
+            ]
+          ]
+        },
+        "pullback": {
+          "priorLow": 244.0,
+          "high": 282.0,
+          "low": 222.0,
+          "lowDate": "2026-11-25",
+          "highDate": "2026-11-12",
+          "holds": false,
+          "breaks": true,
+          "volumeRatio": 0.71
+        },
+        "ma200Slope5": -0.02,
+        "ma300Slope5": -0.27,
+        "fridayChange": 1.01,
+        "precedingFourChange": 20.33,
+        "fridayVolumeRatio": 0.64,
+        "upDownVolumeRatio": 0.6,
+        "patterns": [
+          "首吊り線"
+        ],
+        "candleObserved": true
+      },
+      "strategyEvidence": {
+        "version": 1,
+        "asOf": "2026-12-04",
+        "items": [
+          {
+            "key": "sakata",
+            "label": "酒田57分類",
+            "status": "observed",
+            "detail": "2026-12-04 完成日足：首吊り線"
+          },
+          {
+            "key": "dow",
+            "label": "ダウ理論",
+            "status": "observed",
+            "detail": "高値・安値とも切り下げ。 高値 339円（2026-10-20） → 282円（2026-11-12）／安値 244円（2026-11-10） → 222円（2026-11-25）"
+          },
+          {
+            "key": "pullback",
+            "label": "N字・押し目",
+            "status": "observed",
+            "detail": "押し安値維持の条件外。戻り高値 282円／押し安値 222円。調整時／上昇時の平均出来高 0.71倍。"
+          },
+          {
+            "key": "keith",
+            "label": "Keith（上昇の持続性）",
+            "status": "partial",
+            "detail": "上昇日／下落日の平均出来高 0.60倍。公表空売りの変化は未取得。 買い戻し主導・新規買いは断定不可。"
+          },
+          {
+            "key": "haru",
+            "label": "はるくん（長期線・過熱）",
+            "status": "partial",
+            "detail": "200MAの5営業日前比 -0.02%／300MAの5営業日前比 -0.27%／25MA乖離 +12.32%。 押し安値の維持条件外。 業種比較は別欄。"
+          },
+          {
+            "key": "future",
+            "label": "未来手法（金曜の先行・初動）",
+            "status": "partial",
+            "detail": "金曜 +1.01%／その前4営業日 +20.33%。 直近の戻り高値の終値上抜けを観測。 過去ランキングの初回／2回目は未確認。"
+          },
+          {
+            "key": "short",
+            "label": "機関空売り",
+            "status": "unavailable",
+            "detail": "比較可能な公表残高の推移を未取得。非公表を残高ゼロとみなさない。",
+            "source": "https://www.jpx.co.jp/markets/public/short-selling/index.html"
+          },
+          {
+            "key": "sector",
+            "label": "セクター資金集中",
+            "status": "unavailable",
+            "detail": "同一基準日の業種・TOPIX週次値と売買代金・騰落銘柄比率を未取得。",
+            "source": "https://www.jpx.co.jp/markets/indices/realvalues/01.html"
+          },
+          {
+            "key": "learning",
+            "label": "過去の反省・学習",
+            "status": "unavailable",
+            "detail": "事前スナップショットに学習状況未保存。"
+          }
+        ]
+      }
     },
     {
       "code": "338A",
@@ -1349,7 +2113,115 @@
       "mondayOpen": 4350.0,
       "mondayOpenDate": "2026-12-07",
       "latestClose": 3910.0,
-      "latestCloseDate": "2026-12-07"
+      "latestCloseDate": "2026-12-07",
+      "technicalEvidence": {
+        "asOf": "2026-12-04",
+        "availableBars": 305,
+        "firstDate": "2025-09-02",
+        "structure": "higher",
+        "pivots": {
+          "highs": [
+            [
+              "2026-11-13",
+              3515.0
+            ],
+            [
+              "2026-11-26",
+              4025.0
+            ]
+          ],
+          "lows": [
+            [
+              "2026-11-17",
+              2863.0
+            ],
+            [
+              "2026-11-30",
+              3405.0
+            ]
+          ]
+        },
+        "pullback": {
+          "priorLow": 2863.0,
+          "high": 4025.0,
+          "low": 3405.0,
+          "lowDate": "2026-11-30",
+          "highDate": "2026-11-26",
+          "holds": true,
+          "breaks": true,
+          "volumeRatio": 0.55
+        },
+        "ma200Slope5": 0.84,
+        "ma300Slope5": 0.05,
+        "fridayChange": 7.29,
+        "precedingFourChange": 12.52,
+        "fridayVolumeRatio": 2.53,
+        "upDownVolumeRatio": 1.77,
+        "patterns": [],
+        "candleObserved": true
+      },
+      "strategyEvidence": {
+        "version": 1,
+        "asOf": "2026-12-04",
+        "items": [
+          {
+            "key": "sakata",
+            "label": "酒田57分類",
+            "status": "no_match",
+            "detail": "2026-12-04 完成日足：機械判定で一致なし（優位性の証明ではない）"
+          },
+          {
+            "key": "dow",
+            "label": "ダウ理論",
+            "status": "observed",
+            "detail": "高値・安値とも切り上げ。 高値 3515円（2026-11-13） → 4025円（2026-11-26）／安値 2863円（2026-11-17） → 3405円（2026-11-30）"
+          },
+          {
+            "key": "pullback",
+            "label": "N字・押し目",
+            "status": "observed",
+            "detail": "押し安値維持・終値が戻り高値を上抜け。戻り高値 4025円／押し安値 3405円。調整時／上昇時の平均出来高 0.55倍。"
+          },
+          {
+            "key": "keith",
+            "label": "Keith（上昇の持続性）",
+            "status": "partial",
+            "detail": "上昇日／下落日の平均出来高 1.77倍。公表空売りの変化は未取得。 買い戻し主導・新規買いは断定不可。"
+          },
+          {
+            "key": "haru",
+            "label": "はるくん（長期線・過熱）",
+            "status": "partial",
+            "detail": "200MAの5営業日前比 +0.84%／300MAの5営業日前比 +0.05%／25MA乖離 +20.47%。 押し安値維持。 業種比較は別欄。"
+          },
+          {
+            "key": "future",
+            "label": "未来手法（金曜の先行・初動）",
+            "status": "partial",
+            "detail": "金曜 +7.29%／その前4営業日 +12.52%。 直近の戻り高値の終値上抜けを観測。 過去ランキングの初回／2回目は未確認。"
+          },
+          {
+            "key": "short",
+            "label": "機関空売り",
+            "status": "unavailable",
+            "detail": "比較可能な公表残高の推移を未取得。非公表を残高ゼロとみなさない。",
+            "source": "https://www.jpx.co.jp/markets/public/short-selling/index.html"
+          },
+          {
+            "key": "sector",
+            "label": "セクター資金集中",
+            "status": "unavailable",
+            "detail": "同一基準日の業種・TOPIX週次値と売買代金・騰落銘柄比率を未取得。",
+            "source": "https://www.jpx.co.jp/markets/indices/realvalues/01.html"
+          },
+          {
+            "key": "learning",
+            "label": "過去の反省・学習",
+            "status": "unavailable",
+            "detail": "事前スナップショットに学習状況未保存。"
+          }
+        ]
+      }
     },
     {
       "code": "5341",
@@ -1502,7 +2374,115 @@
       "mondayOpen": 2745.0,
       "mondayOpenDate": "2026-12-07",
       "latestClose": 2515.0,
-      "latestCloseDate": "2026-12-07"
+      "latestCloseDate": "2026-12-07",
+      "technicalEvidence": {
+        "asOf": "2026-12-04",
+        "availableBars": 305,
+        "firstDate": "2025-09-02",
+        "structure": "lower",
+        "pivots": {
+          "highs": [
+            [
+              "2026-10-29",
+              3230.0
+            ],
+            [
+              "2026-11-12",
+              2730.0
+            ]
+          ],
+          "lows": [
+            [
+              "2026-11-06",
+              2126.0
+            ],
+            [
+              "2026-11-25",
+              1907.0
+            ]
+          ]
+        },
+        "pullback": {
+          "priorLow": 2126.0,
+          "high": 2730.0,
+          "low": 1907.0,
+          "lowDate": "2026-11-25",
+          "highDate": "2026-11-12",
+          "holds": false,
+          "breaks": false,
+          "volumeRatio": 0.96
+        },
+        "ma200Slope5": 0.33,
+        "ma300Slope5": 0.28,
+        "fridayChange": 10.3,
+        "precedingFourChange": 8.9,
+        "fridayVolumeRatio": 4.99,
+        "upDownVolumeRatio": 1.12,
+        "patterns": [],
+        "candleObserved": true
+      },
+      "strategyEvidence": {
+        "version": 1,
+        "asOf": "2026-12-04",
+        "items": [
+          {
+            "key": "sakata",
+            "label": "酒田57分類",
+            "status": "no_match",
+            "detail": "2026-12-04 完成日足：機械判定で一致なし（優位性の証明ではない）"
+          },
+          {
+            "key": "dow",
+            "label": "ダウ理論",
+            "status": "observed",
+            "detail": "高値・安値とも切り下げ。 高値 3230円（2026-10-29） → 2730円（2026-11-12）／安値 2126円（2026-11-06） → 1907円（2026-11-25）"
+          },
+          {
+            "key": "pullback",
+            "label": "N字・押し目",
+            "status": "observed",
+            "detail": "押し安値維持の条件外。戻り高値 2730円／押し安値 1907円。調整時／上昇時の平均出来高 0.96倍。"
+          },
+          {
+            "key": "keith",
+            "label": "Keith（上昇の持続性）",
+            "status": "partial",
+            "detail": "上昇日／下落日の平均出来高 1.12倍。公表空売りの変化は未取得。 買い戻し主導・新規買いは断定不可。"
+          },
+          {
+            "key": "haru",
+            "label": "はるくん（長期線・過熱）",
+            "status": "partial",
+            "detail": "200MAの5営業日前比 +0.33%／300MAの5営業日前比 +0.28%／25MA乖離 +8.53%。 押し安値の維持条件外。 業種比較は別欄。"
+          },
+          {
+            "key": "future",
+            "label": "未来手法（金曜の先行・初動）",
+            "status": "partial",
+            "detail": "金曜 +10.30%／その前4営業日 +8.90%。 過去ランキングの初回／2回目は未確認。"
+          },
+          {
+            "key": "short",
+            "label": "機関空売り",
+            "status": "unavailable",
+            "detail": "比較可能な公表残高の推移を未取得。非公表を残高ゼロとみなさない。",
+            "source": "https://www.jpx.co.jp/markets/public/short-selling/index.html"
+          },
+          {
+            "key": "sector",
+            "label": "セクター資金集中",
+            "status": "unavailable",
+            "detail": "同一基準日の業種・TOPIX週次値と売買代金・騰落銘柄比率を未取得。",
+            "source": "https://www.jpx.co.jp/markets/indices/realvalues/01.html"
+          },
+          {
+            "key": "learning",
+            "label": "過去の反省・学習",
+            "status": "unavailable",
+            "detail": "事前スナップショットに学習状況未保存。"
+          }
+        ]
+      }
     },
     {
       "code": "7717",
@@ -1646,7 +2626,118 @@
       "mondayOpen": 5370.0,
       "mondayOpenDate": "2026-12-07",
       "latestClose": 5260.0,
-      "latestCloseDate": "2026-12-07"
+      "latestCloseDate": "2026-12-07",
+      "technicalEvidence": {
+        "asOf": "2026-12-04",
+        "availableBars": 305,
+        "firstDate": "2025-09-02",
+        "structure": "lower",
+        "pivots": {
+          "highs": [
+            [
+              "2026-11-16",
+              5290.0
+            ],
+            [
+              "2026-11-24",
+              4560.0
+            ]
+          ],
+          "lows": [
+            [
+              "2026-11-18",
+              4030.0
+            ],
+            [
+              "2026-11-25",
+              3835.0
+            ]
+          ]
+        },
+        "pullback": {
+          "priorLow": 4030.0,
+          "high": 4560.0,
+          "low": 3835.0,
+          "lowDate": "2026-11-25",
+          "highDate": "2026-11-24",
+          "holds": false,
+          "breaks": true,
+          "volumeRatio": 0.99
+        },
+        "ma200Slope5": 0.81,
+        "ma300Slope5": 0.69,
+        "fridayChange": -5.48,
+        "precedingFourChange": 27.06,
+        "fridayVolumeRatio": 2.36,
+        "upDownVolumeRatio": 0.58,
+        "patterns": [
+          "陰の抱き線",
+          "化け線（上昇相場）"
+        ],
+        "candleObserved": true
+      },
+      "strategyEvidence": {
+        "version": 1,
+        "asOf": "2026-12-04",
+        "items": [
+          {
+            "key": "sakata",
+            "label": "酒田57分類",
+            "status": "observed",
+            "detail": "2026-12-04 完成日足：陰の抱き線、化け線（上昇相場）"
+          },
+          {
+            "key": "dow",
+            "label": "ダウ理論",
+            "status": "observed",
+            "detail": "高値・安値とも切り下げ。 高値 5290円（2026-11-16） → 4560円（2026-11-24）／安値 4030円（2026-11-18） → 3835円（2026-11-25）"
+          },
+          {
+            "key": "pullback",
+            "label": "N字・押し目",
+            "status": "observed",
+            "detail": "押し安値維持の条件外。戻り高値 4560円／押し安値 3835円。調整時／上昇時の平均出来高 0.99倍。"
+          },
+          {
+            "key": "keith",
+            "label": "Keith（上昇の持続性）",
+            "status": "partial",
+            "detail": "上昇日／下落日の平均出来高 0.58倍。公表空売りの変化は未取得。 買い戻し主導・新規買いは断定不可。"
+          },
+          {
+            "key": "haru",
+            "label": "はるくん（長期線・過熱）",
+            "status": "partial",
+            "detail": "200MAの5営業日前比 +0.81%／300MAの5営業日前比 +0.69%／25MA乖離 +14.44%。 押し安値の維持条件外。 業種比較は別欄。"
+          },
+          {
+            "key": "future",
+            "label": "未来手法（金曜の先行・初動）",
+            "status": "partial",
+            "detail": "金曜 -5.48%／その前4営業日 +27.06%。 直近の戻り高値の終値上抜けを観測。 過去ランキングの初回／2回目は未確認。"
+          },
+          {
+            "key": "short",
+            "label": "機関空売り",
+            "status": "unavailable",
+            "detail": "比較可能な公表残高の推移を未取得。非公表を残高ゼロとみなさない。",
+            "source": "https://www.jpx.co.jp/markets/public/short-selling/index.html"
+          },
+          {
+            "key": "sector",
+            "label": "セクター資金集中",
+            "status": "unavailable",
+            "detail": "同一基準日の業種・TOPIX週次値と売買代金・騰落銘柄比率を未取得。",
+            "source": "https://www.jpx.co.jp/markets/indices/realvalues/01.html"
+          },
+          {
+            "key": "learning",
+            "label": "過去の反省・学習",
+            "status": "unavailable",
+            "detail": "事前スナップショットに学習状況未保存。"
+          }
+        ]
+      }
     },
     {
       "code": "4890",
@@ -1808,7 +2899,110 @@
       "mondayOpen": 3730.0,
       "mondayOpenDate": "2026-12-07",
       "latestClose": 3780.0,
-      "latestCloseDate": "2026-12-07"
+      "latestCloseDate": "2026-12-07",
+      "technicalEvidence": {
+        "asOf": "2026-12-04",
+        "availableBars": 305,
+        "firstDate": "2025-09-02",
+        "structure": "higher",
+        "pivots": {
+          "highs": [
+            [
+              "2026-11-13",
+              2949.0
+            ],
+            [
+              "2026-11-24",
+              3225.0
+            ]
+          ],
+          "lows": [
+            [
+              "2026-11-06",
+              2750.0
+            ],
+            [
+              "2026-11-16",
+              2811.0
+            ]
+          ]
+        },
+        "pullback": null,
+        "ma200Slope5": 1.02,
+        "ma300Slope5": 0.34,
+        "fridayChange": 0.53,
+        "precedingFourChange": 18.34,
+        "fridayVolumeRatio": 1.76,
+        "upDownVolumeRatio": 2.67,
+        "patterns": [
+          "上昇二ツ星",
+          "首吊り線",
+          "小幅上放れ黒線"
+        ],
+        "candleObserved": true
+      },
+      "strategyEvidence": {
+        "version": 1,
+        "asOf": "2026-12-04",
+        "items": [
+          {
+            "key": "sakata",
+            "label": "酒田57分類",
+            "status": "observed",
+            "detail": "2026-12-04 完成日足：上昇二ツ星、首吊り線、小幅上放れ黒線"
+          },
+          {
+            "key": "dow",
+            "label": "ダウ理論",
+            "status": "observed",
+            "detail": "高値・安値とも切り上げ。 高値 2949円（2026-11-13） → 3225円（2026-11-24）／安値 2750円（2026-11-06） → 2811円（2026-11-16）"
+          },
+          {
+            "key": "pullback",
+            "label": "N字・押し目",
+            "status": "unavailable",
+            "detail": "基準日前の山谷から押し目を比較できない。"
+          },
+          {
+            "key": "keith",
+            "label": "Keith（上昇の持続性）",
+            "status": "partial",
+            "detail": "上昇日／下落日の平均出来高 2.67倍。公表空売りの変化は未取得。 買い戻し主導・新規買いは断定不可。"
+          },
+          {
+            "key": "haru",
+            "label": "はるくん（長期線・過熱）",
+            "status": "partial",
+            "detail": "200MAの5営業日前比 +1.02%／300MAの5営業日前比 +0.34%／25MA乖離 +24.91%。 押し目は未判定。 業種比較は別欄。"
+          },
+          {
+            "key": "future",
+            "label": "未来手法（金曜の先行・初動）",
+            "status": "partial",
+            "detail": "金曜 +0.53%／その前4営業日 +18.34%。 過去ランキングの初回／2回目は未確認。"
+          },
+          {
+            "key": "short",
+            "label": "機関空売り",
+            "status": "unavailable",
+            "detail": "比較可能な公表残高の推移を未取得。非公表を残高ゼロとみなさない。",
+            "source": "https://www.jpx.co.jp/markets/public/short-selling/index.html"
+          },
+          {
+            "key": "sector",
+            "label": "セクター資金集中",
+            "status": "unavailable",
+            "detail": "同一基準日の業種・TOPIX週次値と売買代金・騰落銘柄比率を未取得。",
+            "source": "https://www.jpx.co.jp/markets/indices/realvalues/01.html"
+          },
+          {
+            "key": "learning",
+            "label": "過去の反省・学習",
+            "status": "unavailable",
+            "detail": "事前スナップショットに学習状況未保存。"
+          }
+        ]
+      }
     },
     {
       "code": "6993",
@@ -1963,7 +3157,108 @@
       "mondayOpen": 1085.0,
       "mondayOpenDate": "2026-12-07",
       "latestClose": 1105.0,
-      "latestCloseDate": "2026-12-07"
+      "latestCloseDate": "2026-12-07",
+      "technicalEvidence": {
+        "asOf": "2026-12-04",
+        "availableBars": 305,
+        "firstDate": "2025-09-02",
+        "structure": null,
+        "pivots": {
+          "highs": [
+            [
+              "2026-10-13",
+              1470.0
+            ],
+            [
+              "2026-10-20",
+              1450.0
+            ]
+          ],
+          "lows": [
+            [
+              "2026-11-09",
+              982.0
+            ],
+            [
+              "2026-12-01",
+              886.0
+            ]
+          ]
+        },
+        "pullback": null,
+        "ma200Slope5": -0.58,
+        "ma300Slope5": -0.62,
+        "fridayChange": -3.02,
+        "precedingFourChange": 22.42,
+        "fridayVolumeRatio": 1.69,
+        "upDownVolumeRatio": 1.4,
+        "patterns": [
+          "小幅上放れ黒線"
+        ],
+        "candleObserved": true
+      },
+      "strategyEvidence": {
+        "version": 1,
+        "asOf": "2026-12-04",
+        "items": [
+          {
+            "key": "sakata",
+            "label": "酒田57分類",
+            "status": "observed",
+            "detail": "2026-12-04 完成日足：小幅上放れ黒線"
+          },
+          {
+            "key": "dow",
+            "label": "ダウ理論",
+            "status": "unavailable",
+            "detail": "交互に確定した山・谷が不足。"
+          },
+          {
+            "key": "pullback",
+            "label": "N字・押し目",
+            "status": "unavailable",
+            "detail": "基準日前の山谷から押し目を比較できない。"
+          },
+          {
+            "key": "keith",
+            "label": "Keith（上昇の持続性）",
+            "status": "partial",
+            "detail": "上昇日／下落日の平均出来高 1.40倍。公表空売りの変化は未取得。 買い戻し主導・新規買いは断定不可。"
+          },
+          {
+            "key": "haru",
+            "label": "はるくん（長期線・過熱）",
+            "status": "partial",
+            "detail": "200MAの5営業日前比 -0.58%／300MAの5営業日前比 -0.62%／25MA乖離 +8.44%。 押し目は未判定。 業種比較は別欄。"
+          },
+          {
+            "key": "future",
+            "label": "未来手法（金曜の先行・初動）",
+            "status": "partial",
+            "detail": "金曜 -3.02%／その前4営業日 +22.42%。 過去ランキングの初回／2回目は未確認。"
+          },
+          {
+            "key": "short",
+            "label": "機関空売り",
+            "status": "unavailable",
+            "detail": "比較可能な公表残高の推移を未取得。非公表を残高ゼロとみなさない。",
+            "source": "https://www.jpx.co.jp/markets/public/short-selling/index.html"
+          },
+          {
+            "key": "sector",
+            "label": "セクター資金集中",
+            "status": "unavailable",
+            "detail": "同一基準日の業種・TOPIX週次値と売買代金・騰落銘柄比率を未取得。",
+            "source": "https://www.jpx.co.jp/markets/indices/realvalues/01.html"
+          },
+          {
+            "key": "learning",
+            "label": "過去の反省・学習",
+            "status": "unavailable",
+            "detail": "事前スナップショットに学習状況未保存。"
+          }
+        ]
+      }
     },
     {
       "code": "3132",
@@ -2107,7 +3402,117 @@
       "mondayOpen": 3580.0,
       "mondayOpenDate": "2026-12-07",
       "latestClose": 3453.0,
-      "latestCloseDate": "2026-12-07"
+      "latestCloseDate": "2026-12-07",
+      "technicalEvidence": {
+        "asOf": "2026-12-04",
+        "availableBars": 305,
+        "firstDate": "2025-09-02",
+        "structure": "lower",
+        "pivots": {
+          "highs": [
+            [
+              "2026-11-13",
+              3346.0
+            ],
+            [
+              "2026-11-19",
+              3095.0
+            ]
+          ],
+          "lows": [
+            [
+              "2026-11-17",
+              2793.5
+            ],
+            [
+              "2026-11-25",
+              2716.5
+            ]
+          ]
+        },
+        "pullback": {
+          "priorLow": 2793.5,
+          "high": 3095.0,
+          "low": 2716.5,
+          "lowDate": "2026-11-25",
+          "highDate": "2026-11-19",
+          "holds": false,
+          "breaks": true,
+          "volumeRatio": 1.02
+        },
+        "ma200Slope5": 0.61,
+        "ma300Slope5": 0.73,
+        "fridayChange": 5.29,
+        "precedingFourChange": 12.47,
+        "fridayVolumeRatio": 2.12,
+        "upDownVolumeRatio": 0.97,
+        "patterns": [
+          "三川（トリプルボトム）"
+        ],
+        "candleObserved": true
+      },
+      "strategyEvidence": {
+        "version": 1,
+        "asOf": "2026-12-04",
+        "items": [
+          {
+            "key": "sakata",
+            "label": "酒田57分類",
+            "status": "observed",
+            "detail": "2026-12-04 完成日足：三川（トリプルボトム）"
+          },
+          {
+            "key": "dow",
+            "label": "ダウ理論",
+            "status": "observed",
+            "detail": "高値・安値とも切り下げ。 高値 3346円（2026-11-13） → 3095円（2026-11-19）／安値 2793.5円（2026-11-17） → 2716.5円（2026-11-25）"
+          },
+          {
+            "key": "pullback",
+            "label": "N字・押し目",
+            "status": "observed",
+            "detail": "押し安値維持の条件外。戻り高値 3095円／押し安値 2716.5円。調整時／上昇時の平均出来高 1.02倍。"
+          },
+          {
+            "key": "keith",
+            "label": "Keith（上昇の持続性）",
+            "status": "partial",
+            "detail": "上昇日／下落日の平均出来高 0.97倍。公表空売りの変化は未取得。 買い戻し主導・新規買いは断定不可。"
+          },
+          {
+            "key": "haru",
+            "label": "はるくん（長期線・過熱）",
+            "status": "partial",
+            "detail": "200MAの5営業日前比 +0.61%／300MAの5営業日前比 +0.73%／25MA乖離 +11.66%。 押し安値の維持条件外。 業種比較は別欄。"
+          },
+          {
+            "key": "future",
+            "label": "未来手法（金曜の先行・初動）",
+            "status": "partial",
+            "detail": "金曜 +5.29%／その前4営業日 +12.47%。 直近の戻り高値の終値上抜けを観測。 過去ランキングの初回／2回目は未確認。"
+          },
+          {
+            "key": "short",
+            "label": "機関空売り",
+            "status": "unavailable",
+            "detail": "比較可能な公表残高の推移を未取得。非公表を残高ゼロとみなさない。",
+            "source": "https://www.jpx.co.jp/markets/public/short-selling/index.html"
+          },
+          {
+            "key": "sector",
+            "label": "セクター資金集中",
+            "status": "unavailable",
+            "detail": "同一基準日の業種・TOPIX週次値と売買代金・騰落銘柄比率を未取得。",
+            "source": "https://www.jpx.co.jp/markets/indices/realvalues/01.html"
+          },
+          {
+            "key": "learning",
+            "label": "過去の反省・学習",
+            "status": "unavailable",
+            "detail": "事前スナップショットに学習状況未保存。"
+          }
+        ]
+      }
     },
     {
       "code": "4062",
@@ -2251,7 +3656,117 @@
       "mondayOpen": 6152.0,
       "mondayOpenDate": "2026-12-07",
       "latestClose": 5805.0,
-      "latestCloseDate": "2026-12-07"
+      "latestCloseDate": "2026-12-07",
+      "technicalEvidence": {
+        "asOf": "2026-12-04",
+        "availableBars": 305,
+        "firstDate": "2025-09-02",
+        "structure": null,
+        "pivots": {
+          "highs": [
+            [
+              "2026-11-11",
+              6985.0
+            ],
+            [
+              "2026-11-24",
+              5372.0
+            ]
+          ],
+          "lows": [
+            [
+              "2026-11-06",
+              5726.0
+            ],
+            [
+              "2026-11-25",
+              4402.0
+            ]
+          ]
+        },
+        "pullback": {
+          "priorLow": 5726.0,
+          "high": 5372.0,
+          "low": 4402.0,
+          "lowDate": "2026-11-25",
+          "highDate": "2026-11-24",
+          "holds": false,
+          "breaks": true,
+          "volumeRatio": 1.27
+        },
+        "ma200Slope5": 0.72,
+        "ma300Slope5": 1.13,
+        "fridayChange": -7.42,
+        "precedingFourChange": 27.68,
+        "fridayVolumeRatio": 1.86,
+        "upDownVolumeRatio": 1.0,
+        "patterns": [
+          "化け線（上昇相場）"
+        ],
+        "candleObserved": true
+      },
+      "strategyEvidence": {
+        "version": 1,
+        "asOf": "2026-12-04",
+        "items": [
+          {
+            "key": "sakata",
+            "label": "酒田57分類",
+            "status": "observed",
+            "detail": "2026-12-04 完成日足：化け線（上昇相場）"
+          },
+          {
+            "key": "dow",
+            "label": "ダウ理論",
+            "status": "unavailable",
+            "detail": "交互に確定した山・谷が不足。"
+          },
+          {
+            "key": "pullback",
+            "label": "N字・押し目",
+            "status": "observed",
+            "detail": "押し安値維持の条件外。戻り高値 5372円／押し安値 4402円。調整時／上昇時の平均出来高 1.27倍。"
+          },
+          {
+            "key": "keith",
+            "label": "Keith（上昇の持続性）",
+            "status": "partial",
+            "detail": "上昇日／下落日の平均出来高 1.00倍。公表空売りの変化は未取得。 買い戻し主導・新規買いは断定不可。"
+          },
+          {
+            "key": "haru",
+            "label": "はるくん（長期線・過熱）",
+            "status": "partial",
+            "detail": "200MAの5営業日前比 +0.72%／300MAの5営業日前比 +1.13%／25MA乖離 -2.25%。 押し安値の維持条件外。 業種比較は別欄。"
+          },
+          {
+            "key": "future",
+            "label": "未来手法（金曜の先行・初動）",
+            "status": "partial",
+            "detail": "金曜 -7.42%／その前4営業日 +27.68%。 直近の戻り高値の終値上抜けを観測。 過去ランキングの初回／2回目は未確認。"
+          },
+          {
+            "key": "short",
+            "label": "機関空売り",
+            "status": "unavailable",
+            "detail": "比較可能な公表残高の推移を未取得。非公表を残高ゼロとみなさない。",
+            "source": "https://www.jpx.co.jp/markets/public/short-selling/index.html"
+          },
+          {
+            "key": "sector",
+            "label": "セクター資金集中",
+            "status": "unavailable",
+            "detail": "同一基準日の業種・TOPIX週次値と売買代金・騰落銘柄比率を未取得。",
+            "source": "https://www.jpx.co.jp/markets/indices/realvalues/01.html"
+          },
+          {
+            "key": "learning",
+            "label": "過去の反省・学習",
+            "status": "unavailable",
+            "detail": "事前スナップショットに学習状況未保存。"
+          }
+        ]
+      }
     },
     {
       "code": "4493",
@@ -2395,7 +3910,115 @@
       "mondayOpen": 2024.0,
       "mondayOpenDate": "2026-12-07",
       "latestClose": 2037.0,
-      "latestCloseDate": "2026-12-07"
+      "latestCloseDate": "2026-12-07",
+      "technicalEvidence": {
+        "asOf": "2026-12-04",
+        "availableBars": 305,
+        "firstDate": "2025-09-02",
+        "structure": "lower",
+        "pivots": {
+          "highs": [
+            [
+              "2026-10-22",
+              3865.0
+            ],
+            [
+              "2026-11-11",
+              2756.0
+            ]
+          ],
+          "lows": [
+            [
+              "2026-11-06",
+              2374.0
+            ],
+            [
+              "2026-11-25",
+              1668.0
+            ]
+          ]
+        },
+        "pullback": {
+          "priorLow": 2374.0,
+          "high": 2756.0,
+          "low": 1668.0,
+          "lowDate": "2026-11-25",
+          "highDate": "2026-11-11",
+          "holds": false,
+          "breaks": false,
+          "volumeRatio": 1.97
+        },
+        "ma200Slope5": 0.16,
+        "ma300Slope5": 0.09,
+        "fridayChange": 7.23,
+        "precedingFourChange": 10.23,
+        "fridayVolumeRatio": 4.56,
+        "upDownVolumeRatio": 1.13,
+        "patterns": [],
+        "candleObserved": true
+      },
+      "strategyEvidence": {
+        "version": 1,
+        "asOf": "2026-12-04",
+        "items": [
+          {
+            "key": "sakata",
+            "label": "酒田57分類",
+            "status": "no_match",
+            "detail": "2026-12-04 完成日足：機械判定で一致なし（優位性の証明ではない）"
+          },
+          {
+            "key": "dow",
+            "label": "ダウ理論",
+            "status": "observed",
+            "detail": "高値・安値とも切り下げ。 高値 3865円（2026-10-22） → 2756円（2026-11-11）／安値 2374円（2026-11-06） → 1668円（2026-11-25）"
+          },
+          {
+            "key": "pullback",
+            "label": "N字・押し目",
+            "status": "observed",
+            "detail": "押し安値維持の条件外。戻り高値 2756円／押し安値 1668円。調整時／上昇時の平均出来高 1.97倍。"
+          },
+          {
+            "key": "keith",
+            "label": "Keith（上昇の持続性）",
+            "status": "partial",
+            "detail": "上昇日／下落日の平均出来高 1.13倍。公表空売りの変化は未取得。 買い戻し主導・新規買いは断定不可。"
+          },
+          {
+            "key": "haru",
+            "label": "はるくん（長期線・過熱）",
+            "status": "partial",
+            "detail": "200MAの5営業日前比 +0.16%／300MAの5営業日前比 +0.09%／25MA乖離 -4.06%。 押し安値の維持条件外。 業種比較は別欄。"
+          },
+          {
+            "key": "future",
+            "label": "未来手法（金曜の先行・初動）",
+            "status": "partial",
+            "detail": "金曜 +7.23%／その前4営業日 +10.23%。 過去ランキングの初回／2回目は未確認。"
+          },
+          {
+            "key": "short",
+            "label": "機関空売り",
+            "status": "unavailable",
+            "detail": "比較可能な公表残高の推移を未取得。非公表を残高ゼロとみなさない。",
+            "source": "https://www.jpx.co.jp/markets/public/short-selling/index.html"
+          },
+          {
+            "key": "sector",
+            "label": "セクター資金集中",
+            "status": "unavailable",
+            "detail": "同一基準日の業種・TOPIX週次値と売買代金・騰落銘柄比率を未取得。",
+            "source": "https://www.jpx.co.jp/markets/indices/realvalues/01.html"
+          },
+          {
+            "key": "learning",
+            "label": "過去の反省・学習",
+            "status": "unavailable",
+            "detail": "事前スナップショットに学習状況未保存。"
+          }
+        ]
+      }
     },
     {
       "code": "5256",
@@ -2539,7 +4162,117 @@
       "mondayOpen": 2826.0,
       "mondayOpenDate": "2026-12-07",
       "latestClose": 2717.0,
-      "latestCloseDate": "2026-12-07"
+      "latestCloseDate": "2026-12-07",
+      "technicalEvidence": {
+        "asOf": "2026-12-04",
+        "availableBars": 305,
+        "firstDate": "2025-09-02",
+        "structure": null,
+        "pivots": {
+          "highs": [
+            [
+              "2026-11-12",
+              2850.0
+            ],
+            [
+              "2026-12-02",
+              2980.0
+            ]
+          ],
+          "lows": [
+            [
+              "2026-11-16",
+              2320.0
+            ],
+            [
+              "2026-11-20",
+              2177.0
+            ]
+          ]
+        },
+        "pullback": {
+          "priorLow": 2578.0,
+          "high": 2850.0,
+          "low": 2177.0,
+          "lowDate": "2026-11-20",
+          "highDate": "2026-11-12",
+          "holds": false,
+          "breaks": false,
+          "volumeRatio": 0.77
+        },
+        "ma200Slope5": 0.39,
+        "ma300Slope5": 0.37,
+        "fridayChange": 1.42,
+        "precedingFourChange": 16.5,
+        "fridayVolumeRatio": 0.2,
+        "upDownVolumeRatio": 0.51,
+        "patterns": [
+          "陽のトンカチ"
+        ],
+        "candleObserved": true
+      },
+      "strategyEvidence": {
+        "version": 1,
+        "asOf": "2026-12-04",
+        "items": [
+          {
+            "key": "sakata",
+            "label": "酒田57分類",
+            "status": "observed",
+            "detail": "2026-12-04 完成日足：陽のトンカチ"
+          },
+          {
+            "key": "dow",
+            "label": "ダウ理論",
+            "status": "unavailable",
+            "detail": "交互に確定した山・谷が不足。"
+          },
+          {
+            "key": "pullback",
+            "label": "N字・押し目",
+            "status": "observed",
+            "detail": "押し安値維持の条件外。戻り高値 2850円／押し安値 2177円。調整時／上昇時の平均出来高 0.77倍。"
+          },
+          {
+            "key": "keith",
+            "label": "Keith（上昇の持続性）",
+            "status": "partial",
+            "detail": "上昇日／下落日の平均出来高 0.51倍。公表空売りの変化は未取得。 買い戻し主導・新規買いは断定不可。"
+          },
+          {
+            "key": "haru",
+            "label": "はるくん（長期線・過熱）",
+            "status": "partial",
+            "detail": "200MAの5営業日前比 +0.39%／300MAの5営業日前比 +0.37%／25MA乖離 +7.27%。 押し安値の維持条件外。 業種比較は別欄。"
+          },
+          {
+            "key": "future",
+            "label": "未来手法（金曜の先行・初動）",
+            "status": "partial",
+            "detail": "金曜 +1.42%／その前4営業日 +16.50%。 過去ランキングの初回／2回目は未確認。"
+          },
+          {
+            "key": "short",
+            "label": "機関空売り",
+            "status": "unavailable",
+            "detail": "比較可能な公表残高の推移を未取得。非公表を残高ゼロとみなさない。",
+            "source": "https://www.jpx.co.jp/markets/public/short-selling/index.html"
+          },
+          {
+            "key": "sector",
+            "label": "セクター資金集中",
+            "status": "unavailable",
+            "detail": "同一基準日の業種・TOPIX週次値と売買代金・騰落銘柄比率を未取得。",
+            "source": "https://www.jpx.co.jp/markets/indices/realvalues/01.html"
+          },
+          {
+            "key": "learning",
+            "label": "過去の反省・学習",
+            "status": "unavailable",
+            "detail": "事前スナップショットに学習状況未保存。"
+          }
+        ]
+      }
     },
     {
       "code": "4258",
@@ -2683,7 +4416,106 @@
       "mondayOpen": 7480.0,
       "mondayOpenDate": "2026-12-07",
       "latestClose": 7400.0,
-      "latestCloseDate": "2026-12-07"
+      "latestCloseDate": "2026-12-07",
+      "technicalEvidence": {
+        "asOf": "2026-12-04",
+        "availableBars": 305,
+        "firstDate": "2025-09-02",
+        "structure": "lower",
+        "pivots": {
+          "highs": [
+            [
+              "2026-10-28",
+              7410.0
+            ],
+            [
+              "2026-11-11",
+              5970.0
+            ]
+          ],
+          "lows": [
+            [
+              "2026-10-23",
+              5850.0
+            ],
+            [
+              "2026-11-06",
+              4960.0
+            ]
+          ]
+        },
+        "pullback": null,
+        "ma200Slope5": 2.27,
+        "ma300Slope5": 1.29,
+        "fridayChange": 7.0,
+        "precedingFourChange": 9.82,
+        "fridayVolumeRatio": 2.81,
+        "upDownVolumeRatio": 0.92,
+        "patterns": [],
+        "candleObserved": true
+      },
+      "strategyEvidence": {
+        "version": 1,
+        "asOf": "2026-12-04",
+        "items": [
+          {
+            "key": "sakata",
+            "label": "酒田57分類",
+            "status": "no_match",
+            "detail": "2026-12-04 完成日足：機械判定で一致なし（優位性の証明ではない）"
+          },
+          {
+            "key": "dow",
+            "label": "ダウ理論",
+            "status": "observed",
+            "detail": "高値・安値とも切り下げ。 高値 7410円（2026-10-28） → 5970円（2026-11-11）／安値 5850円（2026-10-23） → 4960円（2026-11-06）"
+          },
+          {
+            "key": "pullback",
+            "label": "N字・押し目",
+            "status": "unavailable",
+            "detail": "基準日前の山谷から押し目を比較できない。"
+          },
+          {
+            "key": "keith",
+            "label": "Keith（上昇の持続性）",
+            "status": "partial",
+            "detail": "上昇日／下落日の平均出来高 0.92倍。公表空売りの変化は未取得。 買い戻し主導・新規買いは断定不可。"
+          },
+          {
+            "key": "haru",
+            "label": "はるくん（長期線・過熱）",
+            "status": "partial",
+            "detail": "200MAの5営業日前比 +2.27%／300MAの5営業日前比 +1.29%／25MA乖離 +25.11%。 押し目は未判定。 業種比較は別欄。"
+          },
+          {
+            "key": "future",
+            "label": "未来手法（金曜の先行・初動）",
+            "status": "partial",
+            "detail": "金曜 +7.00%／その前4営業日 +9.82%。 過去ランキングの初回／2回目は未確認。"
+          },
+          {
+            "key": "short",
+            "label": "機関空売り",
+            "status": "unavailable",
+            "detail": "比較可能な公表残高の推移を未取得。非公表を残高ゼロとみなさない。",
+            "source": "https://www.jpx.co.jp/markets/public/short-selling/index.html"
+          },
+          {
+            "key": "sector",
+            "label": "セクター資金集中",
+            "status": "unavailable",
+            "detail": "同一基準日の業種・TOPIX週次値と売買代金・騰落銘柄比率を未取得。",
+            "source": "https://www.jpx.co.jp/markets/indices/realvalues/01.html"
+          },
+          {
+            "key": "learning",
+            "label": "過去の反省・学習",
+            "status": "unavailable",
+            "detail": "事前スナップショットに学習状況未保存。"
+          }
+        ]
+      }
     },
     {
       "code": "155A",
@@ -2829,7 +4661,115 @@
       "mondayOpen": 592.0,
       "mondayOpenDate": "2026-12-07",
       "latestClose": 568.0,
-      "latestCloseDate": "2026-12-07"
+      "latestCloseDate": "2026-12-07",
+      "technicalEvidence": {
+        "asOf": "2026-12-04",
+        "availableBars": 305,
+        "firstDate": "2025-09-02",
+        "structure": "lower",
+        "pivots": {
+          "highs": [
+            [
+              "2026-10-27",
+              821.0
+            ],
+            [
+              "2026-11-10",
+              562.0
+            ]
+          ],
+          "lows": [
+            [
+              "2026-11-06",
+              485.0
+            ],
+            [
+              "2026-11-25",
+              453.0
+            ]
+          ]
+        },
+        "pullback": {
+          "priorLow": 485.0,
+          "high": 562.0,
+          "low": 453.0,
+          "lowDate": "2026-11-25",
+          "highDate": "2026-11-10",
+          "holds": false,
+          "breaks": true,
+          "volumeRatio": 0.58
+        },
+        "ma200Slope5": -2.38,
+        "ma300Slope5": -0.63,
+        "fridayChange": 2.59,
+        "precedingFourChange": 14.4,
+        "fridayVolumeRatio": 1.01,
+        "upDownVolumeRatio": 0.67,
+        "patterns": [],
+        "candleObserved": true
+      },
+      "strategyEvidence": {
+        "version": 1,
+        "asOf": "2026-12-04",
+        "items": [
+          {
+            "key": "sakata",
+            "label": "酒田57分類",
+            "status": "no_match",
+            "detail": "2026-12-04 完成日足：機械判定で一致なし（優位性の証明ではない）"
+          },
+          {
+            "key": "dow",
+            "label": "ダウ理論",
+            "status": "observed",
+            "detail": "高値・安値とも切り下げ。 高値 821円（2026-10-27） → 562円（2026-11-10）／安値 485円（2026-11-06） → 453円（2026-11-25）"
+          },
+          {
+            "key": "pullback",
+            "label": "N字・押し目",
+            "status": "observed",
+            "detail": "押し安値維持の条件外。戻り高値 562円／押し安値 453円。調整時／上昇時の平均出来高 0.58倍。"
+          },
+          {
+            "key": "keith",
+            "label": "Keith（上昇の持続性）",
+            "status": "partial",
+            "detail": "上昇日／下落日の平均出来高 0.67倍。公表空売りの変化は未取得。 買い戻し主導・新規買いは断定不可。"
+          },
+          {
+            "key": "haru",
+            "label": "はるくん（長期線・過熱）",
+            "status": "partial",
+            "detail": "200MAの5営業日前比 -2.38%／300MAの5営業日前比 -0.63%／25MA乖離 +9.17%。 押し安値の維持条件外。 業種比較は別欄。"
+          },
+          {
+            "key": "future",
+            "label": "未来手法（金曜の先行・初動）",
+            "status": "partial",
+            "detail": "金曜 +2.59%／その前4営業日 +14.40%。 直近の戻り高値の終値上抜けを観測。 過去ランキングの初回／2回目は未確認。"
+          },
+          {
+            "key": "short",
+            "label": "機関空売り",
+            "status": "unavailable",
+            "detail": "比較可能な公表残高の推移を未取得。非公表を残高ゼロとみなさない。",
+            "source": "https://www.jpx.co.jp/markets/public/short-selling/index.html"
+          },
+          {
+            "key": "sector",
+            "label": "セクター資金集中",
+            "status": "unavailable",
+            "detail": "同一基準日の業種・TOPIX週次値と売買代金・騰落銘柄比率を未取得。",
+            "source": "https://www.jpx.co.jp/markets/indices/realvalues/01.html"
+          },
+          {
+            "key": "learning",
+            "label": "過去の反省・学習",
+            "status": "unavailable",
+            "detail": "事前スナップショットに学習状況未保存。"
+          }
+        ]
+      }
     },
     {
       "code": "4588",
@@ -2973,7 +4913,118 @@
       "mondayOpen": 10120.0,
       "mondayOpenDate": "2026-12-07",
       "latestClose": 9960.0,
-      "latestCloseDate": "2026-12-07"
+      "latestCloseDate": "2026-12-07",
+      "technicalEvidence": {
+        "asOf": "2026-12-04",
+        "availableBars": 305,
+        "firstDate": "2025-09-02",
+        "structure": "mixed",
+        "pivots": {
+          "highs": [
+            [
+              "2026-10-06",
+              7020.0
+            ],
+            [
+              "2026-11-16",
+              8600.0
+            ]
+          ],
+          "lows": [
+            [
+              "2026-11-06",
+              6800.0
+            ],
+            [
+              "2026-11-20",
+              6520.0
+            ]
+          ]
+        },
+        "pullback": {
+          "priorLow": 6800.0,
+          "high": 8600.0,
+          "low": 6520.0,
+          "lowDate": "2026-11-20",
+          "highDate": "2026-11-16",
+          "holds": false,
+          "breaks": true,
+          "volumeRatio": 0.9
+        },
+        "ma200Slope5": 5.27,
+        "ma300Slope5": 5.3,
+        "fridayChange": -6.6,
+        "precedingFourChange": 25.29,
+        "fridayVolumeRatio": 1.25,
+        "upDownVolumeRatio": 1.12,
+        "patterns": [
+          "陽のはらみ線",
+          "波高い線"
+        ],
+        "candleObserved": true
+      },
+      "strategyEvidence": {
+        "version": 1,
+        "asOf": "2026-12-04",
+        "items": [
+          {
+            "key": "sakata",
+            "label": "酒田57分類",
+            "status": "observed",
+            "detail": "2026-12-04 完成日足：陽のはらみ線、波高い線"
+          },
+          {
+            "key": "dow",
+            "label": "ダウ理論",
+            "status": "observed",
+            "detail": "高値と安値の方向が揃わない。 高値 7020円（2026-10-06） → 8600円（2026-11-16）／安値 6800円（2026-11-06） → 6520円（2026-11-20）"
+          },
+          {
+            "key": "pullback",
+            "label": "N字・押し目",
+            "status": "observed",
+            "detail": "押し安値維持の条件外。戻り高値 8600円／押し安値 6520円。調整時／上昇時の平均出来高 0.90倍。"
+          },
+          {
+            "key": "keith",
+            "label": "Keith（上昇の持続性）",
+            "status": "partial",
+            "detail": "上昇日／下落日の平均出来高 1.12倍。公表空売りの変化は未取得。 買い戻し主導・新規買いは断定不可。"
+          },
+          {
+            "key": "haru",
+            "label": "はるくん（長期線・過熱）",
+            "status": "partial",
+            "detail": "200MAの5営業日前比 +5.27%／300MAの5営業日前比 +5.30%／25MA乖離 +24.06%。 押し安値の維持条件外。 業種比較は別欄。"
+          },
+          {
+            "key": "future",
+            "label": "未来手法（金曜の先行・初動）",
+            "status": "partial",
+            "detail": "金曜 -6.60%／その前4営業日 +25.29%。 直近の戻り高値の終値上抜けを観測。 過去ランキングの初回／2回目は未確認。"
+          },
+          {
+            "key": "short",
+            "label": "機関空売り",
+            "status": "unavailable",
+            "detail": "比較可能な公表残高の推移を未取得。非公表を残高ゼロとみなさない。",
+            "source": "https://www.jpx.co.jp/markets/public/short-selling/index.html"
+          },
+          {
+            "key": "sector",
+            "label": "セクター資金集中",
+            "status": "unavailable",
+            "detail": "同一基準日の業種・TOPIX週次値と売買代金・騰落銘柄比率を未取得。",
+            "source": "https://www.jpx.co.jp/markets/indices/realvalues/01.html"
+          },
+          {
+            "key": "learning",
+            "label": "過去の反省・学習",
+            "status": "unavailable",
+            "detail": "事前スナップショットに学習状況未保存。"
+          }
+        ]
+      }
     },
     {
       "code": "402A",
@@ -3126,7 +5177,115 @@
       "mondayOpen": 590.0,
       "mondayOpenDate": "2026-12-07",
       "latestClose": 556.0,
-      "latestCloseDate": "2026-12-07"
+      "latestCloseDate": "2026-12-07",
+      "technicalEvidence": {
+        "asOf": "2026-12-04",
+        "availableBars": 305,
+        "firstDate": "2025-09-02",
+        "structure": "lower",
+        "pivots": {
+          "highs": [
+            [
+              "2026-10-30",
+              930.0
+            ],
+            [
+              "2026-11-11",
+              758.0
+            ]
+          ],
+          "lows": [
+            [
+              "2026-11-06",
+              683.0
+            ],
+            [
+              "2026-11-26",
+              477.0
+            ]
+          ]
+        },
+        "pullback": {
+          "priorLow": 683.0,
+          "high": 758.0,
+          "low": 477.0,
+          "lowDate": "2026-11-26",
+          "highDate": "2026-11-11",
+          "holds": false,
+          "breaks": false,
+          "volumeRatio": 3.98
+        },
+        "ma200Slope5": -1.38,
+        "ma300Slope5": -1.29,
+        "fridayChange": 3.89,
+        "precedingFourChange": 12.55,
+        "fridayVolumeRatio": 1.6,
+        "upDownVolumeRatio": 0.7,
+        "patterns": [],
+        "candleObserved": true
+      },
+      "strategyEvidence": {
+        "version": 1,
+        "asOf": "2026-12-04",
+        "items": [
+          {
+            "key": "sakata",
+            "label": "酒田57分類",
+            "status": "no_match",
+            "detail": "2026-12-04 完成日足：機械判定で一致なし（優位性の証明ではない）"
+          },
+          {
+            "key": "dow",
+            "label": "ダウ理論",
+            "status": "observed",
+            "detail": "高値・安値とも切り下げ。 高値 930円（2026-10-30） → 758円（2026-11-11）／安値 683円（2026-11-06） → 477円（2026-11-26）"
+          },
+          {
+            "key": "pullback",
+            "label": "N字・押し目",
+            "status": "observed",
+            "detail": "押し安値維持の条件外。戻り高値 758円／押し安値 477円。調整時／上昇時の平均出来高 3.98倍。"
+          },
+          {
+            "key": "keith",
+            "label": "Keith（上昇の持続性）",
+            "status": "partial",
+            "detail": "上昇日／下落日の平均出来高 0.70倍。公表空売りの変化は未取得。 買い戻し主導・新規買いは断定不可。"
+          },
+          {
+            "key": "haru",
+            "label": "はるくん（長期線・過熱）",
+            "status": "partial",
+            "detail": "200MAの5営業日前比 -1.38%／300MAの5営業日前比 -1.29%／25MA乖離 -10.28%。 押し安値の維持条件外。 業種比較は別欄。"
+          },
+          {
+            "key": "future",
+            "label": "未来手法（金曜の先行・初動）",
+            "status": "partial",
+            "detail": "金曜 +3.89%／その前4営業日 +12.55%。 過去ランキングの初回／2回目は未確認。"
+          },
+          {
+            "key": "short",
+            "label": "機関空売り",
+            "status": "unavailable",
+            "detail": "比較可能な公表残高の推移を未取得。非公表を残高ゼロとみなさない。",
+            "source": "https://www.jpx.co.jp/markets/public/short-selling/index.html"
+          },
+          {
+            "key": "sector",
+            "label": "セクター資金集中",
+            "status": "unavailable",
+            "detail": "同一基準日の業種・TOPIX週次値と売買代金・騰落銘柄比率を未取得。",
+            "source": "https://www.jpx.co.jp/markets/indices/realvalues/01.html"
+          },
+          {
+            "key": "learning",
+            "label": "過去の反省・学習",
+            "status": "unavailable",
+            "detail": "事前スナップショットに学習状況未保存。"
+          }
+        ]
+      }
     },
     {
       "code": "584A",
@@ -3267,7 +5426,115 @@
       "mondayOpen": 1641.0,
       "mondayOpenDate": "2026-12-07",
       "latestClose": 1586.0,
-      "latestCloseDate": "2026-12-07"
+      "latestCloseDate": "2026-12-07",
+      "technicalEvidence": {
+        "asOf": "2026-12-04",
+        "availableBars": 111,
+        "firstDate": "2026-06-23",
+        "structure": "lower",
+        "pivots": {
+          "highs": [
+            [
+              "2026-10-28",
+              2408.0
+            ],
+            [
+              "2026-11-11",
+              2043.0
+            ]
+          ],
+          "lows": [
+            [
+              "2026-11-06",
+              1625.0
+            ],
+            [
+              "2026-11-26",
+              1230.0
+            ]
+          ]
+        },
+        "pullback": {
+          "priorLow": 1625.0,
+          "high": 2043.0,
+          "low": 1230.0,
+          "lowDate": "2026-11-26",
+          "highDate": "2026-11-11",
+          "holds": false,
+          "breaks": false,
+          "volumeRatio": 1.79
+        },
+        "ma200Slope5": null,
+        "ma300Slope5": null,
+        "fridayChange": 1.61,
+        "precedingFourChange": 15.0,
+        "fridayVolumeRatio": 1.44,
+        "upDownVolumeRatio": 0.69,
+        "patterns": [],
+        "candleObserved": true
+      },
+      "strategyEvidence": {
+        "version": 1,
+        "asOf": "2026-12-04",
+        "items": [
+          {
+            "key": "sakata",
+            "label": "酒田57分類",
+            "status": "no_match",
+            "detail": "2026-12-04 完成日足：機械判定で一致なし（優位性の証明ではない）"
+          },
+          {
+            "key": "dow",
+            "label": "ダウ理論",
+            "status": "observed",
+            "detail": "高値・安値とも切り下げ。 高値 2408円（2026-10-28） → 2043円（2026-11-11）／安値 1625円（2026-11-06） → 1230円（2026-11-26）"
+          },
+          {
+            "key": "pullback",
+            "label": "N字・押し目",
+            "status": "observed",
+            "detail": "押し安値維持の条件外。戻り高値 2043円／押し安値 1230円。調整時／上昇時の平均出来高 1.79倍。"
+          },
+          {
+            "key": "keith",
+            "label": "Keith（上昇の持続性）",
+            "status": "partial",
+            "detail": "上昇日／下落日の平均出来高 0.69倍。公表空売りの変化は未取得。 買い戻し主導・新規買いは断定不可。"
+          },
+          {
+            "key": "haru",
+            "label": "はるくん（長期線・過熱）",
+            "status": "partial",
+            "detail": "25MA乖離 -4.84%。 押し安値の維持条件外。 業種比較は別欄。"
+          },
+          {
+            "key": "future",
+            "label": "未来手法（金曜の先行・初動）",
+            "status": "partial",
+            "detail": "金曜 +1.61%／その前4営業日 +15.00%。 過去ランキングの初回／2回目は未確認。"
+          },
+          {
+            "key": "short",
+            "label": "機関空売り",
+            "status": "unavailable",
+            "detail": "比較可能な公表残高の推移を未取得。非公表を残高ゼロとみなさない。",
+            "source": "https://www.jpx.co.jp/markets/public/short-selling/index.html"
+          },
+          {
+            "key": "sector",
+            "label": "セクター資金集中",
+            "status": "unavailable",
+            "detail": "同一基準日の業種・TOPIX週次値と売買代金・騰落銘柄比率を未取得。",
+            "source": "https://www.jpx.co.jp/markets/indices/realvalues/01.html"
+          },
+          {
+            "key": "learning",
+            "label": "過去の反省・学習",
+            "status": "unavailable",
+            "detail": "事前スナップショットに学習状況未保存。"
+          }
+        ]
+      }
     },
     {
       "code": "6864",
@@ -3411,7 +5678,117 @@
       "mondayOpen": 1640.0,
       "mondayOpenDate": "2026-12-07",
       "latestClose": 1585.0,
-      "latestCloseDate": "2026-12-07"
+      "latestCloseDate": "2026-12-07",
+      "technicalEvidence": {
+        "asOf": "2026-12-04",
+        "availableBars": 305,
+        "firstDate": "2025-09-02",
+        "structure": "lower",
+        "pivots": {
+          "highs": [
+            [
+              "2026-10-29",
+              1616.0
+            ],
+            [
+              "2026-11-12",
+              1502.0
+            ]
+          ],
+          "lows": [
+            [
+              "2026-11-06",
+              1253.0
+            ],
+            [
+              "2026-11-25",
+              1230.0
+            ]
+          ]
+        },
+        "pullback": {
+          "priorLow": 1253.0,
+          "high": 1502.0,
+          "low": 1230.0,
+          "lowDate": "2026-11-25",
+          "highDate": "2026-11-12",
+          "holds": false,
+          "breaks": true,
+          "volumeRatio": 1.29
+        },
+        "ma200Slope5": 0.36,
+        "ma300Slope5": 0.2,
+        "fridayChange": 5.42,
+        "precedingFourChange": 10.75,
+        "fridayVolumeRatio": 6.14,
+        "upDownVolumeRatio": 1.42,
+        "patterns": [
+          "上影陰線"
+        ],
+        "candleObserved": true
+      },
+      "strategyEvidence": {
+        "version": 1,
+        "asOf": "2026-12-04",
+        "items": [
+          {
+            "key": "sakata",
+            "label": "酒田57分類",
+            "status": "observed",
+            "detail": "2026-12-04 完成日足：上影陰線"
+          },
+          {
+            "key": "dow",
+            "label": "ダウ理論",
+            "status": "observed",
+            "detail": "高値・安値とも切り下げ。 高値 1616円（2026-10-29） → 1502円（2026-11-12）／安値 1253円（2026-11-06） → 1230円（2026-11-25）"
+          },
+          {
+            "key": "pullback",
+            "label": "N字・押し目",
+            "status": "observed",
+            "detail": "押し安値維持の条件外。戻り高値 1502円／押し安値 1230円。調整時／上昇時の平均出来高 1.29倍。"
+          },
+          {
+            "key": "keith",
+            "label": "Keith（上昇の持続性）",
+            "status": "partial",
+            "detail": "上昇日／下落日の平均出来高 1.42倍。公表空売りの変化は未取得。 買い戻し主導・新規買いは断定不可。"
+          },
+          {
+            "key": "haru",
+            "label": "はるくん（長期線・過熱）",
+            "status": "partial",
+            "detail": "200MAの5営業日前比 +0.36%／300MAの5営業日前比 +0.20%／25MA乖離 +11.69%。 押し安値の維持条件外。 業種比較は別欄。"
+          },
+          {
+            "key": "future",
+            "label": "未来手法（金曜の先行・初動）",
+            "status": "partial",
+            "detail": "金曜 +5.42%／その前4営業日 +10.75%。 直近の戻り高値の終値上抜けを観測。 過去ランキングの初回／2回目は未確認。"
+          },
+          {
+            "key": "short",
+            "label": "機関空売り",
+            "status": "unavailable",
+            "detail": "比較可能な公表残高の推移を未取得。非公表を残高ゼロとみなさない。",
+            "source": "https://www.jpx.co.jp/markets/public/short-selling/index.html"
+          },
+          {
+            "key": "sector",
+            "label": "セクター資金集中",
+            "status": "unavailable",
+            "detail": "同一基準日の業種・TOPIX週次値と売買代金・騰落銘柄比率を未取得。",
+            "source": "https://www.jpx.co.jp/markets/indices/realvalues/01.html"
+          },
+          {
+            "key": "learning",
+            "label": "過去の反省・学習",
+            "status": "unavailable",
+            "detail": "事前スナップショットに学習状況未保存。"
+          }
+        ]
+      }
     },
     {
       "code": "6181",
@@ -3564,7 +5941,108 @@
       "mondayOpen": 282.0,
       "mondayOpenDate": "2026-12-07",
       "latestClose": 280.0,
-      "latestCloseDate": "2026-12-07"
+      "latestCloseDate": "2026-12-07",
+      "technicalEvidence": {
+        "asOf": "2026-12-04",
+        "availableBars": 305,
+        "firstDate": "2025-09-02",
+        "structure": null,
+        "pivots": {
+          "highs": [
+            [
+              "2026-10-22",
+              320.0
+            ],
+            [
+              "2026-10-28",
+              319.0
+            ]
+          ],
+          "lows": [
+            [
+              "2026-11-06",
+              261.0
+            ],
+            [
+              "2026-11-16",
+              241.0
+            ]
+          ]
+        },
+        "pullback": null,
+        "ma200Slope5": -0.6,
+        "ma300Slope5": 0.51,
+        "fridayChange": 1.08,
+        "precedingFourChange": 15.35,
+        "fridayVolumeRatio": 1.39,
+        "upDownVolumeRatio": 0.87,
+        "patterns": [
+          "陽のトンカチ"
+        ],
+        "candleObserved": true
+      },
+      "strategyEvidence": {
+        "version": 1,
+        "asOf": "2026-12-04",
+        "items": [
+          {
+            "key": "sakata",
+            "label": "酒田57分類",
+            "status": "observed",
+            "detail": "2026-12-04 完成日足：陽のトンカチ"
+          },
+          {
+            "key": "dow",
+            "label": "ダウ理論",
+            "status": "unavailable",
+            "detail": "交互に確定した山・谷が不足。"
+          },
+          {
+            "key": "pullback",
+            "label": "N字・押し目",
+            "status": "unavailable",
+            "detail": "基準日前の山谷から押し目を比較できない。"
+          },
+          {
+            "key": "keith",
+            "label": "Keith（上昇の持続性）",
+            "status": "partial",
+            "detail": "上昇日／下落日の平均出来高 0.87倍。公表空売りの変化は未取得。 買い戻し主導・新規買いは断定不可。"
+          },
+          {
+            "key": "haru",
+            "label": "はるくん（長期線・過熱）",
+            "status": "partial",
+            "detail": "200MAの5営業日前比 -0.60%／300MAの5営業日前比 +0.51%／25MA乖離 +5.73%。 押し目は未判定。 業種比較は別欄。"
+          },
+          {
+            "key": "future",
+            "label": "未来手法（金曜の先行・初動）",
+            "status": "partial",
+            "detail": "金曜 +1.08%／その前4営業日 +15.35%。 過去ランキングの初回／2回目は未確認。"
+          },
+          {
+            "key": "short",
+            "label": "機関空売り",
+            "status": "unavailable",
+            "detail": "比較可能な公表残高の推移を未取得。非公表を残高ゼロとみなさない。",
+            "source": "https://www.jpx.co.jp/markets/public/short-selling/index.html"
+          },
+          {
+            "key": "sector",
+            "label": "セクター資金集中",
+            "status": "unavailable",
+            "detail": "同一基準日の業種・TOPIX週次値と売買代金・騰落銘柄比率を未取得。",
+            "source": "https://www.jpx.co.jp/markets/indices/realvalues/01.html"
+          },
+          {
+            "key": "learning",
+            "label": "過去の反省・学習",
+            "status": "unavailable",
+            "detail": "事前スナップショットに学習状況未保存。"
+          }
+        ]
+      }
     }
   ],
   "gainFallbackEnabled": true,
