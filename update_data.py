@@ -330,6 +330,30 @@ def enrich_sector_metadata(stocks, asof):
             print(f"[WARN] Sector metadata {stock['code']}: {exc}", file=sys.stderr)
 
 
+def enrich_earnings_secondary(stocks, asof):
+    """Yahoo calendar is supplementary evidence, never official IR clearance."""
+    import yfinance as yf
+    from datetime import date
+    for stock in stocks:
+        stock['earningsSecondaryStatus'] = 'not-attempted'
+        if stock.get('volumeDayAsOf') != asof:
+            continue
+        stock['earningsSecondaryCheckedAt'] = datetime.now(JST).isoformat()
+        stock['earningsSecondarySource'] = 'https://finance.yahoo.com/quote/' + stock['code'] + '.T/'
+        stock.pop('earningsSecondaryDates', None)
+        try:
+            calendar = yf.Ticker(stock['code'] + '.T').calendar
+            raw = calendar.get('Earnings Date', []) if isinstance(calendar, dict) else []
+            if not isinstance(raw, (list, tuple)):
+                raw = [raw]
+            dates = sorted({v.isoformat()[:10] for v in raw if isinstance(v, date)})
+            stock['earningsSecondaryDates'] = dates
+            stock['earningsSecondaryStatus'] = 'retrieved' if dates else 'missing'
+        except Exception as exc:
+            stock['earningsSecondaryStatus'] = 'failed'
+            print(f"[WARN] Earnings calendar {stock['code']}: {exc}", file=sys.stderr)
+
+
 def friday_update():
     now=datetime.now(JST)
     expected=(now.date()-timedelta(days=(now.weekday()-4)%7)).isoformat()
@@ -358,6 +382,7 @@ def friday_update():
     for stock in stocks:
         stock['dailyLiquidityVerified'] = bool(stock.get('volumeDayAsOf') == asof and stock.get('volumeDay', 0) >= 10000 and stock.get('turnoverThousand', 0) >= 50000 and stock.get('close', 0) >= 250)
     enrich_earnings(stocks)
+    enrich_earnings_secondary(eligible[:40], asof)
     enrich_sector_metadata(eligible[:40], asof)
     out={"asOf":asof,"source":"traders.co.jp weekly ranking; Yahoo Finance charts where available", "sourceStatus":"automatic-partial","lastCheckedAt":now.strftime('%Y-%m-%d %H:%M JST'), "candidates":stocks,"gainFallbackEnabled":True,"rankingCoverageCount":len(stocks),"rankingCoverageTarget":300,"rankingCoverageMinPct":min(s['gainPct'] for s in stocks)}
     assert len(out['candidates'])>=10
