@@ -98,6 +98,17 @@ class RefreshSafety(unittest.TestCase):
         self.assertEqual(result['weeklyRealizedDrawdownYen'],1000)
         self.assertEqual(result['trades'],3)
         self.assertEqual(result['profitFactor'],0.6667)
+        self.assertEqual(result['weeklySeries'][-1]['cumulative'],-500)
+        self.assertEqual(result['monthlyProfit'],{'2026-11':-500})
+        self.assertEqual(result['maxLosingWeeks'],1)
+
+    def test_old_policy_reports_cannot_train_new_policy(self):
+        row={'asOf':'2026-12-04','complete':True,'learningEligible':True,
+             'selectionMode':'pretrade_locked','universeResults':[]}
+        result=review.calculate_learning([row])
+        self.assertEqual(result['totalCompleteWeeks'],0)
+        row['learningPolicyVersion']=2
+        self.assertEqual(review.calculate_learning([row])['totalCompleteWeeks'],1)
 
     def test_secondary_earnings_gate(self):
         self.assertTrue(review.earnings_in_week({'earningsSecondaryDates':['2026-12-09']},
