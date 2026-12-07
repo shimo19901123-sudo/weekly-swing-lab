@@ -90,6 +90,25 @@ def parse_ranking(html: str) -> tuple[str, list[dict]]:
     return asof,stocks
 
 
+def fetch_weekly_universe():
+    """Combine same-date market rankings; never claim 300 rows unless obtained."""
+    asof, stocks = parse_ranking(fetch_html(RANK_URL))
+    seen = {s['code'] for s in stocks}
+    for market in ('prime', 'standard', 'growth'):
+        try:
+            date, rows = parse_ranking(fetch_html(RANK_URL.rsplit('/', 1)[0] + '/' + market))
+            if date != asof:
+                continue
+            for row in rows:
+                if row['code'] not in seen:
+                    stocks.append(row)
+                    seen.add(row['code'])
+        except Exception as exc:
+            print(f"[WARN] Market ranking {market}: {exc}", file=sys.stderr)
+    stocks.sort(key=lambda row: row['gainPct'], reverse=True)
+    return asof, stocks[:300]
+
+
 def estimate_volume_profile(df, last_close: float, bars: int = 120, bins: int = 22) -> dict:
     """Daily-OHLCV **approximation** only: spread each day's volume uniformly
     over its high-low interval. NOT exchange-executed volume at each price.
@@ -249,7 +268,7 @@ def enrich_earnings(stocks):
 def friday_update():
     now=datetime.now(JST)
     expected=(now.date()-timedelta(days=(now.weekday()-4)%7)).isoformat()
-    asof,stocks=parse_ranking(fetch_html(RANK_URL))
+    asof,stocks=fetch_weekly_universe()
     if asof!=expected:
         raise RuntimeError(f'Stale ranking {asof}; expected {expected} (no overwrite)')
     if DATA.exists():
@@ -274,7 +293,7 @@ def friday_update():
     for stock in stocks:
         stock['dailyLiquidityVerified'] = bool(stock.get('volumeDayAsOf') == asof and stock.get('volumeDay', 0) >= 10000 and stock.get('turnoverThousand', 0) >= 50000 and stock.get('close', 0) >= 250)
     enrich_earnings(stocks)
-    out={"asOf":asof,"source":"traders.co.jp weekly ranking; Yahoo Finance charts where available", "sourceStatus":"automatic-partial","lastCheckedAt":now.strftime('%Y-%m-%d %H:%M JST'), "candidates":stocks,"gainFallbackEnabled":True,"rankingCoverageMinPct":min(s['gainPct'] for s in stocks)}
+    out={"asOf":asof,"source":"traders.co.jp weekly ranking; Yahoo Finance charts where available", "sourceStatus":"automatic-partial","lastCheckedAt":now.strftime('%Y-%m-%d %H:%M JST'), "candidates":stocks,"gainFallbackEnabled":True,"rankingCoverageCount":len(stocks),"rankingCoverageTarget":300,"rankingCoverageMinPct":min(s['gainPct'] for s in stocks)}
     assert len(out['candidates'])>=10
     if DATA.exists():
         old=json.loads(DATA.read_text())
