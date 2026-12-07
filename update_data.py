@@ -209,6 +209,19 @@ def maybe_price_history(code: str, until: str):
             value = float(close.iloc[-period:].mean())
             if math.isfinite(value):
                 result[f'ma{period}'] = round(value, 2)
+    # Bollinger bands and reproducible daily-bar evidence; no automatic pattern certification.
+    window = close.tail(20)
+    mean, sd = float(window.mean()), float(window.std(ddof=0))
+    result['bollinger20'] = {'middle': round(mean, 2), 'upper3': round(mean+3*sd, 2), 'lower3': round(mean-3*sd, 2)}
+    result['ohlcvEvidence'] = [
+        {'date': str(row['_date']), **{k.lower(): float(row[k]) for k in ('Open','High','Low','Close','Volume')}}
+        for _, row in prior.tail(65).iterrows()
+        if all(math.isfinite(float(row[k])) for k in ('Open','High','Low','Close','Volume'))
+    ]
+    result['maSlopes5'] = {}
+    for period in (5,25,75,100,200,250,300):
+        if len(close) >= period+5:
+            result['maSlopes5'][str(period)] = round(float(close.tail(period).mean()-close.iloc[-period-5:-5].mean()), 4)
     profile = estimate_volume_profile(prior, float(last['Close']))
     if profile:
         result['volumeProfile'] = profile
