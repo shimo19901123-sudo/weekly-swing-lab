@@ -59,6 +59,13 @@ class StrategyTest(unittest.TestCase):
         stock=dict(code='1234',name='Fixture',gainPct=9,close=322,volumeDay=10000,turnoverThousand=50000,
                    candleAnalysis={'status':'observed','asOf':ASOF,'availableBars':65,'patterns':[]},
                    technicalEvidence=analyze_ohlcv(series(),ASOF,{}))
+        self.assertFalse(w.confirmed_candidate(stock, ASOF, '2026-12-06'))
+        # Synthetic fixture satisfies the current hard gate; no live data is implied.
+        stock.update({k:300 for k in ('ma5','ma25','ma75','ma100','ma200','ma250','ma300')})
+        stock.update(dailyLiquidityVerified=True,volumeDayAsOf=ASOF,earningsVerified=True,
+                     verifiedOn=ASOF,rsi=60,volumeRatio=1.5,creditBuy=100,creditSell=50,
+                     creditDelta=-10,volumeProfile={'support':300,'resistance':380})
+        self.assertTrue(w.confirmed_candidate(stock, ASOF, '2026-12-06'))
         with tempfile.TemporaryDirectory() as tmp:
             f=Path(tmp)
             with patch.multiple(w,SUNDAY_PICKS=f/'sunday.json',LEARNING=f/'learning.json',WEEKEND=f/'weekend.json'), patch.object(w,'fetch_candle_shapes',side_effect=AssertionError('already dated')):
