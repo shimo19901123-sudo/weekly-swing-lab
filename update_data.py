@@ -305,6 +305,31 @@ def enrich_earnings(stocks):
         print(f"[WARN] Earnings listing unavailable: {exc}",file=sys.stderr)
 
 
+def enrich_sector_metadata(stocks, asof):
+    """Retrieve Yahoo Finance sector classification; not a JPX 33-sector mapping."""
+    import yfinance as yf
+    for stock in stocks:
+        stock['sectorMetadataStatus'] = 'not-attempted'
+    for stock in stocks:
+        if stock.get('volumeDayAsOf') != asof:
+            continue
+        stock['sectorMetadataCheckedAt'] = datetime.now(JST).isoformat()
+        stock['sectorMetadataSource'] = 'https://finance.yahoo.com/quote/' + stock['code'] + '.T/'
+        try:
+            info = yf.Ticker(stock['code'] + '.T').get_info()
+            sector = info.get('sector')
+            industry = info.get('industry')
+            if isinstance(sector, str) and sector.strip():
+                stock['yahooSector'] = sector
+                stock['yahooIndustry'] = industry if isinstance(industry, str) else None
+                stock['sectorMetadataStatus'] = 'retrieved'
+            else:
+                stock['sectorMetadataStatus'] = 'missing'
+        except Exception as exc:
+            stock['sectorMetadataStatus'] = 'failed'
+            print(f"[WARN] Sector metadata {stock['code']}: {exc}", file=sys.stderr)
+
+
 def friday_update():
     now=datetime.now(JST)
     expected=(now.date()-timedelta(days=(now.weekday()-4)%7)).isoformat()
@@ -333,6 +358,7 @@ def friday_update():
     for stock in stocks:
         stock['dailyLiquidityVerified'] = bool(stock.get('volumeDayAsOf') == asof and stock.get('volumeDay', 0) >= 10000 and stock.get('turnoverThousand', 0) >= 50000 and stock.get('close', 0) >= 250)
     enrich_earnings(stocks)
+    enrich_sector_metadata(eligible[:40], asof)
     out={"asOf":asof,"source":"traders.co.jp weekly ranking; Yahoo Finance charts where available", "sourceStatus":"automatic-partial","lastCheckedAt":now.strftime('%Y-%m-%d %H:%M JST'), "candidates":stocks,"gainFallbackEnabled":True,"rankingCoverageCount":len(stocks),"rankingCoverageTarget":300,"rankingCoverageMinPct":min(s['gainPct'] for s in stocks)}
     assert len(out['candidates'])>=10
     if DATA.exists():
