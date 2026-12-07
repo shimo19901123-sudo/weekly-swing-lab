@@ -1,4 +1,5 @@
 """JPX daily margin balances: shares, not yen. Never infer missing rows as zero."""
+import os
 import re
 from datetime import date, datetime
 from urllib.parse import urljoin, urlparse
@@ -91,6 +92,10 @@ def refresh_margin(stocks, now=None):
     for s in stocks:
         s.update(creditCheckedAt=checked,creditFetchStatus='missing')
     if not stocks:
+        return
+    if os.environ.get('JPX_REPUBLICATION_AUTHORIZED') != 'true':
+        for s in stocks:
+            s.update(creditFetchStatus='license_required',creditFetchError='JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/')
         return
     try:
         links=discover(get(SOURCE))
