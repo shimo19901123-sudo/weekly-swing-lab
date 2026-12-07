@@ -126,7 +126,7 @@ def base_score(s):
 
 def adjusted_score(s, learn):
     base=base_score(s)
-    if learn.get('status')!='active':return base
+    if learn.get('status')!='active' or learn.get('learningPolicyVersion')!=2:return base
     f=features(s);bonus=sum(int(learn.get('weights',{}).get(k,0)) for k in FEATURES if f.get(k) is True)
     return max(0,min(100,base+max(-6,min(6,bonus))))
 
