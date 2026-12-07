@@ -626,13 +626,38 @@ def snapshot_stock(s, learn):
     out['features']=features(s)
     if isinstance(s.get('volumeProfile'),dict):
         out['volumeProfile']={k:s['volumeProfile'].get(k) for k in ('method','support','resistance') if k in s['volumeProfile']}
-    for k in ('creditAsOf','creditPreviousAsOf','earningsVerified','verifiedOn','turnoverBasis','priceSource','dailyLiquidityVerified','volumeDayAsOf'):
+    for k in ('creditAsOf','creditPreviousAsOf','earningsVerified','verifiedOn','turnoverBasis','priceSource','dailyLiquidityVerified','volumeDayAsOf','earningsSecondaryDates','earningsSecondaryStatus','earningsSecondarySource','earningsSecondaryAsOf'):
         if k in s:out[k]=s[k]
     for k in ('candleAnalysis','technicalEvidence','shortEvidence','sectorEvidence'):
         if isinstance(s.get(k),dict):out[k]=s[k]
     out['selectionRationale']=selection_rationale(s)
     out['researchRisk']=research_risk(s)
     return out
+
+
+def earnings_in_week(stock, mon, fri):
+    dates = [stock.get('earnings')]
+    extra = stock.get('earningsSecondaryDates')
+    if isinstance(extra, list):
+        dates.extend(extra)
+    return any(isinstance(d, str) and mon <= d <= fri for d in dates)
+
+
+def confirmed_candidate(stock, asof):
+    """Conservative server gate; unknown evidence cannot become a formal pick."""
+    if stock.get('dailyLiquidityVerified') is not True or stock.get('volumeDayAsOf') != asof:
+        return False
+    if stock.get('earningsVerified') is not True or (stock.get('verifiedOn') or '') < asof:
+        return False
+    required = ('ma5','ma25','ma75','ma100','ma200','ma250','ma300',
+                'rsi','volumeRatio','volumeDay','creditBuy','creditSell','creditDelta')
+    if any(val(stock,k) is None for k in required):
+        return False
+    if val(stock,'rsi') > 85 or val(stock,'creditBuy') < 0 or val(stock,'creditSell') < 0:
+        return False
+    # Only the observed profile levels are accepted here; no hypothetical 2R target.
+    rr = research_risk(stock).get('estimatedRR')
+    return rr is not None and rr >= 2
 
 
 def freeze(data, today=None, legacy=False, clock=None):
@@ -659,7 +684,7 @@ def freeze(data, today=None, legacy=False, clock=None):
     learn=read_json(LEARNING, {'status':'insufficient_data','weights':{}})
     universe=[snapshot_stock(s,learn) for s in data['candidates'] if eligible(s, bool(data.get('gainFallbackEnabled')) and not legacy)]
     # Known earnings in the holding week are excluded; unknown is NOT verified as safe.
-    universe=[s for s in universe if not (s.get('earnings') and mon<=s['earnings']<=fri)]
+    universe=[s for s in universe if not earnings_in_week(s, mon, fri)]
     universe.sort(key=lambda s:(-s['decisionScore'],-(s.get('turnoverThousand') or 0),s['code']))
     weekend=read_json(WEEKEND,{}) if not legacy else {}
     if not legacy and (weekend.get('rankFriday')!=asof or weekend.get('selectionSunday')!=today):
@@ -680,7 +705,7 @@ def freeze(data, today=None, legacy=False, clock=None):
                 stock['selectionRationale']['riskHypotheses'].append('週末ニュースの見出しに懸念語を検出。一次IR照合まで候補の自動選定を保留')
         # A worrying *headline* creates a conservative hold, not a conclusion
         # about corporate facts or evidence of a real change in fundamentals.
-        ranked_safe=[s for s in universe if s['code'] not in alerts]
+        ranked_safe=[s for s in universe if s['code'] not in alerts and confirmed_candidate(s, asof)]
         if data.get('gainFallbackEnabled'):
             for stock in ranked_safe:
                 g=stock['gainPct']
