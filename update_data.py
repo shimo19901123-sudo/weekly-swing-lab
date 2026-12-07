@@ -340,14 +340,15 @@ def enrich_earnings_secondary(stocks, asof):
             continue
         stock['earningsSecondaryCheckedAt'] = datetime.now(JST).isoformat()
         stock['earningsSecondarySource'] = 'https://finance.yahoo.com/quote/' + stock['code'] + '.T/'
-        stock.pop('earningsSecondaryDates', None)
         try:
             calendar = yf.Ticker(stock['code'] + '.T').calendar
             raw = calendar.get('Earnings Date', []) if isinstance(calendar, dict) else []
             if not isinstance(raw, (list, tuple)):
                 raw = [raw]
             dates = sorted({v.isoformat()[:10] for v in raw if isinstance(v, date)})
-            stock['earningsSecondaryDates'] = dates
+            if dates:
+                stock['earningsSecondaryDates'] = dates
+                stock['earningsSecondaryAsOf'] = datetime.now(JST).isoformat()
             stock['earningsSecondaryStatus'] = 'retrieved' if dates else 'missing'
         except Exception as exc:
             stock['earningsSecondaryStatus'] = 'failed'
@@ -397,6 +398,91 @@ def friday_update():
     print(f'[OK] Friday ranking updated: {asof}, {len(stocks)} stocks')
 
 
+def refresh_week_quotes(data, now=None, history_fn=None):
+    """Refresh only dated quotes; never alter frozen picks or selection inputs."""
+    now = now or datetime.now(JST)
+    if history_fn is None:
+        import yfinance as yf
+        def history_fn(code, start, end):
+            return yf.Ticker(code+'.T').history(start=start, end=end, interval='1d',
+                auto_adjust=False, actions=False, timeout=12)
+    import exchange_calendars as xcals
+    mon, fri = week_dates(data['asOf'])
+    sessions = xcals.get_calendar('XTKS').sessions_in_range(mon, fri)
+    if len(sessions) == 0:
+        return
+    session_dates = [x.date().isoformat() for x in sessions]
+    mon, fri = session_dates[0], session_dates[-1]
+    today = now.date().isoformat()
+    allowed = {d for d in session_dates if d < today or
+               (d == today and (now.hour, now.minute) >= (16, 0))}
+    data['quotesCheckedAt'] = now.isoformat()
+    data['tradeMonday'], data['tradeFriday'] = mon, fri
+    frozen = None
+    for filename in ('sunday_picks.json', 'picks.json'):
+        path = ROOT / filename
+        if not path.exists():
+            continue
+        for week in json.loads(path.read_text(encoding='utf-8')).get('weeks', []):
+            if week.get('asOf') == data['asOf'] and week.get('selectionMode') == 'pretrade_locked':
+                frozen = week
+                break
+        if frozen is not None:
+            break
+    codes = set(map(str, frozen.get('pickedCodes', []))) if frozen else set()
+    data['quoteSelectionStatus'] = 'pretrade_locked' if frozen is not None else 'not_locked'
+    by_code = {str(s['code']): s for s in data['candidates']}
+    # Separate quote records support fixed codes absent from the current ranking.
+    records = data.setdefault('fixedQuoteRecords', {})
+    wanted = list(dict.fromkeys(sorted(codes) + [
+        str(s['code']) for s in data['candidates']
+        if s.get('volumeDayAsOf') == data['asOf'] and 3 <= s.get('gainPct', 0) <= 25][:40]))
+    if today < mon:
+        return
+    for code in wanted:
+        stock = by_code.get(code)
+        if stock is None:
+            stock = records.setdefault(code, {})
+        stock['latestQuoteCheckedAt'] = now.isoformat()
+        try:
+            bars = history_fn(code, mon, (datetime.fromisoformat(fri)+timedelta(days=1)).date().isoformat())
+            if bars.empty:
+                raise ValueError('No session bars')
+            observed = []
+            for idx, row in bars.iterrows():
+                stamp = (idx.tz_convert(JST) if idx.tzinfo is not None else idx).date().isoformat()
+                if stamp not in session_dates or stamp > today:
+                    continue
+                op, cl, vol = (float(row[k]) for k in ('Open', 'Close', 'Volume'))
+                if not all(math.isfinite(x) for x in (op, cl, vol)) or min(op, cl) <= 0 or vol < 0:
+                    continue
+                observed.append((stamp, op, cl, vol))
+            if not observed:
+                raise ValueError('No valid session bars')
+            for stamp, op, cl, vol in sorted(observed):
+                if stamp == mon and not stock.get('mondayOpenDate'):
+                    stock.update(mondayOpen=round(op, 2), mondayOpenDate=mon)
+                if stamp >= stock.get('latestQuoteAsOf', ''):
+                    stock.update(latestQuote=round(cl, 2), latestQuoteAsOf=stamp,
+                                 latestQuoteVolume=int(vol), latestQuoteStatus='retrieved',
+                                 latestQuoteIsIntraday=stamp not in allowed,
+                                 latestQuoteSource='Yahoo Finance daily bar; delayed or preliminary')
+                if stamp in allowed and stamp >= stock.get('latestCloseDate', ''):
+                    stock.update(latestClose=round(cl, 2), latestCloseDate=stamp,
+                                 priceSource='Yahoo Finance daily session bar')
+                    if stamp == fri and not stock.get('fridayClose'):
+                        stock['fridayClose'] = round(cl, 2)
+        except Exception as exc:
+            stock['latestQuoteStatus'] = 'failed'
+            print(f"[WARN] Session quotes {code}: {exc}", file=sys.stderr)
+        if code in codes:
+            records[code] = {k: stock[k] for k in (
+                'mondayOpen', 'mondayOpenDate', 'latestClose', 'latestCloseDate', 'fridayClose',
+                'latestQuote', 'latestQuoteAsOf', 'latestQuoteVolume', 'latestQuoteStatus',
+                'latestQuoteCheckedAt', 'latestQuoteIsIntraday', 'latestQuoteSource', 'priceSource'
+            ) if k in stock}
+
+
 def daily_update():
     if not DATA.exists():return
     data=json.loads(DATA.read_text())
@@ -410,32 +496,8 @@ def daily_update():
     enrich_earnings_secondary(candidates, asof)
     enrich_sector_metadata([x for x in candidates if x.get('sectorMetadataStatus')!='retrieved'], asof)
     data['dailyRefreshCheckedAt']=datetime.now(JST).isoformat()
-    # Keep current observations separate from the frozen Friday selection inputs.
-    import yfinance as yf
-    for stock in candidates:
-        stock['latestQuoteCheckedAt']=datetime.now(JST).isoformat()
-        try:
-            bars=yf.Ticker(stock['code']+'.T').history(period='5d',interval='1d',auto_adjust=False,actions=False,timeout=10)
-            if bars.empty:
-                raise ValueError('No daily bars')
-            row=bars.iloc[-1]
-            day=bars.index[-1]
-            if day.tzinfo is not None:
-                day=day.tz_convert(JST)
-            price=float(row['Close'])
-            volume=float(row['Volume'])
-            if not math.isfinite(price) or price<=0 or not math.isfinite(volume) or volume<0:
-                raise ValueError('Invalid quote')
-            stamp=day.date().isoformat()
-            if stamp<stock.get('latestQuoteAsOf',''):
-                raise ValueError('Older quote')
-            stock.update(latestQuote=round(price,2),latestQuoteAsOf=stamp,
-                         latestQuoteVolume=int(volume),latestQuoteStatus='retrieved',
-                         latestQuoteSource='Yahoo Finance daily bar; may be intraday or delayed')
-        except Exception as exc:
-            stock['latestQuoteStatus']='failed'
-            print(f"[WARN] Latest quote {stock['code']}: {exc}",file=sys.stderr)
-    add_sim_history(data['candidates'],data['asOf'], max_tickers=35)
+    # Existing UI consumes dated session closes, never a noon bar as final.
+    refresh_week_quotes(data)
     if json.dumps(data,sort_keys=True)!=before:
         data['lastCheckedAt']=datetime.now(JST).strftime('%Y-%m-%d %H:%M JST')
         DATA.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
