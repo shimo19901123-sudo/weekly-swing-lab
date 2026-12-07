@@ -218,6 +218,33 @@ def maybe_price_history(code: str, until: str):
         for _, row in prior.tail(65).iterrows()
         if all(math.isfinite(float(row[k])) for k in ('Open','High','Low','Close','Volume'))
     ]
+    # Confirmed local pivots require two completed bars on each side.
+    bars = result['ohlcvEvidence']
+    highs, lows = [], []
+    for i in range(2, len(bars)-2):
+        b = bars[i]
+        neighbors = bars[i-2:i] + bars[i+1:i+3]
+        if all(b['high'] > n['high'] for n in neighbors):
+            highs.append({'date': b['date'], 'price': b['high']})
+        if all(b['low'] < n['low'] for n in neighbors):
+            lows.append({'date': b['date'], 'price': b['low']})
+    trend = 'unconfirmed'
+    if len(highs)>=2 and len(lows)>=2:
+        if highs[-1]['price']>highs[-2]['price'] and lows[-1]['price']>lows[-2]['price']:
+            trend = 'higher-highs-higher-lows'
+        elif highs[-1]['price']<highs[-2]['price'] and lows[-1]['price']<lows[-2]['price']:
+            trend = 'lower-highs-lower-lows'
+        else:
+            trend = 'mixed'
+    result['dowEvidence'] = {'method':'strict-five-bar-pivots','highs':highs[-4:],'lows':lows[-4:],'trend':trend}
+    result['nWaveEvidence'] = {'status':'unconfirmed'}
+    if len(lows)>=2 and highs:
+        l1,l2 = lows[-2:]
+        between = [h for h in highs if l1['date']<h['date']<l2['date']]
+        if between and l2['price']>l1['price']:
+            peak = max(between,key=lambda h:h['price'])
+            if peak['price']>l2['price']:
+                result['nWaveEvidence'] = {'status':'breakout' if float(last['Close'])>peak['price'] else 'pullback-watch','firstLow':l1,'peak':peak,'secondLow':l2}
     result['maSlopes5'] = {}
     for period in (5,25,75,100,200,250,300):
         if len(close) >= period+5:
