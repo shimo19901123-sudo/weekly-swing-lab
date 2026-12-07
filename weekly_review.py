@@ -643,7 +643,7 @@ def earnings_in_week(stock, mon, fri):
     return any(isinstance(d, str) and mon <= d <= fri for d in dates)
 
 
-def confirmed_candidate(stock, asof):
+def confirmed_candidate(stock, asof, selection_day=None):
     """Conservative server gate; unknown evidence cannot become a formal pick."""
     if stock.get('dailyLiquidityVerified') is not True or stock.get('volumeDayAsOf') != asof:
         return False
@@ -656,7 +656,9 @@ def confirmed_candidate(stock, asof):
     if stock.get('creditSource') and str(stock['creditSource']).startswith('https://www.jpx.co.jp/'):
         # Prevent data published after the selection date from becoming selection evidence.
         published = stock.get('creditPublishedOn') or ''
-        if not published or published > datetime.now(JST).date().isoformat() or (stock.get('creditAsOf') or '') > asof:
+        if (stock.get('creditFetchStatus')!='retrieved' or not published or
+                published > (selection_day or datetime.now(JST).date().isoformat()) or
+                not stock.get('creditAsOf') or stock['creditAsOf'] > asof):
             return False
     if val(stock,'rsi') > 85 or val(stock,'creditBuy') < 0 or val(stock,'creditSell') < 0:
         return False
@@ -710,7 +712,7 @@ def freeze(data, today=None, legacy=False, clock=None):
                 stock['selectionRationale']['riskHypotheses'].append('週末ニュースの見出しに懸念語を検出。一次IR照合まで候補の自動選定を保留')
         # A worrying *headline* creates a conservative hold, not a conclusion
         # about corporate facts or evidence of a real change in fundamentals.
-        ranked_safe=[s for s in universe if s['code'] not in alerts and confirmed_candidate(s, asof)]
+        ranked_safe=[s for s in universe if s['code'] not in alerts and confirmed_candidate(s, asof, today)]
         if data.get('gainFallbackEnabled'):
             for stock in ranked_safe:
                 g=stock['gainPct']
