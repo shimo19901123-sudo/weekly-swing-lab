@@ -404,6 +404,12 @@ def daily_update():
         print('[INFO] Seed reference data is preserved, until first Friday live update')
         return
     before=json.dumps(data,sort_keys=True)
+    asof=data['asOf']
+    candidates=[x for x in data['candidates'] if x.get('volumeDayAsOf')==asof and 3<=x.get('gainPct',0)<=25][:40]
+    enrich_earnings(data['candidates'])
+    enrich_earnings_secondary(candidates, asof)
+    enrich_sector_metadata([x for x in candidates if x.get('sectorMetadataStatus')!='retrieved'], asof)
+    data['dailyRefreshCheckedAt']=datetime.now(JST).isoformat()
     add_sim_history(data['candidates'],data['asOf'], max_tickers=35)
     if json.dumps(data,sort_keys=True)!=before:
         data['lastCheckedAt']=datetime.now(JST).strftime('%Y-%m-%d %H:%M JST')
