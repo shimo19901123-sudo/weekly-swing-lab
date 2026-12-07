@@ -6,6 +6,8 @@ If a live source fails or is stale, do not publish guessed prices.
 """
 from __future__ import annotations
 
+from safe_json import atomic_json_write
+
 import argparse
 import json
 import math
@@ -393,8 +395,8 @@ def friday_update():
             hist=json.loads(ARCHIVE.read_text()) if ARCHIVE.exists() else []
             hist=[v for v in hist if v.get('asOf')!=old.get('asOf')]
             hist.insert(0,old)
-            ARCHIVE.write_text(json.dumps(hist[:52],ensure_ascii=False,indent=2)+'\n')
-    DATA.write_text(json.dumps(out,ensure_ascii=False,indent=2)+'\n')
+            atomic_json_write(ARCHIVE,hist[:52])
+    atomic_json_write(DATA,out)
     print(f'[OK] Friday ranking updated: {asof}, {len(stocks)} stocks')
 
 
@@ -526,7 +528,7 @@ def daily_update():
     refresh_week_quotes(data)
     if json.dumps(data,sort_keys=True)!=before:
         data['lastCheckedAt']=datetime.now(JST).strftime('%Y-%m-%d %H:%M JST')
-        DATA.write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
+        atomic_json_write(DATA,data)
         print('[OK] Filled historical Monday/Friday price outcomes')
     else:print('[INFO] No new comparable historical prices available')
 
