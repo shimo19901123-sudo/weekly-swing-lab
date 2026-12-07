@@ -11,6 +11,7 @@ from safe_json import atomic_json_write
 import argparse
 import json
 import math
+import os
 import re
 import sys
 from datetime import datetime, timedelta
@@ -94,23 +95,41 @@ def parse_ranking(html: str) -> tuple[str, list[dict]]:
     return asof,stocks
 
 
-def fetch_weekly_universe():
-    """Combine same-date market rankings; never claim 300 rows unless obtained."""
-    asof, stocks = parse_ranking(fetch_html(RANK_URL))
-    seen = {s['code'] for s in stocks}
-    for market in ('prime', 'standard', 'growth'):
+def fetch_weekly_universe(coverage=None, fetcher=None):
+    """Combine verified market paths; partial coverage never means overall top 300."""
+    if os.environ.get('TRADERS_REPUBLICATION_AUTHORIZED') != 'true':
+        raise PermissionError('Traders-web republication permission not confirmed: https://www.traders.co.jp/service/desclaimer')
+    fetcher = fetcher or fetch_html
+    coverage = coverage if coverage is not None else {}
+    asof, stocks = parse_ranking(fetcher(RANK_URL))
+    seen = {s['code']: s for s in stocks}
+    coverage.update(target=300, source=RANK_URL, preferredSourceStatus='Kabumap authorized feed unavailable',
+                    pages=[{'market':'all','asOf':asof,'count':len(stocks),'status':'retrieved','url':RANK_URL}])
+    for market, expected in (('tp','P'), ('ts','S'), ('tg','G')):
+        url = RANK_URL.replace('/week/all/all', '/week/'+market+'/all')
+        item = {'market':market,'url':url}
         try:
-            date, rows = parse_ranking(fetch_html(RANK_URL.rsplit('/', 1)[0] + '/' + market))
-            if date != asof:
-                continue
+            day, rows = parse_ranking(fetcher(url))
+            item.update(asOf=day,count=len(rows))
+            if day != asof or any(row['market'] != expected for row in rows):
+                raise ValueError('Date or market mismatch')
+            for row in rows:
+                old = seen.get(row['code'])
+                if old and (old['close'] != row['close'] or old['gainPct'] != row['gainPct']):
+                    raise ValueError('Conflicting duplicate quote')
             for row in rows:
                 if row['code'] not in seen:
                     stocks.append(row)
-                    seen.add(row['code'])
+                    seen[row['code']] = row
+            item['status']='retrieved'
         except Exception as exc:
-            print(f"[WARN] Market ranking {market}: {exc}", file=sys.stderr)
-    stocks.sort(key=lambda row: row['gainPct'], reverse=True)
-    return asof, stocks[:300]
+            item.update(status='failed',error=str(exc)[:180])
+        coverage['pages'].append(item)
+    stocks.sort(key=lambda row: (-row['gainPct'],row['code']))
+    stocks=stocks[:300]
+    coverage.update(count=len(stocks),shortfall=max(0,300-len(stocks)),
+                    scope='union of retrieved market lists; not verified overall top 300')
+    return asof, stocks
 
 
 def estimate_volume_profile(df, last_close: float, bars: int = 120, bins: int = 22) -> dict:
@@ -292,6 +311,9 @@ def add_sim_history(stocks:list[dict], asof:str, max_tickers=5):
 
 def enrich_earnings(stocks):
     """Flag positively identified announcements ONLY; never treat missing as confirmation."""
+    if os.environ.get('TRADERS_REPUBLICATION_AUTHORIZED') != 'true':
+        print('[INFO] Traders earnings publication permission not confirmed; keeping existing evidence')
+        return
     try:
         soup=BeautifulSoup(fetch_html(EARN_URL),'html.parser')
         for r in soup.select('tr'):
@@ -358,7 +380,8 @@ def enrich_earnings_secondary(stocks, asof):
 def friday_update():
     now=datetime.now(JST)
     expected=(now.date()-timedelta(days=(now.weekday()-4)%7)).isoformat()
-    asof,stocks=fetch_weekly_universe()
+    coverage={}
+    asof,stocks=fetch_weekly_universe(coverage)
     if asof!=expected:
         raise RuntimeError(f'Stale ranking {asof}; expected {expected} (no overwrite)')
     if DATA.exists():
@@ -387,7 +410,7 @@ def friday_update():
     enrich_sector_metadata(eligible[:40], asof)
     refresh_margin(eligible[:40])
     refresh_shorts(eligible[:40])
-    out={"asOf":asof,"source":"traders.co.jp weekly ranking; Yahoo Finance charts where available", "sourceStatus":"automatic-partial","lastCheckedAt":now.strftime('%Y-%m-%d %H:%M JST'), "candidates":stocks,"gainFallbackEnabled":True,"rankingCoverageCount":len(stocks),"rankingCoverageTarget":300,"rankingCoverageMinPct":min(s['gainPct'] for s in stocks)}
+    out={"asOf":asof,"source":"traders.co.jp weekly ranking; Yahoo Finance charts where available", "sourceStatus":"automatic-partial","lastCheckedAt":now.strftime('%Y-%m-%d %H:%M JST'), "candidates":stocks,"gainFallbackEnabled":True,"rankingCoverageCount":len(stocks),"rankingCoverageTarget":300,"rankingCoverage":coverage,"rankingCoverageMinPct":min(s['gainPct'] for s in stocks)}
     assert len(out['candidates'])>=10
     if DATA.exists():
         old=json.loads(DATA.read_text())
