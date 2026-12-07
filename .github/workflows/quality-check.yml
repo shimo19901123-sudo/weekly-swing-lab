@@ -1,0 +1,44 @@
+name: Quality check (read-only)
+on:
+  push:
+    paths:
+      - '**.py'
+      - 'index.html'
+      - 'tests/**'
+      - 'requirements.txt'
+      - '.github/workflows/**'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      matrix:
+        python: ['3.11', '3.12']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pip check
+      - run: python -m compileall -q -x '/\.git/' .
+      - run: python -m unittest -v test_refresh_safety
+      - run: python -m unittest discover -s tests -p 'test_strategy_evidence.py' -v
+      - run: node tests/check_frozen_ui.cjs
+      - name: Check embedded JavaScript syntax
+        run: |
+          node - <<'NODE'
+          const fs=require('node:fs');
+          const html=fs.readFileSync('index.html','utf8');
+          for(const m of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/gi)){
+            if(/application\/json/.test(m[1])) JSON.parse(m[2]);
+            else new Function(m[2]);
+          }
+          console.log('Embedded JavaScript and JSON parse successfully');
+          NODE
