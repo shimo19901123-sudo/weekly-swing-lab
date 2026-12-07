@@ -626,7 +626,7 @@ def snapshot_stock(s, learn):
     out['features']=features(s)
     if isinstance(s.get('volumeProfile'),dict):
         out['volumeProfile']={k:s['volumeProfile'].get(k) for k in ('method','support','resistance') if k in s['volumeProfile']}
-    for k in ('creditAsOf','creditPreviousAsOf','earningsVerified','verifiedOn','turnoverBasis','priceSource','dailyLiquidityVerified','volumeDayAsOf','earningsSecondaryDates','earningsSecondaryStatus','earningsSecondarySource','earningsSecondaryAsOf'):
+    for k in ('creditAsOf','creditPreviousAsOf','creditPublishedOn','creditSource','creditFetchStatus','creditDeltaBasis','earningsVerified','verifiedOn','turnoverBasis','priceSource','dailyLiquidityVerified','volumeDayAsOf','earningsSecondaryDates','earningsSecondaryStatus','earningsSecondarySource','earningsSecondaryAsOf'):
         if k in s:out[k]=s[k]
     for k in ('candleAnalysis','technicalEvidence','shortEvidence','sectorEvidence'):
         if isinstance(s.get(k),dict):out[k]=s[k]
@@ -653,6 +653,11 @@ def confirmed_candidate(stock, asof):
                 'rsi','volumeRatio','volumeDay','creditBuy','creditSell','creditDelta')
     if any(val(stock,k) is None for k in required):
         return False
+    if stock.get('creditSource') and str(stock['creditSource']).startswith('https://www.jpx.co.jp/'):
+        # Prevent data published after the selection date from becoming selection evidence.
+        published = stock.get('creditPublishedOn') or ''
+        if not published or published > datetime.now(JST).date().isoformat() or (stock.get('creditAsOf') or '') > asof:
+            return False
     if val(stock,'rsi') > 85 or val(stock,'creditBuy') < 0 or val(stock,'creditSell') < 0:
         return False
     # Only the observed profile levels are accepted here; no hypothetical 2R target.
