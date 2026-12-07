@@ -742,7 +742,7 @@ function has(x){return x!==''&&x!==null&&x!==undefined&&Number.isFinite(Number(x
 function gainTier(s){return [[5,12],[5,15],[5,20],[3,25]].findIndex(([lo,hi])=>s.gainPct>=lo&&s.gainPct<=hi)}
 function gainAllowed(s){return data.gainFallbackEnabled?gainTier(s)>=0:gainTier(s)===0}
 function eligible(s){let z=info(s);return z.dailyLiquidityVerified!==false&&gainAllowed(s)&&has(z.volumeDay)&&Number(z.volumeDay)>=10000&&s.close>=250&&s.turnoverThousand>=50000}
-function verdict(s){const z=info(s),[mon,fri]=weekDays(data.asOf);if(z.earnings && z.earnings>=mon && z.earnings<=fri)return '除外：決算';if(Array.isArray(z.earningsSecondaryDates)&&z.earningsSecondaryDates.some(d=>typeof d==='string'&&d>=mon&&d<=fri))return '除外：補助情報の決算予定';if(!gainAllowed(s))return '除外：週間上昇率';if(z.dailyLiquidityVerified!==true || z.volumeDayAsOf!==data.asOf)return '要確認：当日の流動性';if(has(z.volumeDay)&&Number(z.volumeDay)<10000)return '除外：出来高';if(s.close<250||s.turnoverThousand<50000)return '除外：流動性';if(z.rsi!==undefined&&z.rsi!==''&&Number(z.rsi)>85)return '除外：過熱';let fields=['ma5','ma25','ma75','ma100','ma200','ma250','ma300','rsi','volumeRatio','volumeDay','creditBuy','creditSell','creditDelta'];if(!z.earningsVerified || !z.verifiedOn || z.verifiedOn<data.asOf || fields.some(k=>!has(z[k])))return '要確認';const p=tradePlanFor(s);if(!p.valid||!Number.isFinite(p.rr))return '要確認：リスクリワード';if(p.rr<2)return '除外：リスクリワード2未満';if(p.sourceTarget.includes('仮置き')||p.sourceTarget.includes('手入力')||p.sourceStop.includes('手入力'))return '要確認：価格根拠';return '条件確認済'}
+function verdict(s){const z=info(s),[mon,fri]=weekDays(data.asOf);if(z.earnings && z.earnings>=mon && z.earnings<=fri)return '除外：決算';if(Array.isArray(z.earningsSecondaryDates)&&z.earningsSecondaryDates.some(d=>typeof d==='string'&&d>=mon&&d<=fri))return '除外：補助情報の決算予定';if(!gainAllowed(s))return '除外：週間上昇率';if(z.dailyLiquidityVerified!==true || z.volumeDayAsOf!==data.asOf)return '要確認：当日の流動性';if(has(z.volumeDay)&&Number(z.volumeDay)<10000)return '除外：出来高';if(s.close<250||s.turnoverThousand<50000)return '除外：流動性';if(z.rsi!==undefined&&z.rsi!==''&&Number(z.rsi)>85)return '除外：過熱';let fields=['ma5','ma25','ma75','ma100','ma200','ma250','ma300','rsi','volumeRatio','volumeDay','creditBuy','creditSell','creditDelta'];if(!z.earningsVerified || !z.verifiedOn || z.verifiedOn<data.asOf || fields.some(k=>!has(z[k])))return '要確認';if(String(z.creditSource||'').startsWith('https://www.jpx.co.jp/')&&(z.creditFetchStatus!=='retrieved'||!z.creditAsOf||z.creditAsOf>data.asOf||!z.creditPublishedOn||z.creditPublishedOn>=mon))return '要確認：信用残の基準日・公表日';const p=tradePlanFor(s);if(!p.valid||!Number.isFinite(p.rr))return '要確認：リスクリワード';if(p.rr<2)return '除外：リスクリワード2未満';if(p.sourceTarget.includes('仮置き')||p.sourceTarget.includes('手入力')||p.sourceStop.includes('手入力'))return '要確認：価格根拠';return '条件確認済'}
 function profileValues(s){let z=info(s),p=z.volumeProfile||{};return {p, sup:has(z.profileSupport)?Number(z.profileSupport):has(p.support)?Number(p.support):null, res:has(z.profileResistance)?Number(z.profileResistance):has(p.resistance)?Number(p.resistance):null}}
 function score(s){if(s._frozen&&has(s.decisionScore))return Number(s.decisionScore);let z=info(s),v=s.gainPct,points=0;if(v>=5&&v<=12)points+=20;if(s.turnoverThousand>=50000)points+=6;if(has(z.volumeDay)&&z.volumeDay>=10000)points+=8;if(s.turnoverThousand>=1000000)points+=5;if(has(z.ma5)&&has(z.ma25)){if(s.close>Number(z.ma5))points+=5;if(s.close>Number(z.ma25))points+=5;if(Number(z.ma5)>Number(z.ma25))points+=5}for(let [a,b] of [['ma25','ma75'],['ma75','ma100'],['ma100','ma200'],['ma200','ma250'],['ma250','ma300']])if(has(z[a])&&has(z[b])&&Number(z[a])>Number(z[b]))points+=2;if(has(z.rsi)){let r=Number(z.rsi);points+=r>=45&&r<=70?9:r>70&&r<=80?3:0}if(has(z.volumeRatio))points+=Number(z.volumeRatio)>=1.5?8:Number(z.volumeRatio)>=1?5:0;let q=profileValues(s);if(q.sup!==null&&q.sup<s.close&&((s.close-q.sup)/s.close)<=.08)points+=5;if(q.res!==null&&q.res>s.close&&((q.res-s.close)/s.close)<=.025)points-=5;else if(q.res!==null&&q.res>s.close&&((q.res-s.close)/s.close)>=.05)points+=4;if(has(z.creditBuy)&&has(z.creditSell)){let rat=Number(z.creditSell)>0?Number(z.creditBuy)/Number(z.creditSell):Infinity;points+=rat<=5?8:rat<=10?3:0}if(has(z.creditDelta)&&Number(z.creditDelta)<=0)points+=5;if(has(z.shortDelta)&&Number(z.shortDelta)<0)points+=3;let adj=0;
 if(learningState?.status==='active' && data.asOf>=(learningState.effectiveFrom||'9999-12-31')){
@@ -1015,7 +1015,7 @@ function disclosureLink(url,label){
 function disclosureMarkup(s){
  const live=data.candidates.find(x=>String(x.code)===String(s.code))||s;
  const z=s._frozen?live:info(s);
- const status={retrieved:'取得済',missing:'未取得',failed:'取得失敗',partial:'一部取得',no_new_disclosure:'対象の新規公表なし'};
+ const status={retrieved:'取得済',missing:'未取得',failed:'取得失敗',partial:'一部取得',license_required:'利用許諾の確認待ち',no_new_disclosure:'対象の新規公表なし'};
  const f=v=>has(v)?num(Number(v)):'未取得';
  const list=Array.isArray(z.shortDisclosures)?z.shortDisclosures.slice(0,10):[];
  const creditState=status[z.creditFetchStatus]||'自動取得記録なし';
@@ -1026,8 +1026,8 @@ function disclosureMarkup(s){
  '<p>買残 '+f(z.creditBuy)+'株 ／ 売残 '+f(z.creditSell)+'株 ／ 倍率 '+(has(z.creditBuy)&&has(z.creditSell)&&Number(z.creditSell)>0?f(Number(z.creditBuy)/Number(z.creditSell))+'倍':'算出不可')+'</p>'+
  '<p>前回買残 '+f(z.creditPreviousBuy)+'株 ／ 前回売残 '+f(z.creditPreviousSell)+'株 ／ 買残増減 '+f(z.creditDelta)+'株 ／ 売残増減 '+f(z.creditSellDelta)+'株</p>'+
  '<p>買残増減率 '+(has(z.creditBuyChangePct)?pct(z.creditBuyChangePct):'未取得')+' ／ 売残増減率 '+(has(z.creditSellChangePct)?pct(z.creditSellChangePct):'未取得')+' ／ 前回基準日 '+esc(z.creditPreviousAsOf||'未確認')+'</p>'+
- '<p class="note">取得 '+esc(z.creditCheckedAt||'未実行')+' ／ 最終正常取得 '+esc(z.creditLastSuccessAt||'未取得')+' ／ '+disclosureLink(z.creditSource,'JPX公表資料')+' '+esc(z.creditFetchError||'')+'</p>'+
- '<p>機関空売り：'+esc(shortState)+' ／ 公表確認範囲の最新日 '+esc(z.shortPublicationCheckedThrough||'未確認')+'</p>'+
+ '<p class="note">取得 '+esc(z.creditCheckedAt||'未実行')+' ／ 最終正常取得 '+esc(z.creditLastSuccessAt||'未取得')+' ／ '+disclosureLink(z.creditSource||'https://www.jpx.co.jp/markets/statistics-equities/margin/01.html','JPX公表資料')+' '+esc(z.creditFetchError||'')+'</p>'+
+ '<p>'+disclosureLink('https://www.jpx.co.jp/markets/public/short-selling/','JPX空売り公表ページ')+' ／ 機関空売り：'+esc(shortState)+' ／ 公表確認範囲の最新日 '+esc(z.shortPublicationCheckedThrough||'未確認')+'</p>'+
  '<p class="note">直近公表のうち確認できた報告のみ。合算残高や市場全体の空売り残高ではありません。未公表はゼロではありません。</p>'+
  list.map(r=>'<p>'+esc(r.reporter)+'｜計算日 '+esc(r.asOf)+'／公表 '+esc(r.publishedOn)+'：'+f(r.shares)+'株、'+f(r.ratioPct)+'% ／ 前回 '+esc(r.previousAsOf||'未取得')+' '+(has(r.previousRatioPct)?f(r.previousRatioPct)+'%':'未取得')+' ／ 増減 '+(has(r.deltaPp)?f(r.deltaPp)+'pt':'未取得')+' '+disclosureLink(r.source,'原資料')+'</p>').join('')+
  '<p class="note">取得 '+esc(z.shortCheckedAt||'未実行')+' ／ 最終正常取得 '+esc(z.shortLastSuccessAt||'未取得')+' '+esc(z.shortFetchError||'')+'</p></div></details>';
@@ -1048,9 +1048,9 @@ function renderRefreshHealth(){
  const ok=rows.filter(x=>['retrieved','no_new_disclosure'].includes(x[st])).length;
  const fail=rows.filter(x=>x[st]==='failed').length;
  const pending=rows.length-ok-fail;
- const badge=rows.length===0?'未実行':fail?'失敗あり':pending?'情報不足':'取得済';
+ const badge=rows.some(x=>x[st]==='license_required')?'利用許諾待ち':rows.length===0?'未実行':fail?'失敗あり':pending?'情報不足':'取得済';
  return '<div class="reviewrow"><b>'+esc(name)+'</b> <span class="chip '+(fail?'bad':rows.length&&pending===0?'good':'alert')+'">'+badge+'</span><p class="note">処理対象 '+rows.length+'件／正常 '+ok+'／失敗 '+fail+'／その他 '+pending+'（ランキング全体 '+arr.length+'件）</p><p class="note">確認 '+esc(newest(rows,checked))+' ／ 最新基準日 '+esc(newest(rows,asof))+' ／ 最終正常 '+esc(newest(rows,last))+'</p><p class="note">取得元 '+esc(label)+' '+(source?disclosureLink(newest(rows,source),'公式資料'):'')+'</p>'+ (err?rows.filter(x=>x[err]).slice(0,3).map(x=>'<p class="negative">'+esc(x.code)+' '+esc(x[err])+'</p>').join(''):'')+'</div>';
- }).join('')+'<p class="note">東証33業種の資金集中・企業公式IR照合・通知同期：自動取得／連動は未完成。</p>';
+ }).join('')+'<p class="note">JPX信用残・空売りの自動公開は利用許諾確認後のみ有効。東証33業種の資金集中・企業公式IR照合・通知同期は未完成。</p>';
 }
 
 function stockCard(s,i){
