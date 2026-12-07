@@ -102,6 +102,16 @@ class RefreshSafety(unittest.TestCase):
         self.assertEqual(result['monthlyProfit'],{'2026-11':-500})
         self.assertEqual(result['maxLosingWeeks'],1)
 
+    def test_atomic_json_refuses_nan_and_keeps_previous(self):
+        from safe_json import atomic_json_write
+        with tempfile.TemporaryDirectory() as folder:
+            target=Path(folder)/'test.json'
+            atomic_json_write(target,{'valid':123})
+            with self.assertRaises(ValueError):
+                atomic_json_write(target,{'invalid':float('nan')})
+            self.assertEqual(json.loads(target.read_text(encoding='utf-8')),{'valid':123})
+            self.assertEqual(list(Path(folder).iterdir()),[target])
+
     def test_old_policy_reports_cannot_train_new_policy(self):
         row={'asOf':'2026-12-04','complete':True,'learningEligible':True,
              'selectionMode':'pretrade_locked','universeResults':[]}
