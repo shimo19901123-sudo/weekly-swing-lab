@@ -1,4 +1,5 @@
 """Collect published short disclosures only. Absence is not a zero position."""
+import os
 import re
 from datetime import date, datetime
 from io import BytesIO
@@ -107,6 +108,10 @@ def refresh_shorts(stocks, now=None):
     for s in stocks:
         s.update(shortCheckedAt=checked,shortFetchStatus='missing')
     if not stocks:
+        return
+    if os.environ.get('JPX_REPUBLICATION_AUTHORIZED') != 'true':
+        for s in stocks:
+            s.update(shortFetchStatus='license_required',shortFetchError='JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/')
         return
     try:
         links=discover(get(SOURCE))[:5]
