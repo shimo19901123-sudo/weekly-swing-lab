@@ -145,6 +145,24 @@ class RefreshSafety(unittest.TestCase):
         self.assertIn('/week/ts/all',fetch.call_args_list[2].args[0])
         self.assertIn('/week/tg/all',fetch.call_args_list[3].args[0])
 
+    def test_refresh_stage_isolation_and_streak(self):
+        data={}
+        def fail():
+            raise RuntimeError('synthetic error')
+        for _ in range(2):
+            updater.run_refresh_stage(data,'credit',fail)
+        self.assertEqual(data['refreshStages']['credit']['consecutiveFailures'],2)
+        rows=[{'status':'retrieved'}]
+        updater.run_refresh_stage(data,'quotes',lambda:None,rows,'status')
+        self.assertEqual(data['refreshStages']['quotes']['status'],'retrieved')
+        self.assertEqual(data['refreshStages']['credit']['status'],'failed')
+        updater.run_refresh_stage(data,'credit',lambda:None,rows,'status')
+        self.assertEqual(data['refreshStages']['credit']['consecutiveFailures'],0)
+        self.assertIsNotNone(data['refreshStages']['credit']['lastSuccessAt'])
+        rows[0]['status']='license_required'
+        updater.run_refresh_stage(data,'credit',lambda:None,rows,'status')
+        self.assertEqual(data['refreshStages']['credit']['status'],'license_required')
+
     def test_secondary_earnings_gate(self):
         self.assertTrue(review.earnings_in_week({'earningsSecondaryDates':['2026-12-09']},
             '2026-12-07', '2026-12-11'))
