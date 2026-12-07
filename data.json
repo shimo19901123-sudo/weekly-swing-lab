@@ -319,7 +319,11 @@
             "volume": 691382
           }
         ]
-      }
+      },
+      "mondayOpen": 376.0,
+      "mondayOpenDate": "2026-12-07",
+      "latestClose": 390.0,
+      "latestCloseDate": "2026-12-07"
     },
     {
       "code": "265A",
@@ -459,7 +463,11 @@
             "volume": 194226
           }
         ]
-      }
+      },
+      "mondayOpen": 634.0,
+      "mondayOpenDate": "2026-12-07",
+      "latestClose": 600.0,
+      "latestCloseDate": "2026-12-07"
     },
     {
       "code": "4371",
@@ -599,7 +607,11 @@
             "volume": 9450
           }
         ]
-      }
+      },
+      "mondayOpen": 1535.0,
+      "mondayOpenDate": "2026-12-07",
+      "latestClose": 1610.0,
+      "latestCloseDate": "2026-12-07"
     },
     {
       "code": "8783",
@@ -748,7 +760,11 @@
             "volume": 79463
           }
         ]
-      }
+      },
+      "mondayOpen": 1098.0,
+      "mondayOpenDate": "2026-12-07",
+      "latestClose": 1039.0,
+      "latestCloseDate": "2026-12-07"
     },
     {
       "code": "6507",
@@ -888,7 +904,11 @@
             "volume": 495946
           }
         ]
-      }
+      },
+      "mondayOpen": 10130.0,
+      "mondayOpenDate": "2026-12-07",
+      "latestClose": 9730.0,
+      "latestCloseDate": "2026-12-07"
     },
     {
       "code": "4883",
@@ -1037,7 +1057,11 @@
             "volume": 1115354
           }
         ]
-      }
+      },
+      "mondayOpen": 891.0,
+      "mondayOpenDate": "2026-12-07",
+      "latestClose": 856.0,
+      "latestCloseDate": "2026-12-07"
     },
     {
       "code": "196A",
@@ -1177,7 +1201,11 @@
             "volume": 147852
           }
         ]
-      }
+      },
+      "mondayOpen": 297.0,
+      "mondayOpenDate": "2026-12-07",
+      "latestClose": 293.0,
+      "latestCloseDate": "2026-12-07"
     },
     {
       "code": "338A",
@@ -1317,7 +1345,11 @@
             "volume": 766748
           }
         ]
-      }
+      },
+      "mondayOpen": 4350.0,
+      "mondayOpenDate": "2026-12-07",
+      "latestClose": 3910.0,
+      "latestCloseDate": "2026-12-07"
     },
     {
       "code": "5341",
@@ -1466,7 +1498,11 @@
             "volume": 146193
           }
         ]
-      }
+      },
+      "mondayOpen": 2745.0,
+      "mondayOpenDate": "2026-12-07",
+      "latestClose": 2515.0,
+      "latestCloseDate": "2026-12-07"
     },
     {
       "code": "7717",
@@ -1606,7 +1642,11 @@
             "volume": 349155
           }
         ]
-      }
+      },
+      "mondayOpen": 5370.0,
+      "mondayOpenDate": "2026-12-07",
+      "latestClose": 5260.0,
+      "latestCloseDate": "2026-12-07"
     },
     {
       "code": "4890",
@@ -1764,7 +1804,11 @@
             "volume": 2830
           }
         ]
-      }
+      },
+      "mondayOpen": 3730.0,
+      "mondayOpenDate": "2026-12-07",
+      "latestClose": 3780.0,
+      "latestCloseDate": "2026-12-07"
     },
     {
       "code": "6993",
@@ -1915,7 +1959,11 @@
         ]
       },
       "earnings": "2026-12-14",
-      "earningsSource": "Traders-web earnings calendar (partial listing); confirm company IR"
+      "earningsSource": "Traders-web earnings calendar (partial listing); confirm company IR",
+      "mondayOpen": 1085.0,
+      "mondayOpenDate": "2026-12-07",
+      "latestClose": 1105.0,
+      "latestCloseDate": "2026-12-07"
     },
     {
       "code": "3132",
@@ -2055,7 +2103,11 @@
             "volume": 1105673
           }
         ]
-      }
+      },
+      "mondayOpen": 3580.0,
+      "mondayOpenDate": "2026-12-07",
+      "latestClose": 3453.0,
+      "latestCloseDate": "2026-12-07"
     },
     {
       "code": "4062",
@@ -2195,7 +2247,11 @@
             "volume": 20203602
           }
         ]
-      }
+      },
+      "mondayOpen": 6152.0,
+      "mondayOpenDate": "2026-12-07",
+      "latestClose": 5805.0,
+      "latestCloseDate": "2026-12-07"
     },
     {
       "code": "4493",
@@ -2335,7 +2391,11 @@
             "volume": 3426656
           }
         ]
-      }
+      },
+      "mondayOpen": 2024.0,
+      "mondayOpenDate": "2026-12-07",
+      "latestClose": 2037.0,
+      "latestCloseDate": "2026-12-07"
     },
     {
       "code": "5256",
@@ -2475,7 +2535,11 @@
             "volume": 8356
           }
         ]
-      }
+      },
+      "mondayOpen": 2826.0,
+      "mondayOpenDate": "2026-12-07",
+      "latestClose": 2717.0,
+      "latestCloseDate": "2026-12-07"
     },
     {
       "code": "4258",
@@ -2615,7 +2679,11 @@
             "volume": 149592
           }
         ]
-      }
+      },
+      "mondayOpen": 7480.0,
+      "mondayOpenDate": "2026-12-07",
+      "latestClose": 7400.0,
+      "latestCloseDate": "2026-12-07"
     },
     {
       "code": "155A",
@@ -2672,17 +2740,17 @@
           {
             "low": 561.86,
             "high": 583.64,
-            "volume": 133802
+            "volume": 133355
           },
           {
             "low": 583.64,
             "high": 605.41,
-            "volume": 155023
+            "volume": 152921
           },
           {
             "low": 605.41,
             "high": 627.18,
-            "volume": 119808
+            "volume": 122358
           },
           {
             "low": 627.18,
@@ -2757,7 +2825,11 @@
         ]
       },
       "earnings": "2026-12-14",
-      "earningsSource": "Traders-web earnings calendar (partial listing); confirm company IR"
+      "earningsSource": "Traders-web earnings calendar (partial listing); confirm company IR",
+      "mondayOpen": 592.0,
+      "mondayOpenDate": "2026-12-07",
+      "latestClose": 568.0,
+      "latestCloseDate": "2026-12-07"
     },
     {
       "code": "4588",
@@ -2897,7 +2969,11 @@
             "volume": 1021887
           }
         ]
-      }
+      },
+      "mondayOpen": 10120.0,
+      "mondayOpenDate": "2026-12-07",
+      "latestClose": 9960.0,
+      "latestCloseDate": "2026-12-07"
     },
     {
       "code": "402A",
@@ -3046,7 +3122,11 @@
             "volume": 73127
           }
         ]
-      }
+      },
+      "mondayOpen": 590.0,
+      "mondayOpenDate": "2026-12-07",
+      "latestClose": 556.0,
+      "latestCloseDate": "2026-12-07"
     },
     {
       "code": "584A",
@@ -3183,7 +3263,11 @@
             "volume": 258592
           }
         ]
-      }
+      },
+      "mondayOpen": 1641.0,
+      "mondayOpenDate": "2026-12-07",
+      "latestClose": 1586.0,
+      "latestCloseDate": "2026-12-07"
     },
     {
       "code": "6864",
@@ -3323,7 +3407,11 @@
             "volume": 58802
           }
         ]
-      }
+      },
+      "mondayOpen": 1640.0,
+      "mondayOpenDate": "2026-12-07",
+      "latestClose": 1585.0,
+      "latestCloseDate": "2026-12-07"
     },
     {
       "code": "6181",
@@ -3472,11 +3560,15 @@
             "volume": 392208
           }
         ]
-      }
+      },
+      "mondayOpen": 282.0,
+      "mondayOpenDate": "2026-12-07",
+      "latestClose": 280.0,
+      "latestCloseDate": "2026-12-07"
     }
   ],
   "gainFallbackEnabled": true,
   "rankingCoverageMinPct": 16.6,
-  "quotesCheckedAt": "2026-12-04 22:38 JST",
+  "quotesCheckedAt": "2026-12-07 17:04 JST",
   "quoteSource": "Yahoo Finance via unofficial yfinance (best effort)"
 }
