@@ -2,7 +2,7 @@
   "asOf": "2026-12-04",
   "source": "traders.co.jp weekly ranking; Yahoo Finance charts where available",
   "sourceStatus": "automatic-partial",
-  "lastCheckedAt": "2026-12-04 22:38 JST",
+  "lastCheckedAt": "2026-12-08 06:43 JST",
   "candidates": [
     {
       "code": "3628",
@@ -193,7 +193,7 @@
       "volumeRatio": 2.15,
       "volumeAvg20": 1314120,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+      "priceSource": "Yahoo Finance daily session bar",
       "ma5": 411.0,
       "ma25": 307.32,
       "ma75": 367.63,
@@ -985,7 +985,28 @@
         ],
         "chartEvidenceVersion": "v7.7",
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
-      }
+      },
+      "earningsSecondaryStatus": "missing",
+      "earningsSecondaryCheckedAt": "2026-12-08T06:43:45.037755+09:00",
+      "earningsSecondarySource": "https://finance.yahoo.com/quote/281A.T/",
+      "sectorMetadataStatus": "retrieved",
+      "sectorMetadataCheckedAt": "2026-12-08T06:43:47.093671+09:00",
+      "sectorMetadataSource": "https://finance.yahoo.com/quote/281A.T/",
+      "yahooSector": "Technology",
+      "yahooIndustry": "Software - Infrastructure",
+      "creditCheckedAt": "2026-12-08T06:43:48.319097+09:00",
+      "creditFetchStatus": "license_required",
+      "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "shortCheckedAt": "2026-12-08T06:43:48.319133+09:00",
+      "shortFetchStatus": "license_required",
+      "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "latestQuoteCheckedAt": "2026-12-08T06:43:48.319157+09:00",
+      "latestQuote": 390.0,
+      "latestQuoteAsOf": "2026-12-07",
+      "latestQuoteVolume": 1316400,
+      "latestQuoteStatus": "retrieved",
+      "latestQuoteIsIntraday": false,
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
     },
     {
       "code": "265A",
@@ -999,7 +1020,7 @@
       "volumeRatio": 1.55,
       "volumeAvg20": 232710,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+      "priceSource": "Yahoo Finance daily session bar",
       "ma5": 711.6,
       "ma25": 626.64,
       "ma75": 701.87,
@@ -1791,7 +1812,28 @@
         ],
         "chartEvidenceVersion": "v7.7",
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
-      }
+      },
+      "earningsSecondaryStatus": "missing",
+      "earningsSecondaryCheckedAt": "2026-12-08T06:43:45.090154+09:00",
+      "earningsSecondarySource": "https://finance.yahoo.com/quote/265A.T/",
+      "sectorMetadataStatus": "retrieved",
+      "sectorMetadataCheckedAt": "2026-12-08T06:43:47.214504+09:00",
+      "sectorMetadataSource": "https://finance.yahoo.com/quote/265A.T/",
+      "yahooSector": "Technology",
+      "yahooIndustry": "Software - Infrastructure",
+      "creditCheckedAt": "2026-12-08T06:43:48.319097+09:00",
+      "creditFetchStatus": "license_required",
+      "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "shortCheckedAt": "2026-12-08T06:43:48.319133+09:00",
+      "shortFetchStatus": "license_required",
+      "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "latestQuoteCheckedAt": "2026-12-08T06:43:48.319157+09:00",
+      "latestQuote": 600.0,
+      "latestQuoteAsOf": "2026-12-07",
+      "latestQuoteVolume": 245900,
+      "latestQuoteStatus": "retrieved",
+      "latestQuoteIsIntraday": false,
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
     },
     {
       "code": "4371",
@@ -1805,7 +1847,7 @@
       "volumeRatio": 10.6,
       "volumeAvg20": 22315,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+      "priceSource": "Yahoo Finance daily session bar",
       "ma5": 1278.2,
       "ma25": 1320.52,
       "ma75": 1426.73,
@@ -2605,7 +2647,28 @@
         ],
         "chartEvidenceVersion": "v7.7",
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
-      }
+      },
+      "earningsSecondaryStatus": "missing",
+      "earningsSecondaryCheckedAt": "2026-12-08T06:43:45.126856+09:00",
+      "earningsSecondarySource": "https://finance.yahoo.com/quote/4371.T/",
+      "sectorMetadataStatus": "retrieved",
+      "sectorMetadataCheckedAt": "2026-12-08T06:43:47.339301+09:00",
+      "sectorMetadataSource": "https://finance.yahoo.com/quote/4371.T/",
+      "yahooSector": "Technology",
+      "yahooIndustry": "Information Technology Services",
+      "creditCheckedAt": "2026-12-08T06:43:48.319097+09:00",
+      "creditFetchStatus": "license_required",
+      "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "shortCheckedAt": "2026-12-08T06:43:48.319133+09:00",
+      "shortFetchStatus": "license_required",
+      "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "latestQuoteCheckedAt": "2026-12-08T06:43:48.319157+09:00",
+      "latestQuote": 1610.0,
+      "latestQuoteAsOf": "2026-12-07",
+      "latestQuoteVolume": 107900,
+      "latestQuoteStatus": "retrieved",
+      "latestQuoteIsIntraday": false,
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
     },
     {
       "code": "8783",
@@ -2628,7 +2691,7 @@
       "volumeRatio": 3.91,
       "volumeAvg20": 21930,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+      "priceSource": "Yahoo Finance daily session bar",
       "ma5": 1041.6,
       "ma25": 1039.88,
       "ma75": 1110.39,
@@ -3420,7 +3483,28 @@
         ],
         "chartEvidenceVersion": "v7.7",
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
-      }
+      },
+      "earningsSecondaryStatus": "missing",
+      "earningsSecondaryCheckedAt": "2026-12-08T06:43:45.172496+09:00",
+      "earningsSecondarySource": "https://finance.yahoo.com/quote/5250.T/",
+      "sectorMetadataStatus": "retrieved",
+      "sectorMetadataCheckedAt": "2026-12-08T06:43:47.487880+09:00",
+      "sectorMetadataSource": "https://finance.yahoo.com/quote/5250.T/",
+      "yahooSector": "Technology",
+      "yahooIndustry": "Software - Infrastructure",
+      "creditCheckedAt": "2026-12-08T06:43:48.319097+09:00",
+      "creditFetchStatus": "license_required",
+      "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "shortCheckedAt": "2026-12-08T06:43:48.319133+09:00",
+      "shortFetchStatus": "license_required",
+      "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "latestQuoteCheckedAt": "2026-12-08T06:43:48.319157+09:00",
+      "latestQuote": 1039.0,
+      "latestQuoteAsOf": "2026-12-07",
+      "latestQuoteVolume": 25600,
+      "latestQuoteStatus": "retrieved",
+      "latestQuoteIsIntraday": false,
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
     },
     {
       "code": "6507",
@@ -3434,7 +3518,7 @@
       "volumeRatio": 1.41,
       "volumeAvg20": 397340,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+      "priceSource": "Yahoo Finance daily session bar",
       "ma5": 9344.0,
       "ma25": 9100.8,
       "ma75": 11470.93,
@@ -4234,7 +4318,32 @@
         ],
         "chartEvidenceVersion": "v7.7",
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
-      }
+      },
+      "earningsSecondaryStatus": "retrieved",
+      "earningsSecondaryCheckedAt": "2026-12-08T06:43:45.210121+09:00",
+      "earningsSecondarySource": "https://finance.yahoo.com/quote/6507.T/",
+      "earningsSecondaryDates": [
+        "2027-02-05"
+      ],
+      "earningsSecondaryAsOf": "2026-12-08T06:43:45.246875+09:00",
+      "sectorMetadataStatus": "retrieved",
+      "sectorMetadataCheckedAt": "2026-12-08T06:43:47.608813+09:00",
+      "sectorMetadataSource": "https://finance.yahoo.com/quote/6507.T/",
+      "yahooSector": "Industrials",
+      "yahooIndustry": "Specialty Industrial Machinery",
+      "creditCheckedAt": "2026-12-08T06:43:48.319097+09:00",
+      "creditFetchStatus": "license_required",
+      "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "shortCheckedAt": "2026-12-08T06:43:48.319133+09:00",
+      "shortFetchStatus": "license_required",
+      "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "latestQuoteCheckedAt": "2026-12-08T06:43:48.319157+09:00",
+      "latestQuote": 9730.0,
+      "latestQuoteAsOf": "2026-12-07",
+      "latestQuoteVolume": 340500,
+      "latestQuoteStatus": "retrieved",
+      "latestQuoteIsIntraday": false,
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
     },
     {
       "code": "4883",
@@ -4257,7 +4366,7 @@
       "volumeRatio": 0.56,
       "volumeAvg20": 13431875,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+      "priceSource": "Yahoo Finance daily session bar",
       "ma5": 928.8,
       "ma25": 1168.48,
       "ma75": 1505.67,
@@ -5057,7 +5166,28 @@
         ],
         "chartEvidenceVersion": "v7.7",
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
-      }
+      },
+      "earningsSecondaryStatus": "missing",
+      "earningsSecondaryCheckedAt": "2026-12-08T06:43:45.246887+09:00",
+      "earningsSecondarySource": "https://finance.yahoo.com/quote/3905.T/",
+      "sectorMetadataStatus": "retrieved",
+      "sectorMetadataCheckedAt": "2026-12-08T06:43:47.726082+09:00",
+      "sectorMetadataSource": "https://finance.yahoo.com/quote/3905.T/",
+      "yahooSector": "Technology",
+      "yahooIndustry": "Software - Application",
+      "creditCheckedAt": "2026-12-08T06:43:48.319097+09:00",
+      "creditFetchStatus": "license_required",
+      "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "shortCheckedAt": "2026-12-08T06:43:48.319133+09:00",
+      "shortFetchStatus": "license_required",
+      "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "latestQuoteCheckedAt": "2026-12-08T06:43:48.319157+09:00",
+      "latestQuote": 856.0,
+      "latestQuoteAsOf": "2026-12-07",
+      "latestQuoteVolume": 2964900,
+      "latestQuoteStatus": "retrieved",
+      "latestQuoteIsIntraday": false,
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
     },
     {
       "code": "196A",
@@ -5071,7 +5201,7 @@
       "volumeRatio": 0.64,
       "volumeAvg20": 111670,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+      "priceSource": "Yahoo Finance daily session bar",
       "ma5": 280.2,
       "ma25": 266.2,
       "ma75": 310.05,
@@ -5871,7 +6001,28 @@
         ],
         "chartEvidenceVersion": "v7.7",
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
-      }
+      },
+      "earningsSecondaryStatus": "missing",
+      "earningsSecondaryCheckedAt": "2026-12-08T06:43:45.285962+09:00",
+      "earningsSecondarySource": "https://finance.yahoo.com/quote/196A.T/",
+      "sectorMetadataStatus": "retrieved",
+      "sectorMetadataCheckedAt": "2026-12-08T06:43:47.837768+09:00",
+      "sectorMetadataSource": "https://finance.yahoo.com/quote/196A.T/",
+      "yahooSector": "Financial Services",
+      "yahooIndustry": "Mortgage Finance",
+      "creditCheckedAt": "2026-12-08T06:43:48.319097+09:00",
+      "creditFetchStatus": "license_required",
+      "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "shortCheckedAt": "2026-12-08T06:43:48.319133+09:00",
+      "shortFetchStatus": "license_required",
+      "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "latestQuoteCheckedAt": "2026-12-08T06:43:48.319157+09:00",
+      "latestQuote": 293.0,
+      "latestQuoteAsOf": "2026-12-07",
+      "latestQuoteVolume": 81100,
+      "latestQuoteStatus": "retrieved",
+      "latestQuoteIsIntraday": false,
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
     },
     {
       "code": "338A",
@@ -5885,7 +6036,7 @@
       "volumeRatio": 2.53,
       "volumeAvg20": 445695,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+      "priceSource": "Yahoo Finance daily session bar",
       "ma5": 3895.0,
       "ma25": 3602.52,
       "ma75": 3430.04,
@@ -6677,7 +6828,28 @@
         ],
         "chartEvidenceVersion": "v7.7",
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
-      }
+      },
+      "earningsSecondaryStatus": "missing",
+      "earningsSecondaryCheckedAt": "2026-12-08T06:43:45.331469+09:00",
+      "earningsSecondarySource": "https://finance.yahoo.com/quote/338A.T/",
+      "sectorMetadataStatus": "retrieved",
+      "sectorMetadataCheckedAt": "2026-12-08T06:43:47.963699+09:00",
+      "sectorMetadataSource": "https://finance.yahoo.com/quote/338A.T/",
+      "yahooSector": "Technology",
+      "yahooIndustry": "Software - Infrastructure",
+      "creditCheckedAt": "2026-12-08T06:43:48.319097+09:00",
+      "creditFetchStatus": "license_required",
+      "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "shortCheckedAt": "2026-12-08T06:43:48.319133+09:00",
+      "shortFetchStatus": "license_required",
+      "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "latestQuoteCheckedAt": "2026-12-08T06:43:48.319157+09:00",
+      "latestQuote": 3910.0,
+      "latestQuoteAsOf": "2026-12-07",
+      "latestQuoteVolume": 576700,
+      "latestQuoteStatus": "retrieved",
+      "latestQuoteIsIntraday": false,
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
     },
     {
       "code": "5341",
@@ -6700,7 +6872,7 @@
       "volumeRatio": 4.99,
       "volumeAvg20": 114780,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+      "priceSource": "Yahoo Finance daily session bar",
       "ma5": 2352.0,
       "ma25": 2437.2,
       "ma75": 3204.67,
@@ -7492,7 +7664,28 @@
         ],
         "chartEvidenceVersion": "v7.7",
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
-      }
+      },
+      "earningsSecondaryStatus": "missing",
+      "earningsSecondaryCheckedAt": "2026-12-08T06:43:45.365253+09:00",
+      "earningsSecondarySource": "https://finance.yahoo.com/quote/6597.T/",
+      "sectorMetadataStatus": "retrieved",
+      "sectorMetadataCheckedAt": "2026-12-08T06:43:48.081076+09:00",
+      "sectorMetadataSource": "https://finance.yahoo.com/quote/6597.T/",
+      "yahooSector": "Technology",
+      "yahooIndustry": "Computer Hardware",
+      "creditCheckedAt": "2026-12-08T06:43:48.319097+09:00",
+      "creditFetchStatus": "license_required",
+      "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "shortCheckedAt": "2026-12-08T06:43:48.319133+09:00",
+      "shortFetchStatus": "license_required",
+      "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "latestQuoteCheckedAt": "2026-12-08T06:43:48.319157+09:00",
+      "latestQuote": 2515.0,
+      "latestQuoteAsOf": "2026-12-07",
+      "latestQuoteVolume": 295400,
+      "latestQuoteStatus": "retrieved",
+      "latestQuoteIsIntraday": false,
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
     },
     {
       "code": "7717",
@@ -7506,7 +7699,7 @@
       "volumeRatio": 2.36,
       "volumeAvg20": 337720,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+      "priceSource": "Yahoo Finance daily session bar",
       "ma5": 4925.0,
       "ma25": 4517.8,
       "ma75": 5359.4,
@@ -8312,7 +8505,28 @@
         ],
         "chartEvidenceVersion": "v7.7",
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
-      }
+      },
+      "earningsSecondaryStatus": "missing",
+      "earningsSecondaryCheckedAt": "2026-12-08T06:43:45.405846+09:00",
+      "earningsSecondarySource": "https://finance.yahoo.com/quote/7717.T/",
+      "sectorMetadataStatus": "retrieved",
+      "sectorMetadataCheckedAt": "2026-12-08T06:43:48.197135+09:00",
+      "sectorMetadataSource": "https://finance.yahoo.com/quote/7717.T/",
+      "yahooSector": "Industrials",
+      "yahooIndustry": "Specialty Industrial Machinery",
+      "creditCheckedAt": "2026-12-08T06:43:48.319097+09:00",
+      "creditFetchStatus": "license_required",
+      "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "shortCheckedAt": "2026-12-08T06:43:48.319133+09:00",
+      "shortFetchStatus": "license_required",
+      "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "latestQuoteCheckedAt": "2026-12-08T06:43:48.319157+09:00",
+      "latestQuote": 5260.0,
+      "latestQuoteAsOf": "2026-12-07",
+      "latestQuoteVolume": 360000,
+      "latestQuoteStatus": "retrieved",
+      "latestQuoteIsIntraday": false,
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
     },
     {
       "code": "4890",
@@ -8344,7 +8558,7 @@
       "volumeRatio": 1.76,
       "volumeAvg20": 3150,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+      "priceSource": "Yahoo Finance daily session bar",
       "ma5": 3535.0,
       "ma25": 3038.28,
       "ma75": 2966.12,
@@ -9147,7 +9361,28 @@
         ],
         "chartEvidenceVersion": "v7.7",
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
-      }
+      },
+      "earningsSecondaryStatus": "missing",
+      "earningsSecondaryCheckedAt": "2026-12-08T06:43:44.483607+09:00",
+      "earningsSecondarySource": "https://finance.yahoo.com/quote/4124.T/",
+      "sectorMetadataStatus": "retrieved",
+      "sectorMetadataCheckedAt": "2026-12-08T06:43:45.472715+09:00",
+      "sectorMetadataSource": "https://finance.yahoo.com/quote/4124.T/",
+      "yahooSector": "Basic Materials",
+      "yahooIndustry": "Chemicals",
+      "creditCheckedAt": "2026-12-08T06:43:48.319097+09:00",
+      "creditFetchStatus": "license_required",
+      "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "shortCheckedAt": "2026-12-08T06:43:48.319133+09:00",
+      "shortFetchStatus": "license_required",
+      "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "latestQuoteCheckedAt": "2026-12-08T06:43:48.319157+09:00",
+      "latestQuote": 3780.0,
+      "latestQuoteAsOf": "2026-12-07",
+      "latestQuoteVolume": 2700,
+      "latestQuoteStatus": "retrieved",
+      "latestQuoteIsIntraday": false,
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
     },
     {
       "code": "6993",
@@ -9170,7 +9405,7 @@
       "volumeRatio": 1.69,
       "volumeAvg20": 238595,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+      "priceSource": "Yahoo Finance daily session bar",
       "ma5": 1008.2,
       "ma25": 1006.04,
       "ma75": 1326.96,
@@ -9963,7 +10198,28 @@
         ],
         "chartEvidenceVersion": "v7.7",
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
-      }
+      },
+      "earningsSecondaryStatus": "missing",
+      "earningsSecondaryCheckedAt": "2026-12-08T06:43:44.518502+09:00",
+      "earningsSecondarySource": "https://finance.yahoo.com/quote/3475.T/",
+      "sectorMetadataStatus": "retrieved",
+      "sectorMetadataCheckedAt": "2026-12-08T06:43:45.588540+09:00",
+      "sectorMetadataSource": "https://finance.yahoo.com/quote/3475.T/",
+      "yahooSector": "Real Estate",
+      "yahooIndustry": "Real Estate - Diversified",
+      "creditCheckedAt": "2026-12-08T06:43:48.319097+09:00",
+      "creditFetchStatus": "license_required",
+      "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "shortCheckedAt": "2026-12-08T06:43:48.319133+09:00",
+      "shortFetchStatus": "license_required",
+      "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "latestQuoteCheckedAt": "2026-12-08T06:43:48.319157+09:00",
+      "latestQuote": 1105.0,
+      "latestQuoteAsOf": "2026-12-07",
+      "latestQuoteVolume": 280200,
+      "latestQuoteStatus": "retrieved",
+      "latestQuoteIsIntraday": false,
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
     },
     {
       "code": "3132",
@@ -9977,7 +10233,7 @@
       "volumeRatio": 2.12,
       "volumeAvg20": 1817175,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+      "priceSource": "Yahoo Finance daily session bar",
       "ma5": 3292.8,
       "ma25": 3171.36,
       "ma75": 3704.09,
@@ -10777,7 +11033,32 @@
         ],
         "chartEvidenceVersion": "v7.7",
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
-      }
+      },
+      "earningsSecondaryStatus": "retrieved",
+      "earningsSecondaryCheckedAt": "2026-12-08T06:43:44.562343+09:00",
+      "earningsSecondarySource": "https://finance.yahoo.com/quote/3132.T/",
+      "earningsSecondaryDates": [
+        "2027-02-01"
+      ],
+      "earningsSecondaryAsOf": "2026-12-08T06:43:44.609487+09:00",
+      "sectorMetadataStatus": "retrieved",
+      "sectorMetadataCheckedAt": "2026-12-08T06:43:45.711225+09:00",
+      "sectorMetadataSource": "https://finance.yahoo.com/quote/3132.T/",
+      "yahooSector": "Technology",
+      "yahooIndustry": "Electronics & Computer Distribution",
+      "creditCheckedAt": "2026-12-08T06:43:48.319097+09:00",
+      "creditFetchStatus": "license_required",
+      "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "shortCheckedAt": "2026-12-08T06:43:48.319133+09:00",
+      "shortFetchStatus": "license_required",
+      "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "latestQuoteCheckedAt": "2026-12-08T06:43:48.319157+09:00",
+      "latestQuote": 3453.0,
+      "latestQuoteAsOf": "2026-12-07",
+      "latestQuoteVolume": 2131800,
+      "latestQuoteStatus": "retrieved",
+      "latestQuoteIsIntraday": false,
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
     },
     {
       "code": "4062",
@@ -10791,7 +11072,7 @@
       "volumeRatio": 1.86,
       "volumeAvg20": 30137140,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+      "priceSource": "Yahoo Finance daily session bar",
       "ma5": 6036.8,
       "ma25": 6191.04,
       "ma75": 8913.82,
@@ -11591,7 +11872,32 @@
         ],
         "chartEvidenceVersion": "v7.7",
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
-      }
+      },
+      "earningsSecondaryStatus": "retrieved",
+      "earningsSecondaryCheckedAt": "2026-12-08T06:43:44.609500+09:00",
+      "earningsSecondarySource": "https://finance.yahoo.com/quote/4062.T/",
+      "earningsSecondaryDates": [
+        "2027-02-03"
+      ],
+      "earningsSecondaryAsOf": "2026-12-08T06:43:44.646276+09:00",
+      "sectorMetadataStatus": "retrieved",
+      "sectorMetadataCheckedAt": "2026-12-08T06:43:45.833968+09:00",
+      "sectorMetadataSource": "https://finance.yahoo.com/quote/4062.T/",
+      "yahooSector": "Technology",
+      "yahooIndustry": "Electronic Components",
+      "creditCheckedAt": "2026-12-08T06:43:48.319097+09:00",
+      "creditFetchStatus": "license_required",
+      "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "shortCheckedAt": "2026-12-08T06:43:48.319133+09:00",
+      "shortFetchStatus": "license_required",
+      "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "latestQuoteCheckedAt": "2026-12-08T06:43:48.319157+09:00",
+      "latestQuote": 5805.0,
+      "latestQuoteAsOf": "2026-12-07",
+      "latestQuoteVolume": 35174800,
+      "latestQuoteStatus": "retrieved",
+      "latestQuoteIsIntraday": false,
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
     },
     {
       "code": "4493",
@@ -11605,7 +11911,7 @@
       "volumeRatio": 4.56,
       "volumeAvg20": 1088330,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+      "priceSource": "Yahoo Finance daily session bar",
       "ma5": 1876.4,
       "ma25": 2180.44,
       "ma75": 2312.4,
@@ -12397,7 +12703,28 @@
         ],
         "chartEvidenceVersion": "v7.7",
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
-      }
+      },
+      "earningsSecondaryStatus": "missing",
+      "earningsSecondaryCheckedAt": "2026-12-08T06:43:44.646286+09:00",
+      "earningsSecondarySource": "https://finance.yahoo.com/quote/4493.T/",
+      "sectorMetadataStatus": "retrieved",
+      "sectorMetadataCheckedAt": "2026-12-08T06:43:45.953227+09:00",
+      "sectorMetadataSource": "https://finance.yahoo.com/quote/4493.T/",
+      "yahooSector": "Technology",
+      "yahooIndustry": "Software - Infrastructure",
+      "creditCheckedAt": "2026-12-08T06:43:48.319097+09:00",
+      "creditFetchStatus": "license_required",
+      "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "shortCheckedAt": "2026-12-08T06:43:48.319133+09:00",
+      "shortFetchStatus": "license_required",
+      "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "latestQuoteCheckedAt": "2026-12-08T06:43:48.319157+09:00",
+      "latestQuote": 2037.0,
+      "latestQuoteAsOf": "2026-12-07",
+      "latestQuoteVolume": 1564300,
+      "latestQuoteStatus": "retrieved",
+      "latestQuoteIsIntraday": false,
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
     },
     {
       "code": "5256",
@@ -12411,7 +12738,7 @@
       "volumeRatio": 0.2,
       "volumeAvg20": 10395,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+      "priceSource": "Yahoo Finance daily session bar",
       "ma5": 2755.6,
       "ma25": 2656.88,
       "ma75": 2908.48,
@@ -13211,7 +13538,28 @@
         ],
         "chartEvidenceVersion": "v7.7",
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
-      }
+      },
+      "earningsSecondaryStatus": "missing",
+      "earningsSecondaryCheckedAt": "2026-12-08T06:43:44.694621+09:00",
+      "earningsSecondarySource": "https://finance.yahoo.com/quote/5256.T/",
+      "sectorMetadataStatus": "retrieved",
+      "sectorMetadataCheckedAt": "2026-12-08T06:43:46.096423+09:00",
+      "sectorMetadataSource": "https://finance.yahoo.com/quote/5256.T/",
+      "yahooSector": "Technology",
+      "yahooIndustry": "Software - Application",
+      "creditCheckedAt": "2026-12-08T06:43:48.319097+09:00",
+      "creditFetchStatus": "license_required",
+      "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "shortCheckedAt": "2026-12-08T06:43:48.319133+09:00",
+      "shortFetchStatus": "license_required",
+      "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "latestQuoteCheckedAt": "2026-12-08T06:43:48.319157+09:00",
+      "latestQuote": 2717.0,
+      "latestQuoteAsOf": "2026-12-07",
+      "latestQuoteVolume": 2300,
+      "latestQuoteStatus": "retrieved",
+      "latestQuoteIsIntraday": false,
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
     },
     {
       "code": "4258",
@@ -13225,7 +13573,7 @@
       "volumeRatio": 2.81,
       "volumeAvg20": 194945,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+      "priceSource": "Yahoo Finance daily session bar",
       "ma5": 6568.0,
       "ma25": 5738.8,
       "ma75": 5468.6,
@@ -14008,7 +14356,28 @@
         ],
         "chartEvidenceVersion": "v7.7",
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
-      }
+      },
+      "earningsSecondaryStatus": "missing",
+      "earningsSecondaryCheckedAt": "2026-12-08T06:43:44.733306+09:00",
+      "earningsSecondarySource": "https://finance.yahoo.com/quote/4258.T/",
+      "sectorMetadataStatus": "retrieved",
+      "sectorMetadataCheckedAt": "2026-12-08T06:43:46.213251+09:00",
+      "sectorMetadataSource": "https://finance.yahoo.com/quote/4258.T/",
+      "yahooSector": "Technology",
+      "yahooIndustry": "Information Technology Services",
+      "creditCheckedAt": "2026-12-08T06:43:48.319097+09:00",
+      "creditFetchStatus": "license_required",
+      "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "shortCheckedAt": "2026-12-08T06:43:48.319133+09:00",
+      "shortFetchStatus": "license_required",
+      "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "latestQuoteCheckedAt": "2026-12-08T06:43:48.319157+09:00",
+      "latestQuote": 7400.0,
+      "latestQuoteAsOf": "2026-12-07",
+      "latestQuoteVolume": 515400,
+      "latestQuoteStatus": "retrieved",
+      "latestQuoteIsIntraday": false,
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
     },
     {
       "code": "155A",
@@ -14022,7 +14391,7 @@
       "volumeRatio": 1.01,
       "volumeAvg20": 72015,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+      "priceSource": "Yahoo Finance daily session bar",
       "ma5": 558.8,
       "ma25": 545.0,
       "ma75": 716.41,
@@ -14816,7 +15185,28 @@
         ],
         "chartEvidenceVersion": "v7.7",
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
-      }
+      },
+      "earningsSecondaryStatus": "missing",
+      "earningsSecondaryCheckedAt": "2026-12-08T06:43:44.770056+09:00",
+      "earningsSecondarySource": "https://finance.yahoo.com/quote/155A.T/",
+      "sectorMetadataStatus": "retrieved",
+      "sectorMetadataCheckedAt": "2026-12-08T06:43:46.329551+09:00",
+      "sectorMetadataSource": "https://finance.yahoo.com/quote/155A.T/",
+      "yahooSector": "Technology",
+      "yahooIndustry": "Information Technology Services",
+      "creditCheckedAt": "2026-12-08T06:43:48.319097+09:00",
+      "creditFetchStatus": "license_required",
+      "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "shortCheckedAt": "2026-12-08T06:43:48.319133+09:00",
+      "shortFetchStatus": "license_required",
+      "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "latestQuoteCheckedAt": "2026-12-08T06:43:48.319157+09:00",
+      "latestQuote": 568.0,
+      "latestQuoteAsOf": "2026-12-07",
+      "latestQuoteVolume": 65500,
+      "latestQuoteStatus": "retrieved",
+      "latestQuoteIsIntraday": false,
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
     },
     {
       "code": "4588",
@@ -14830,7 +15220,7 @@
       "volumeRatio": 1.25,
       "volumeAvg20": 1631265,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+      "priceSource": "Yahoo Finance daily session bar",
       "ma5": 9740.0,
       "ma25": 8092.8,
       "ma75": 6239.2,
@@ -15636,7 +16026,28 @@
         ],
         "chartEvidenceVersion": "v7.7",
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
-      }
+      },
+      "earningsSecondaryStatus": "missing",
+      "earningsSecondaryCheckedAt": "2026-12-08T06:43:44.813676+09:00",
+      "earningsSecondarySource": "https://finance.yahoo.com/quote/4588.T/",
+      "sectorMetadataStatus": "retrieved",
+      "sectorMetadataCheckedAt": "2026-12-08T06:43:46.456259+09:00",
+      "sectorMetadataSource": "https://finance.yahoo.com/quote/4588.T/",
+      "yahooSector": "Healthcare",
+      "yahooIndustry": "Biotechnology",
+      "creditCheckedAt": "2026-12-08T06:43:48.319097+09:00",
+      "creditFetchStatus": "license_required",
+      "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "shortCheckedAt": "2026-12-08T06:43:48.319133+09:00",
+      "shortFetchStatus": "license_required",
+      "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "latestQuoteCheckedAt": "2026-12-08T06:43:48.319157+09:00",
+      "latestQuote": 9960.0,
+      "latestQuoteAsOf": "2026-12-07",
+      "latestQuoteVolume": 1297800,
+      "latestQuoteStatus": "retrieved",
+      "latestQuoteIsIntraday": false,
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
     },
     {
       "code": "402A",
@@ -15659,7 +16070,7 @@
       "volumeRatio": 1.6,
       "volumeAvg20": 145950,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+      "priceSource": "Yahoo Finance daily session bar",
       "ma5": 533.2,
       "ma25": 654.28,
       "ma75": 858.84,
@@ -16451,7 +16862,28 @@
         ],
         "chartEvidenceVersion": "v7.7",
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
-      }
+      },
+      "earningsSecondaryStatus": "missing",
+      "earningsSecondaryCheckedAt": "2026-12-08T06:43:44.848450+09:00",
+      "earningsSecondarySource": "https://finance.yahoo.com/quote/6562.T/",
+      "sectorMetadataStatus": "retrieved",
+      "sectorMetadataCheckedAt": "2026-12-08T06:43:46.585859+09:00",
+      "sectorMetadataSource": "https://finance.yahoo.com/quote/6562.T/",
+      "yahooSector": "Communication Services",
+      "yahooIndustry": "Internet Content & Information",
+      "creditCheckedAt": "2026-12-08T06:43:48.319097+09:00",
+      "creditFetchStatus": "license_required",
+      "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "shortCheckedAt": "2026-12-08T06:43:48.319133+09:00",
+      "shortFetchStatus": "license_required",
+      "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "latestQuoteCheckedAt": "2026-12-08T06:43:48.319157+09:00",
+      "latestQuote": 556.0,
+      "latestQuoteAsOf": "2026-12-07",
+      "latestQuoteVolume": 138300,
+      "latestQuoteStatus": "retrieved",
+      "latestQuoteIsIntraday": false,
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
     },
     {
       "code": "584A",
@@ -16465,7 +16897,7 @@
       "volumeRatio": 1.44,
       "volumeAvg20": 66145,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+      "priceSource": "Yahoo Finance daily session bar",
       "ma5": 1540.2,
       "ma25": 1719.24,
       "ma75": 2265.75,
@@ -17254,7 +17686,609 @@
         ],
         "chartEvidenceVersion": "v7.7",
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
-      }
+      },
+      "technicalCheckedAt": "2026-12-08T06:43:44.083718+09:00",
+      "turnoverEstimateThousand": 150185,
+      "turnoverEstimateMethod": "close times daily volume; not actual traded value",
+      "bollinger20": {
+        "middle": 1614.75,
+        "upper3": 2352.64,
+        "lower3": 876.86
+      },
+      "ohlcvEvidence": [
+        {
+          "date": "2026-08-28",
+          "open": 2959.0,
+          "high": 3120.0,
+          "low": 2845.0,
+          "close": 2885.0,
+          "volume": 461100.0
+        },
+        {
+          "date": "2026-08-31",
+          "open": 2859.0,
+          "high": 2921.0,
+          "low": 2765.0,
+          "close": 2815.0,
+          "volume": 153200.0
+        },
+        {
+          "date": "2026-09-01",
+          "open": 2849.0,
+          "high": 2864.0,
+          "low": 2700.0,
+          "close": 2717.0,
+          "volume": 103800.0
+        },
+        {
+          "date": "2026-09-02",
+          "open": 2640.0,
+          "high": 2707.0,
+          "low": 2622.0,
+          "close": 2651.0,
+          "volume": 64400.0
+        },
+        {
+          "date": "2026-09-03",
+          "open": 2695.0,
+          "high": 2759.0,
+          "low": 2601.0,
+          "close": 2620.0,
+          "volume": 135200.0
+        },
+        {
+          "date": "2026-09-04",
+          "open": 2631.0,
+          "high": 2885.0,
+          "low": 2615.0,
+          "close": 2828.0,
+          "volume": 273200.0
+        },
+        {
+          "date": "2026-09-07",
+          "open": 2820.0,
+          "high": 2890.0,
+          "low": 2669.0,
+          "close": 2697.0,
+          "volume": 173200.0
+        },
+        {
+          "date": "2026-09-08",
+          "open": 2719.0,
+          "high": 2848.0,
+          "low": 2701.0,
+          "close": 2728.0,
+          "volume": 146400.0
+        },
+        {
+          "date": "2026-09-09",
+          "open": 2727.0,
+          "high": 2746.0,
+          "low": 2700.0,
+          "close": 2709.0,
+          "volume": 65500.0
+        },
+        {
+          "date": "2026-09-10",
+          "open": 2681.0,
+          "high": 2764.0,
+          "low": 2677.0,
+          "close": 2695.0,
+          "volume": 80200.0
+        },
+        {
+          "date": "2026-09-11",
+          "open": 2685.0,
+          "high": 2689.0,
+          "low": 2555.0,
+          "close": 2610.0,
+          "volume": 107300.0
+        },
+        {
+          "date": "2026-09-14",
+          "open": 2557.0,
+          "high": 2575.0,
+          "low": 2511.0,
+          "close": 2532.0,
+          "volume": 84400.0
+        },
+        {
+          "date": "2026-09-15",
+          "open": 2500.0,
+          "high": 2568.0,
+          "low": 2497.0,
+          "close": 2509.0,
+          "volume": 57600.0
+        },
+        {
+          "date": "2026-09-16",
+          "open": 2558.0,
+          "high": 2579.0,
+          "low": 2498.0,
+          "close": 2501.0,
+          "volume": 64200.0
+        },
+        {
+          "date": "2026-09-17",
+          "open": 2508.0,
+          "high": 2519.0,
+          "low": 2415.0,
+          "close": 2447.0,
+          "volume": 84400.0
+        },
+        {
+          "date": "2026-09-18",
+          "open": 2450.0,
+          "high": 2513.0,
+          "low": 2435.0,
+          "close": 2478.0,
+          "volume": 50700.0
+        },
+        {
+          "date": "2026-09-24",
+          "open": 2500.0,
+          "high": 2558.0,
+          "low": 2435.0,
+          "close": 2445.0,
+          "volume": 70500.0
+        },
+        {
+          "date": "2026-09-25",
+          "open": 2441.0,
+          "high": 2512.0,
+          "low": 2441.0,
+          "close": 2492.0,
+          "volume": 40200.0
+        },
+        {
+          "date": "2026-09-28",
+          "open": 2482.0,
+          "high": 2485.0,
+          "low": 2413.0,
+          "close": 2445.0,
+          "volume": 61300.0
+        },
+        {
+          "date": "2026-09-29",
+          "open": 2445.0,
+          "high": 2445.0,
+          "low": 2334.0,
+          "close": 2343.0,
+          "volume": 63300.0
+        },
+        {
+          "date": "2026-09-30",
+          "open": 2319.0,
+          "high": 2397.0,
+          "low": 2302.0,
+          "close": 2350.0,
+          "volume": 52500.0
+        },
+        {
+          "date": "2026-10-01",
+          "open": 2354.0,
+          "high": 2414.0,
+          "low": 2313.0,
+          "close": 2360.0,
+          "volume": 55300.0
+        },
+        {
+          "date": "2026-10-02",
+          "open": 2335.0,
+          "high": 2439.0,
+          "low": 2329.0,
+          "close": 2432.0,
+          "volume": 80300.0
+        },
+        {
+          "date": "2026-10-05",
+          "open": 2455.0,
+          "high": 2468.0,
+          "low": 2400.0,
+          "close": 2433.0,
+          "volume": 42800.0
+        },
+        {
+          "date": "2026-10-06",
+          "open": 2449.0,
+          "high": 2549.0,
+          "low": 2425.0,
+          "close": 2463.0,
+          "volume": 121300.0
+        },
+        {
+          "date": "2026-10-07",
+          "open": 2500.0,
+          "high": 2505.0,
+          "low": 2397.0,
+          "close": 2442.0,
+          "volume": 79100.0
+        },
+        {
+          "date": "2026-10-08",
+          "open": 2427.0,
+          "high": 2444.0,
+          "low": 2392.0,
+          "close": 2400.0,
+          "volume": 45400.0
+        },
+        {
+          "date": "2026-10-09",
+          "open": 2360.0,
+          "high": 2469.0,
+          "low": 2324.0,
+          "close": 2453.0,
+          "volume": 97300.0
+        },
+        {
+          "date": "2026-10-13",
+          "open": 2432.0,
+          "high": 2558.0,
+          "low": 2400.0,
+          "close": 2434.0,
+          "volume": 153000.0
+        },
+        {
+          "date": "2026-10-14",
+          "open": 2434.0,
+          "high": 2504.0,
+          "low": 2361.0,
+          "close": 2392.0,
+          "volume": 92700.0
+        },
+        {
+          "date": "2026-10-15",
+          "open": 2300.0,
+          "high": 2390.0,
+          "low": 2267.0,
+          "close": 2283.0,
+          "volume": 118100.0
+        },
+        {
+          "date": "2026-10-16",
+          "open": 2301.0,
+          "high": 2371.0,
+          "low": 2275.0,
+          "close": 2308.0,
+          "volume": 66300.0
+        },
+        {
+          "date": "2026-10-19",
+          "open": 2258.0,
+          "high": 2310.0,
+          "low": 2205.0,
+          "close": 2308.0,
+          "volume": 67000.0
+        },
+        {
+          "date": "2026-10-20",
+          "open": 2269.0,
+          "high": 2300.0,
+          "low": 2127.0,
+          "close": 2127.0,
+          "volume": 105900.0
+        },
+        {
+          "date": "2026-10-21",
+          "open": 2200.0,
+          "high": 2260.0,
+          "low": 2173.0,
+          "close": 2226.0,
+          "volume": 84400.0
+        },
+        {
+          "date": "2026-10-22",
+          "open": 2200.0,
+          "high": 2259.0,
+          "low": 2152.0,
+          "close": 2208.0,
+          "volume": 68600.0
+        },
+        {
+          "date": "2026-10-23",
+          "open": 2118.0,
+          "high": 2157.0,
+          "low": 2072.0,
+          "close": 2137.0,
+          "volume": 82000.0
+        },
+        {
+          "date": "2026-10-26",
+          "open": 2113.0,
+          "high": 2300.0,
+          "low": 2072.0,
+          "close": 2283.0,
+          "volume": 111700.0
+        },
+        {
+          "date": "2026-10-27",
+          "open": 2283.0,
+          "high": 2314.0,
+          "low": 2227.0,
+          "close": 2308.0,
+          "volume": 67500.0
+        },
+        {
+          "date": "2026-10-28",
+          "open": 2358.0,
+          "high": 2408.0,
+          "low": 2314.0,
+          "close": 2331.0,
+          "volume": 97100.0
+        },
+        {
+          "date": "2026-10-29",
+          "open": 2348.0,
+          "high": 2348.0,
+          "low": 2225.0,
+          "close": 2298.0,
+          "volume": 37700.0
+        },
+        {
+          "date": "2026-10-30",
+          "open": 2259.0,
+          "high": 2276.0,
+          "low": 2198.0,
+          "close": 2200.0,
+          "volume": 33300.0
+        },
+        {
+          "date": "2026-11-02",
+          "open": 2150.0,
+          "high": 2186.0,
+          "low": 2133.0,
+          "close": 2133.0,
+          "volume": 29400.0
+        },
+        {
+          "date": "2026-11-04",
+          "open": 2085.0,
+          "high": 2135.0,
+          "low": 1975.0,
+          "close": 2031.0,
+          "volume": 67700.0
+        },
+        {
+          "date": "2026-11-05",
+          "open": 2081.0,
+          "high": 2125.0,
+          "low": 1986.0,
+          "close": 2024.0,
+          "volume": 39800.0
+        },
+        {
+          "date": "2026-11-06",
+          "open": 1694.0,
+          "high": 1973.0,
+          "low": 1625.0,
+          "close": 1939.0,
+          "volume": 103100.0
+        },
+        {
+          "date": "2026-11-09",
+          "open": 1974.0,
+          "high": 2001.0,
+          "low": 1893.0,
+          "close": 1898.0,
+          "volume": 41400.0
+        },
+        {
+          "date": "2026-11-10",
+          "open": 1955.0,
+          "high": 2013.0,
+          "low": 1898.0,
+          "close": 2003.0,
+          "volume": 50900.0
+        },
+        {
+          "date": "2026-11-11",
+          "open": 1964.0,
+          "high": 2043.0,
+          "low": 1963.0,
+          "close": 2025.0,
+          "volume": 32700.0
+        },
+        {
+          "date": "2026-11-12",
+          "open": 2021.0,
+          "high": 2021.0,
+          "low": 1910.0,
+          "close": 1929.0,
+          "volume": 57600.0
+        },
+        {
+          "date": "2026-11-13",
+          "open": 1969.0,
+          "high": 2000.0,
+          "low": 1910.0,
+          "close": 1910.0,
+          "volume": 65000.0
+        },
+        {
+          "date": "2026-11-16",
+          "open": 1870.0,
+          "high": 1870.0,
+          "low": 1662.0,
+          "close": 1662.0,
+          "volume": 134100.0
+        },
+        {
+          "date": "2026-11-17",
+          "open": 1622.0,
+          "high": 1626.0,
+          "low": 1570.0,
+          "close": 1583.0,
+          "volume": 79200.0
+        },
+        {
+          "date": "2026-11-18",
+          "open": 1594.0,
+          "high": 1632.0,
+          "low": 1530.0,
+          "close": 1570.0,
+          "volume": 58100.0
+        },
+        {
+          "date": "2026-11-19",
+          "open": 1536.0,
+          "high": 1539.0,
+          "low": 1402.0,
+          "close": 1460.0,
+          "volume": 89600.0
+        },
+        {
+          "date": "2026-11-20",
+          "open": 1401.0,
+          "high": 1401.0,
+          "low": 1320.0,
+          "close": 1330.0,
+          "volume": 81400.0
+        },
+        {
+          "date": "2026-11-24",
+          "open": 1420.0,
+          "high": 1423.0,
+          "low": 1300.0,
+          "close": 1320.0,
+          "volume": 64100.0
+        },
+        {
+          "date": "2026-11-25",
+          "open": 1295.0,
+          "high": 1317.0,
+          "low": 1249.0,
+          "close": 1260.0,
+          "volume": 72700.0
+        },
+        {
+          "date": "2026-11-26",
+          "open": 1230.0,
+          "high": 1350.0,
+          "low": 1230.0,
+          "close": 1305.0,
+          "volume": 44100.0
+        },
+        {
+          "date": "2026-11-27",
+          "open": 1378.0,
+          "high": 1407.0,
+          "low": 1356.0,
+          "close": 1400.0,
+          "volume": 56000.0
+        },
+        {
+          "date": "2026-11-30",
+          "open": 1465.0,
+          "high": 1484.0,
+          "low": 1418.0,
+          "close": 1453.0,
+          "volume": 71200.0
+        },
+        {
+          "date": "2026-12-01",
+          "open": 1482.0,
+          "high": 1534.0,
+          "low": 1440.0,
+          "close": 1469.0,
+          "volume": 54900.0
+        },
+        {
+          "date": "2026-12-02",
+          "open": 1500.0,
+          "high": 1553.0,
+          "low": 1489.0,
+          "close": 1533.0,
+          "volume": 41300.0
+        },
+        {
+          "date": "2026-12-03",
+          "open": 1502.0,
+          "high": 1610.0,
+          "low": 1502.0,
+          "close": 1610.0,
+          "volume": 33700.0
+        },
+        {
+          "date": "2026-12-04",
+          "open": 1658.0,
+          "high": 1700.0,
+          "low": 1600.0,
+          "close": 1636.0,
+          "volume": 91800.0
+        }
+      ],
+      "dowEvidence": {
+        "method": "strict-five-bar-pivots",
+        "highs": [
+          {
+            "date": "2026-10-06",
+            "price": 2549.0
+          },
+          {
+            "date": "2026-10-13",
+            "price": 2558.0
+          },
+          {
+            "date": "2026-10-28",
+            "price": 2408.0
+          },
+          {
+            "date": "2026-11-11",
+            "price": 2043.0
+          }
+        ],
+        "lows": [
+          {
+            "date": "2026-10-09",
+            "price": 2324.0
+          },
+          {
+            "date": "2026-10-20",
+            "price": 2127.0
+          },
+          {
+            "date": "2026-11-06",
+            "price": 1625.0
+          },
+          {
+            "date": "2026-11-26",
+            "price": 1230.0
+          }
+        ],
+        "trend": "lower-highs-lower-lows"
+      },
+      "nWaveEvidence": {
+        "status": "unconfirmed"
+      },
+      "maSlopes5": {
+        "5": 217.2,
+        "25": -142.64,
+        "75": -56.1067,
+        "100": -78.61
+      },
+      "technicalFetchStatus": "retrieved",
+      "technicalLastSuccessAt": "2026-12-08T06:43:44.083718+09:00",
+      "earningsSecondaryStatus": "missing",
+      "earningsSecondaryCheckedAt": "2026-12-08T06:43:44.884799+09:00",
+      "earningsSecondarySource": "https://finance.yahoo.com/quote/584A.T/",
+      "sectorMetadataStatus": "retrieved",
+      "sectorMetadataCheckedAt": "2026-12-08T06:43:46.708636+09:00",
+      "sectorMetadataSource": "https://finance.yahoo.com/quote/584A.T/",
+      "yahooSector": "Technology",
+      "yahooIndustry": "Software - Infrastructure",
+      "creditCheckedAt": "2026-12-08T06:43:48.319097+09:00",
+      "creditFetchStatus": "license_required",
+      "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "shortCheckedAt": "2026-12-08T06:43:48.319133+09:00",
+      "shortFetchStatus": "license_required",
+      "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "latestQuoteCheckedAt": "2026-12-08T06:43:48.319157+09:00",
+      "latestQuote": 1586.0,
+      "latestQuoteAsOf": "2026-12-07",
+      "latestQuoteVolume": 56400,
+      "latestQuoteStatus": "retrieved",
+      "latestQuoteIsIntraday": false,
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
     },
     {
       "code": "6864",
@@ -17268,7 +18302,7 @@
       "volumeRatio": 6.14,
       "volumeAvg20": 55020,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+      "priceSource": "Yahoo Finance daily session bar",
       "ma5": 1458.6,
       "ma25": 1410.12,
       "ma75": 1514.21,
@@ -18068,7 +19102,28 @@
         ],
         "chartEvidenceVersion": "v7.7",
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
-      }
+      },
+      "earningsSecondaryStatus": "missing",
+      "earningsSecondaryCheckedAt": "2026-12-08T06:43:44.924515+09:00",
+      "earningsSecondarySource": "https://finance.yahoo.com/quote/6864.T/",
+      "sectorMetadataStatus": "retrieved",
+      "sectorMetadataCheckedAt": "2026-12-08T06:43:46.830303+09:00",
+      "sectorMetadataSource": "https://finance.yahoo.com/quote/6864.T/",
+      "yahooSector": "Technology",
+      "yahooIndustry": "Electronic Components",
+      "creditCheckedAt": "2026-12-08T06:43:48.319097+09:00",
+      "creditFetchStatus": "license_required",
+      "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "shortCheckedAt": "2026-12-08T06:43:48.319133+09:00",
+      "shortFetchStatus": "license_required",
+      "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "latestQuoteCheckedAt": "2026-12-08T06:43:48.319157+09:00",
+      "latestQuote": 1585.0,
+      "latestQuoteAsOf": "2026-12-07",
+      "latestQuoteVolume": 134200,
+      "latestQuoteStatus": "retrieved",
+      "latestQuoteIsIntraday": false,
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
     },
     {
       "code": "6181",
@@ -18091,7 +19146,7 @@
       "volumeRatio": 1.39,
       "volumeAvg20": 439305,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+      "priceSource": "Yahoo Finance daily session bar",
       "ma5": 267.4,
       "ma25": 265.76,
       "ma75": 270.48,
@@ -18882,11 +19937,99 @@
         ],
         "chartEvidenceVersion": "v7.7",
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
-      }
+      },
+      "earningsSecondaryStatus": "missing",
+      "earningsSecondaryCheckedAt": "2026-12-08T06:43:44.985055+09:00",
+      "earningsSecondarySource": "https://finance.yahoo.com/quote/6835.T/",
+      "sectorMetadataStatus": "retrieved",
+      "sectorMetadataCheckedAt": "2026-12-08T06:43:46.966778+09:00",
+      "sectorMetadataSource": "https://finance.yahoo.com/quote/6835.T/",
+      "yahooSector": "Technology",
+      "yahooIndustry": "Communication Equipment",
+      "creditCheckedAt": "2026-12-08T06:43:48.319097+09:00",
+      "creditFetchStatus": "license_required",
+      "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "shortCheckedAt": "2026-12-08T06:43:48.319133+09:00",
+      "shortFetchStatus": "license_required",
+      "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
+      "latestQuoteCheckedAt": "2026-12-08T06:43:48.319157+09:00",
+      "latestQuote": 280.0,
+      "latestQuoteAsOf": "2026-12-07",
+      "latestQuoteVolume": 375800,
+      "latestQuoteStatus": "retrieved",
+      "latestQuoteIsIntraday": false,
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
     }
   ],
   "gainFallbackEnabled": true,
   "rankingCoverageMinPct": 16.6,
-  "quotesCheckedAt": "2026-12-08 05:15 JST",
-  "quoteSource": "Yahoo Finance via unofficial yfinance (best effort)"
+  "quotesCheckedAt": "2026-12-08T06:43:48.319157+09:00",
+  "quoteSource": "Yahoo Finance via unofficial yfinance (best effort)",
+  "refreshStages": {
+    "earningsListing": {
+      "checkedAt": "2026-12-08T06:43:44.483570+09:00",
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "attempted": 0,
+      "failedCount": 0,
+      "retrievedCount": 0,
+      "otherCount": 0,
+      "status": "completed_unverified"
+    },
+    "earningsSecondary": {
+      "checkedAt": "2026-12-08T06:43:44.483599+09:00",
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "attempted": 23,
+      "failedCount": 0,
+      "retrievedCount": 3,
+      "otherCount": 20,
+      "status": "partial"
+    },
+    "sectorMetadata": {
+      "checkedAt": "2026-12-08T06:43:45.472691+09:00",
+      "lastSuccessAt": "2026-12-08T06:43:48.319074+09:00",
+      "consecutiveFailures": 0,
+      "attempted": 23,
+      "failedCount": 0,
+      "retrievedCount": 23,
+      "otherCount": 0,
+      "status": "retrieved"
+    },
+    "credit": {
+      "checkedAt": "2026-12-08T06:43:48.319092+09:00",
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "attempted": 23,
+      "failedCount": 0,
+      "retrievedCount": 0,
+      "otherCount": 23,
+      "status": "license_required"
+    },
+    "short": {
+      "checkedAt": "2026-12-08T06:43:48.319127+09:00",
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "attempted": 23,
+      "failedCount": 0,
+      "retrievedCount": 0,
+      "otherCount": 23,
+      "status": "license_required"
+    },
+    "quotes": {
+      "checkedAt": "2026-12-08T06:43:48.319154+09:00",
+      "lastSuccessAt": "2026-12-08T06:43:50.075107+09:00",
+      "consecutiveFailures": 0,
+      "attempted": 23,
+      "failedCount": 0,
+      "retrievedCount": 23,
+      "otherCount": 0,
+      "status": "retrieved"
+    }
+  },
+  "tradeMonday": "2026-12-07",
+  "tradeFriday": "2026-12-11",
+  "quoteSelectionStatus": "not_locked",
+  "fixedQuoteRecords": {},
+  "dailyRefreshCheckedAt": "2026-12-08T06:43:50.075116+09:00"
 }
