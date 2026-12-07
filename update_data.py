@@ -410,6 +410,31 @@ def daily_update():
     enrich_earnings_secondary(candidates, asof)
     enrich_sector_metadata([x for x in candidates if x.get('sectorMetadataStatus')!='retrieved'], asof)
     data['dailyRefreshCheckedAt']=datetime.now(JST).isoformat()
+    # Keep current observations separate from the frozen Friday selection inputs.
+    import yfinance as yf
+    for stock in candidates:
+        stock['latestQuoteCheckedAt']=datetime.now(JST).isoformat()
+        try:
+            bars=yf.Ticker(stock['code']+'.T').history(period='5d',interval='1d',auto_adjust=False,actions=False,timeout=10)
+            if bars.empty:
+                raise ValueError('No daily bars')
+            row=bars.iloc[-1]
+            day=bars.index[-1]
+            if day.tzinfo is not None:
+                day=day.tz_convert(JST)
+            price=float(row['Close'])
+            volume=float(row['Volume'])
+            if not math.isfinite(price) or price<=0 or not math.isfinite(volume) or volume<0:
+                raise ValueError('Invalid quote')
+            stamp=day.date().isoformat()
+            if stamp<stock.get('latestQuoteAsOf',''):
+                raise ValueError('Older quote')
+            stock.update(latestQuote=round(price,2),latestQuoteAsOf=stamp,
+                         latestQuoteVolume=int(volume),latestQuoteStatus='retrieved',
+                         latestQuoteSource='Yahoo Finance daily bar; may be intraday or delayed')
+        except Exception as exc:
+            stock['latestQuoteStatus']='failed'
+            print(f"[WARN] Latest quote {stock['code']}: {exc}",file=sys.stderr)
     add_sim_history(data['candidates'],data['asOf'], max_tickers=35)
     if json.dumps(data,sort_keys=True)!=before:
         data['lastCheckedAt']=datetime.now(JST).strftime('%Y-%m-%d %H:%M JST')
