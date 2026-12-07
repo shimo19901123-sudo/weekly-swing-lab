@@ -84,7 +84,7 @@ def parse_ranking(html: str) -> tuple[str, list[dict]]:
         turnover = int(turnover_match.group().replace(",", ""))
         if price<=0 or turnover<0 or pct < -100:
             continue
-        stocks.append({"code": code, "name": name, "close": price, "gainPct": pct, "turnoverThousand": turnover, "volumeDay": volume, "market": market})
+        stocks.append({"code": code, "name": name, "close": price, "gainPct": pct, "rankingTurnoverThousand": turnover, "rankingVolume": volume, "market": market})
     if len(stocks)<10:
         raise ValueError(f"Only {len(stocks)} rows extracted; likely source changed")
     return asof,stocks
@@ -177,6 +177,10 @@ def maybe_price_history(code: str, until: str):
         'volumeRatio': round(float(volumes.iloc[-1]/volumes.iloc[-21:-1].mean()), 2) if volumes.iloc[-21:-1].mean() > 0 else None,
         'volumeAvg20': int(round(float(volumes.iloc[-20:].mean()))),
         'priceAsOf': until,
+        'volumeDay': int(last['Volume']),
+        'volumeDayAsOf': until,
+        'turnoverEstimateThousand': round(float(last['Close'])*float(last['Volume'])/1000),
+        'turnoverEstimateMethod': 'close times daily volume; not actual traded value',
         'priceSource': 'Yahoo Finance via yfinance / auto, cross-check recommended',
     }
     for period in (5, 25, 75, 100, 200, 250, 300):
@@ -251,10 +255,11 @@ def friday_update():
         if saved.get('asOf','')>asof:
             raise RuntimeError('Refusing to overwrite a newer ranking')
         if saved.get('asOf')==asof:
-            print(f'[INFO] Ranking {asof} already saved; keeping existing enrichment')
-            return
+            print(f'[INFO] Ranking {asof} already saved; refreshing enrichment')
+            previous = {x['code']: x for x in saved.get('candidates', [])}
+            stocks = [{**previous.get(x['code'], {}), **x} for x in stocks]
     # User-authorized fallback bands; retain strict candidates first.
-    eligible = [s for s in stocks if 3 <= s['gainPct'] <= 25 and s['volumeDay'] >= 10000 and s['close'] >= 250 and s['turnoverThousand'] >= 50000]
+    eligible = [s for s in stocks if 3 <= s['gainPct'] <= 25 and s['close'] >= 250]
     def tier(s):
         g=s['gainPct']
         return next((i for i,(lo,hi) in enumerate(((5,12),(5,15),(5,20),(3,25))) if lo<=g<=hi),4)
