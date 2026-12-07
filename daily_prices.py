@@ -13,6 +13,8 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from update_data import estimate_volume_profile, week_dates
+from weekly_review import candle_shapes
+from strategy_evidence import analyze_ohlcv, evidence
 
 ROOT = Path(__file__).resolve().parent
 DATA = ROOT / 'data.json'
@@ -93,6 +95,12 @@ def enrich_one(stock, asof, today, history_fn=None, trade_dates=None, relaxed=Fa
             base = float(volumes.iloc[-21:-1].mean())
             if base > 0:
                 tech['volumeRatio'] = round(float(volumes.iloc[-1])/base, 2)
+        bars = [dict(date=d, open=o, high=h, low=l, close=c, volume=v)
+                for d,o,h,l,c,v in cutoff[['_date','Open','High','Low','Close','Volume']].tail(305).itertuples(index=False,name=None)]
+        candle = candle_shapes(bars[-65:], asof)
+        tech['candleAnalysis'] = candle
+        tech['technicalEvidence'] = analyze_ohlcv(bars, asof, candle)
+        tech['strategyEvidence'] = evidence({**stock, **tech}, asof)
         vp = estimate_volume_profile(cutoff, float(closes.iloc[-1]))
         if vp:
             tech['volumeProfile'] = vp

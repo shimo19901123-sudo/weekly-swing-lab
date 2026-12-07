@@ -6,6 +6,8 @@ A historical seed is labeled retrospective and excluded from strategy learning.
 """
 from __future__ import annotations
 
+from strategy_evidence import analyze_ohlcv, evidence
+
 import argparse
 import copy
 import json
@@ -55,6 +57,7 @@ def val(s,k):
 
 
 def eligible(s, relaxed=False):
+    if s.get('dailyLiquidityVerified') is False:return False
     g,v,p,t=val(s,'gainPct'),val(s,'volumeDay'),val(s,'close'),val(s,'turnoverThousand')
     return all(vv is not None for vv in (g,v,p,t)) and ((3<=g<=25) if relaxed else (5<=g<=12)) and v>=10000 and p>=250 and t>=50000
 
@@ -536,7 +539,7 @@ def fetch_candle_shapes(code, asof):
         import yfinance as yf
         dt=date.fromisoformat(asof)
         df=yf.Ticker(f'{code}.T').history(
-            start=(dt-timedelta(days=175)).isoformat(),
+            start=(dt-timedelta(days=550)).isoformat(),
             end=(dt+timedelta(days=1)).isoformat(), interval='1d',
             auto_adjust=False, actions=False, timeout=12)
         if df is None or df.empty:raise ValueError('株価データなし')
@@ -545,7 +548,9 @@ def fetch_candle_shapes(code, asof):
         bars=[{'date':str(d),'open':row['Open'],'high':row['High'],
                'low':row['Low'],'close':row['Close'],'volume':row['Volume']}
               for d,(_,row) in zip(dates,df.iterrows())]
-        return candle_shapes(bars,asof)
+        candle=candle_shapes(bars[-65:],asof)
+        candle["technicalEvidence"]=analyze_ohlcv(bars,asof,candle)
+        return candle
     except Exception as ex:
         return {'status':'unavailable','asOf':asof,'patterns':[],
                 'note':'選定時の連続日足を取得できず未判定（'+str(ex)[:65]+'）'}
@@ -621,7 +626,10 @@ def snapshot_stock(s, learn):
     out['features']=features(s)
     if isinstance(s.get('volumeProfile'),dict):
         out['volumeProfile']={k:s['volumeProfile'].get(k) for k in ('method','support','resistance') if k in s['volumeProfile']}
-    if isinstance(s.get('candleAnalysis'),dict):out['candleAnalysis']=s['candleAnalysis']
+    for k in ('creditAsOf','creditPreviousAsOf','earningsVerified','verifiedOn','turnoverBasis','priceSource','dailyLiquidityVerified','volumeDayAsOf'):
+        if k in s:out[k]=s[k]
+    for k in ('candleAnalysis','technicalEvidence','shortEvidence','sectorEvidence'):
+        if isinstance(s.get(k),dict):out[k]=s[k]
     out['selectionRationale']=selection_rationale(s)
     out['researchRisk']=research_risk(s)
     return out
@@ -680,7 +688,12 @@ def freeze(data, today=None, legacy=False, clock=None):
             ranked_safe.sort(key=lambda s:s['gainFallbackTier'])
         picked=[s['code'] for s in ranked_safe[:5]]
         for stock in ranked_safe[:5]:
-            stock['candleAnalysis']=fetch_candle_shapes(stock['code'],asof)
+            candle=stock.get('candleAnalysis') or {}
+            if candle.get('asOf')!=asof or candle.get('status')!='observed' or (stock.get('technicalEvidence') or {}).get('asOf')!=asof:
+                fetched=fetch_candle_shapes(stock['code'],asof)
+                if fetched.get('status')=='observed' or candle.get('asOf')!=asof:
+                    stock['candleAnalysis']=fetched
+                if fetched.get('technicalEvidence'):stock['technicalEvidence']=fetched['technicalEvidence']
             stock['selectionRationale']=selection_rationale(stock)
             stock['selectionRationale']['unverified'].append('日曜時点でも週末ニュースの網羅確認・最新IR確認は未完了')
             stock['weekendRisk']['note']='週末見出しの自動照合は限定的。一次情報の確認が必要。'
@@ -694,6 +707,9 @@ def freeze(data, today=None, legacy=False, clock=None):
         mode='retrospective_initial_reference'
     else:
         mode='pretrade_locked'
+    if not legacy:
+        for stock in universe:
+            stock['strategyEvidence']=evidence(stock,asof,learn)
     out={'asOf':asof,'tradeMonday':mon,'tradeFriday':fri,'selectionMode':mode,
          'snapshotDate':today,'selectionTiming':'Sunday-before-trading',
          'selectionTimeJST':clock.strftime('%Y-%m-%d %H:%M JST') if not legacy else '',
@@ -788,6 +804,7 @@ def review_entry(s, picked, prices):
             'researchRisk':research_risk(s,a) if valid else research_risk(s),
             'reviewPoints':notes,'selectionRationale':s.get('selectionRationale'),
              'candleAnalysis':s.get('candleAnalysis'),
+             'strategyEvidence':s.get('strategyEvidence'),
              'weekendRisk':s.get('weekendRisk')}
 
 
