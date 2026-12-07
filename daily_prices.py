@@ -5,6 +5,8 @@ credit balances, or earnings. Does not alter the weekly ranking percentage.
 """
 from __future__ import annotations
 
+from safe_json import atomic_json_write
+
 import json
 import math
 import sys
@@ -183,7 +185,7 @@ def main():
     if changed:
         raw['quotesCheckedAt'] = datetime.now(JST).strftime('%Y-%m-%d %H:%M JST')
         raw['quoteSource'] = 'Yahoo Finance via unofficial yfinance (best effort)'
-        DATA.write_text(json.dumps(raw, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+        atomic_json_write(DATA,raw)
     print(f'[INFO] eligible={len(pool)} fetched={succeeded} changed={changed}')
     if pool and succeeded == 0:
         raise RuntimeError('All quote downloads failed; saved data was kept unchanged')
