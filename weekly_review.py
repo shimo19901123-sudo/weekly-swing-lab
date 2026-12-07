@@ -647,7 +647,8 @@ def confirmed_candidate(stock, asof, selection_day=None):
     """Conservative server gate; unknown evidence cannot become a formal pick."""
     if stock.get('dailyLiquidityVerified') is not True or stock.get('volumeDayAsOf') != asof:
         return False
-    if stock.get('earningsVerified') is not True or (stock.get('verifiedOn') or '') < asof:
+    cutoff = selection_day or datetime.now(JST).date().isoformat()
+    if stock.get('earningsVerified') is not True or not asof <= (stock.get('verifiedOn') or '') <= cutoff:
         return False
     required = ('ma5','ma25','ma75','ma100','ma200','ma250','ma300',
                 'rsi','volumeRatio','volumeDay','creditBuy','creditSell','creditDelta')
@@ -712,9 +713,11 @@ def freeze(data, today=None, legacy=False, clock=None):
                 stock['selectionRationale']['riskHypotheses'].append('週末ニュースの見出しに懸念語を検出。一次IR照合まで候補の自動選定を保留')
         # A worrying *headline* creates a conservative hold, not a conclusion
         # about corporate facts or evidence of a real change in fundamentals.
-        ranked_safe=[s for s in universe if s['code'] not in alerts and confirmed_candidate(s, asof, today)]
+        for stock in universe:
+            stock['formalEligibleAtSelection'] = stock['code'] not in alerts and confirmed_candidate(stock, asof, today)
+        ranked_safe=[s for s in universe if s['formalEligibleAtSelection']]
         if data.get('gainFallbackEnabled'):
-            for stock in ranked_safe:
+            for stock in universe:
                 g=stock['gainPct']
                 stock['gainFallbackTier']=next(i for i,(lo,hi) in enumerate(((5,12),(5,15),(5,20),(3,25))) if lo<=g<=hi)
             ranked_safe.sort(key=lambda s:s['gainFallbackTier'])
@@ -750,7 +753,7 @@ def freeze(data, today=None, legacy=False, clock=None):
                           'collectedAt':weekend.get('collectedAt'),
                           'riskHeldCodes':alerts},
          'dataSource':data.get('source',''),'gainFallbackEnabled':bool(data.get('gainFallbackEnabled')),'rankingCoverageMinPct':data.get('rankingCoverageMinPct'),
-         'learningVersion':learn.get('version',0),'pickedCodes':picked,
+         'learningVersion':learn.get('version',0),'learningPolicyVersion':2 if not legacy else None,'pickedCodes':picked,
          'universe':universe[:25],
          'limitations':'日曜夜に固定した調査候補。週末見出しは網羅的・一次IR確認済みではない。決算/信用残は未確認なら買い推奨ではない。100株紙上比較。'}
     store['weeks'].append(out)
@@ -830,7 +833,12 @@ def review_entry(s, picked, prices):
     return {'code':code,'name':s.get('name',''),'picked':picked,
             'mondayOpen':a,'fridayClose':b,'grossProfit100':p,'returnPct':ret,
             'status':('勝ち' if p>0 else '負け' if p<0 else '引分') if valid else '未確定',
-            'source':source,'selectionBaseScore':s.get('baseScore'),
+            'source':source,'formalEligibleAtSelection':s.get('formalEligibleAtSelection'),
+            'gainFallbackTier':s.get('gainFallbackTier',0),
+            'selectionSector':s.get('sector'),
+            'selectionCreditBuy':s.get('creditBuy'),'selectionCreditSell':s.get('creditSell'),
+            'selectionCreditDelta':s.get('creditDelta'),'selectionGainPct':s.get('gainPct'),
+            'selectionBaseScore':s.get('baseScore'),
             'selectionDecisionScore':s.get('decisionScore'),'features':f,
             'selectionRsi':s.get('rsi'),'selectionVolumeRatio':s.get('volumeRatio'),
             'researchRisk':research_risk(s,a) if valid else research_risk(s),
@@ -873,6 +881,7 @@ def build_report(snapshot, price_fn=yahoo_prices, generated=None):
     r={'version':1,'asOf':snapshot['asOf'],'tradeMonday':snapshot['tradeMonday'],
        'tradeFriday':snapshot['tradeFriday'],'generatedAt':generated or datetime.now(JST).strftime('%Y-%m-%d %H:%M JST'),
        'selectionMode':snapshot['selectionMode'],
+       'learningPolicyVersion':snapshot.get('learningPolicyVersion'),
        'learningEligible':(snapshot['selectionMode']=='pretrade_locked'
                            and not snapshot.get('weeklyLearningExcluded', False)),
        'lockedCodes':snapshot['pickedCodes'],'expectedCount':len(picks),
@@ -970,7 +979,8 @@ def calculate_learning(reports, min_weeks=16):
     Adapt only additive score (max ±6). Hard filters never change.
     Trials include only snapshots frozen before trading and complete weekly prices.
     """
-    completed=[r for r in reports if r.get('learningEligible') and r.get('complete')]
+    completed=[r for r in reports if r.get('learningEligible') and r.get('complete')
+               and r.get('selectionMode')=='pretrade_locked' and r.get('learningPolicyVersion')==2]
     completed.sort(key=lambda r:r['asOf'])
     result={'version':1,'status':'insufficient_data','totalCompleteWeeks':len(completed),
             'minimumWeeks':min_weeks,'weights':{},'appliedChanges':[],
@@ -982,7 +992,7 @@ def calculate_learning(reports, min_weeks=16):
     observations=[]
     for r in train:
         for s in r['universeResults']:
-            if s.get('returnPct') is not None:
+            if s.get('formalEligibleAtSelection') is True and finite(s.get('returnPct')):
                 observations.append(s)
     if len(observations)<80:
         result['reason']='学習可能な事前固定母集団が80件未満'
@@ -1006,10 +1016,11 @@ def calculate_learning(reports, min_weeks=16):
     # Holdout comparisons must use all same-week candidate results with complete prices.
     gains=[]
     for r in holdout:
-        entries=[s for s in r['universeResults'] if s.get('returnPct') is not None]
+        entries=[s for s in r['universeResults'] if s.get('formalEligibleAtSelection') is True]
+        if any(not finite(s.get('returnPct')) for s in entries):continue
         if len(entries)<5:continue
-        base=sorted(entries,key=lambda s:(-float(s.get('selectionBaseScore') or 0),s['code']))[:5]
-        adapt=sorted(entries,key=lambda s:(-max(0,min(100,float(s.get('selectionBaseScore') or 0)+max(-6,min(6,sum(weights.get(k,0) for k,v in (s.get('features') or {}).items() if v is True))))),s['code']))[:5]
+        base=sorted(entries,key=lambda s:(s.get('gainFallbackTier',0),-float(s.get('selectionBaseScore') or 0),s['code']))[:5]
+        adapt=sorted(entries,key=lambda s:(s.get('gainFallbackTier',0),-max(0,min(100,float(s.get('selectionBaseScore') or 0)+max(-6,min(6,sum(weights.get(k,0) for k,v in (s.get('features') or {}).items() if v is True))))),s['code']))[:5]
         gains.append(sum(s['returnPct'] for s in adapt)/5-sum(s['returnPct'] for s in base)/5)
     result['featureObservations']=details
     result['holdoutWeeks']=len(gains)
@@ -1027,14 +1038,14 @@ def performance_summary(reports):
     """Descriptive paper-trade statistics, separate from score learning."""
     weeks=sorted((r for r in reports if r.get('complete') and r.get('selectionMode')=='pretrade_locked'
                   and r.get('learningEligible') is True),key=lambda r:r['asOf'])
-    trades=[]; weekly=[]; excluded=0
+    trades=[]; weekly=[]; weekly_dates=[]; excluded=0
     for r in weeks:
         picks=r.get('picks') or []
         if not picks or len(picks)!=r.get('expectedCount') or any(not finite(p.get('grossProfit100')) for p in picks):
             excluded+=1
             continue
         values=[float(p['grossProfit100']) for p in picks]
-        weekly.append(sum(values)); trades.extend(picks)
+        weekly.append(sum(values)); weekly_dates.append(r.get('tradeFriday') or r['asOf']); trades.extend(picks)
     def stats(rows):
         v=[float(x['grossProfit100']) for x in rows]
         wins=[x for x in v if x>0]; losses=[x for x in v if x<0]
@@ -1045,8 +1056,15 @@ def performance_summary(reports):
             profitFactor=round(sum(wins)/-sum(losses),4) if losses else None,
             expectancy100=round(sum(v)/len(v),2) if v else None)
     equity=peak=drawdown=0.0
-    for change in weekly:
+    series=[]; months={}; years={}; win_streak=loss_streak=max_wins=max_losses=0
+    for day,change in zip(weekly_dates,weekly):
         equity+=change
+        months[day[:7]]=months.get(day[:7],0)+change
+        years[day[:4]]=years.get(day[:4],0)+change
+        win_streak=win_streak+1 if change>0 else 0
+        loss_streak=loss_streak+1 if change<0 else 0
+        max_wins=max(max_wins,win_streak); max_losses=max(max_losses,loss_streak)
+        series.append(dict(date=day,profit=round(change,2),cumulative=round(equity,2)))
         peak=max(peak,equity)
         drawdown=max(drawdown,peak-equity)
     groups={}
@@ -1057,6 +1075,8 @@ def performance_summary(reports):
     return dict(**stats(trades),completeWeeks=len(weekly),excludedInvalidWeeks=excluded,
         weeklyRealizedDrawdownYen=round(drawdown,2) if weekly else None,
         byFeature={k:stats(v) for k,v in sorted(groups.items())},
+        weeklySeries=series,monthlyProfit=months,annualProfit=years,
+        maxWinningWeeks=max_wins,maxLosingWeeks=max_losses,
         limitations='税・手数料前の100株紙上損益。最大下落額は週末確定損益の累積値から算出し、日中の最大ドローダウンではない。少数標本のため戦略優位性の証明ではない。')
 
 
@@ -1067,11 +1087,12 @@ def learn():
         f=ROOT/x['reportPath']
         if f.exists():reports.append(read_json(f,{}))
     latest=calculate_learning(reports)
+    latest['learningPolicyVersion']=2
     latest['performance']=performance_summary(reports)
     previous=read_json(LEARNING,{})
     # Preserve prior active weights unless a new validated config supersedes it.
     # Never silently discard live weights due to temporary data incompleteness.
-    if previous.get('status')=='active' and latest.get('status')!='active':
+    if previous.get('status')=='active' and previous.get('learningPolicyVersion')==2 and latest.get('status')!='active':
         latest['status']='active'
         latest['weights']=previous['weights']
         latest['appliedChanges']=previous.get('appliedChanges',[])
