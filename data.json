@@ -24945,7 +24945,7 @@
       "volumeRatio": 1.44,
       "volumeAvg20": 66145,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance / auto, cross-check recommended",
+      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
       "ma5": 1540.2,
       "ma25": 1719.24,
       "ma75": 2265.75,
@@ -29217,7 +29217,7 @@
   ],
   "gainFallbackEnabled": true,
   "rankingCoverageMinPct": 16.6,
-  "quotesCheckedAt": "2026-12-09T00:30:31.295742+09:00",
+  "quotesCheckedAt": "2026-12-09 04:06 JST",
   "quoteSource": "Yahoo Finance via unofficial yfinance (best effort)",
   "refreshStages": {
     "earningsListing": {
