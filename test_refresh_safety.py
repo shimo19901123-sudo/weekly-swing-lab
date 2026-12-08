@@ -177,6 +177,23 @@ class RefreshSafety(unittest.TestCase):
         self.assertEqual(json.dumps(data,sort_keys=True),before)
         self.assertFalse(review.confirmed_candidate(row,'2026-12-04','2026-12-06'))
 
+    def test_private_jquants_ranking_uses_adjusted_comparison_and_exact_turnover(self):
+        from personal_jquants import ranking_rows, margin_rows
+        d,p='2026-12-04','2026-11-27'
+        master=[{'Date':d,'Code':'12340','CoName':'Test','Mkt':'0111','ProdCat':'011'},
+                {'Date':d,'Code':'12350','CoName':'ETF','Mkt':'0109','ProdCat':'014'}]
+        latest=[{'Date':d,'Code':'12340','C':1100,'AdjC':550,'Vo':50000,'Va':55000000}]
+        prior=[{'Date':p,'Code':'12340','AdjC':500}]
+        rows,total,missing=ranking_rows(master,latest,prior,d,p)
+        self.assertEqual((total,missing,len(rows)),(1,0,1))
+        self.assertAlmostEqual(float(rows[0]['previousClose']),1000)
+        self.assertEqual(rows[0]['turnoverYen'],55000000)
+        with self.assertRaises(ValueError):
+            ranking_rows(master,latest,prior,d,d)
+        records=[{'Date':d,'Code':'12340','PubDate':'2026-12-07','LongVol':1200,'ShrtVol':400}]
+        self.assertEqual(margin_rows(records,d,'2026-12-06'),[])
+        self.assertEqual(margin_rows(records,d,'2026-12-07')[0]['buy'],1200)
+
     def test_secondary_earnings_gate(self):
         self.assertTrue(review.earnings_in_week({'earningsSecondaryDates':['2026-12-09']},
             '2026-12-07', '2026-12-11'))
