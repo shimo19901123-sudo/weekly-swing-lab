@@ -1124,10 +1124,14 @@ function renderRefreshHealth(){
  ['決算補助情報','earningsSecondaryStatus','earningsSecondaryCheckedAt',null,'earningsSecondarySource','earningsSecondaryAsOf',null,'Yahoo Finance・公式IR未照合'],
  ['セクター分類','sectorMetadataStatus','sectorMetadataCheckedAt',null,'sectorMetadataSource',null,null,'Yahoo Finance（東証33業種とは別）']];
  const newest=(rows,key)=>key?rows.map(x=>x[key]).filter(Boolean).map(String).sort().at(-1)||'未取得':'対象外';
- const lastRun=Date.parse(data.dailyRefreshCheckedAt||'');const age=Number.isFinite(lastRun)?(Date.now()-lastRun)/3600000:null;const jst=new Date(Date.now()+9*3600000);const hh=jst.getUTCHours();const next=hh<12?'本日12:00':hh<18?'本日18:00':'翌日12:00';const stageLabels={earningsListing:'決算一覧',earningsSecondary:'決算補助',sectorMetadata:'業種分類',credit:'信用残',short:'空売り',quotes:'株価'};
+ const lastRun=Date.parse(data.dailyRefreshCheckedAt||'');const age=Number.isFinite(lastRun)?(Date.now()-lastRun)/3600000:null;const jst=new Date(Date.now()+9*3600000);const hh=jst.getUTCHours();const next=hh<12?'本日12:00':hh<18?'本日18:00':'翌日12:00';const slot=new Date(jst.getTime());slot.setUTCHours(hh>=18?18:12,0,0,0);if(hh<12){slot.setUTCDate(slot.getUTCDate()-1);slot.setUTCHours(18,0,0,0)}
+ const slotEpoch=slot.getTime()-9*3600000,late=Date.now()-slotEpoch>45*60000&&(!Number.isFinite(lastRun)||lastRun<slotEpoch);
+ const audit=data.dailyRefreshAudit;
+ const auditMarkup=audit?'<p class="note">実行開始 '+esc(audit.startedAt)+' ／ 完了 '+esc(audit.finishedAt)+' ／ '+esc(audit.elapsedSeconds)+'秒 ／ '+esc(audit.trigger||'不明')+' ／ '+esc(audit.schedule||'手動・その他')+' ／ '+(audit.status==='completed'?'全項目成功':'未確認項目あり')+(String(audit.runId||'').match(/^\d+$/)?' ／ <a href="https://github.com/shimo19901123-sudo/weekly-swing-lab/actions/runs/'+esc(audit.runId)+'" target="_blank" rel="noopener noreferrer">実行ログ</a>':'')+'</p>':'<p class="note">実行詳細は未記録（新方式の実行待ち）</p>';
+ const stageLabels={earningsListing:'決算一覧',earningsSecondary:'決算補助',sectorMetadata:'業種分類',credit:'信用残',short:'空売り',quotes:'株価'};
  const stageStates={retrieved:'取得済',partial:'一部取得・不足',failed:'処理失敗',license_required:'利用許諾待ち',completed_unverified:'処理終了・取得未確認'};
  const stageSummary=Object.entries(data.refreshStages||{}).map(([key,x])=>'<p class="note">'+esc(stageLabels[key]||key)+'：'+esc(stageStates[x.status]||'未確認')+' ／ 連続全失敗 '+esc(x.consecutiveFailures??0)+'回 ／ 最終全件成功 '+esc(x.lastSuccessAt||'未取得')+' '+esc(x.error||'')+'</p>').join('');
- el.innerHTML=rankSummary+stageSummary+'<p class="note">日次処理確認 '+esc(data.dailyRefreshCheckedAt||'未記録')+' ／ 次回予定 '+next+' JST</p>'+(age===null||age>30?'<p class="negative">日次処理が未記録または30時間以上前。最新データとは限りません。</p>':'')+specs.map(([name,st,checked,asof,source,last,err,label])=>{
+ el.innerHTML=rankSummary+auditMarkup+(late?'<p class="negative">直近の12時・18時予定以降に日次処理完了記録なし（45分の猶予経過）。遅延・未実行・失敗の区別はActionsで確認。</p>':'')+stageSummary+'<p class="note">日次処理確認 '+esc(data.dailyRefreshCheckedAt||'未記録')+' ／ 次回予定 '+next+' JST</p>'+(age===null||age>30?'<p class="negative">日次処理が未記録または30時間以上前。最新データとは限りません。</p>':'')+specs.map(([name,st,checked,asof,source,last,err,label])=>{
  const rows=arr.filter(x=>x[checked]);
  const ok=rows.filter(x=>['retrieved','no_new_disclosure'].includes(x[st])).length;
  const fail=rows.filter(x=>x[st]==='failed').length;
