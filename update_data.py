@@ -629,12 +629,12 @@ def daily_update():
         'schedule':schedule if schedule in ('0 3 * * *','0 9 * * *','10 8 * * 1-5','15 10 * * 1-5','15 12 * * 1-5') else '',
         'runId':run_id if run_id.isdigit() else None,
         'status':'completed_with_unverified_items' if any(v.get('status')!='retrieved' for v in data.get('refreshStages',{}).values()) or data.get('selectionDiagnostics',{}).get('status')=='failed' else 'completed'}
+    if data.get('treasuryYields',{}).get('status')!='retrieved':
+        data['dailyRefreshAudit']['status']='completed_with_unverified_items'
     # Track exact scheduled slots separately from manual or delayed other jobs.
     if data['dailyRefreshAudit']['trigger']=='schedule' and schedule in ('0 3 * * *','0 9 * * *'):
         slot='12:00' if schedule=='0 3 * * *' else '18:00'
         data.setdefault('scheduledRefreshHistory',{})[slot]=dict(data['dailyRefreshAudit'])
-    if data.get('treasuryYields',{}).get('status')!='retrieved':
-        data['dailyRefreshAudit']['status']='completed_with_unverified_items'
     print('[REFRESH AUDIT] '+json.dumps(data['dailyRefreshAudit'],ensure_ascii=False))
     if json.dumps(data,sort_keys=True)!=before:
         data['lastCheckedAt']=datetime.now(JST).strftime('%Y-%m-%d %H:%M JST')
