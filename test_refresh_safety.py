@@ -194,6 +194,26 @@ class RefreshSafety(unittest.TestCase):
         self.assertEqual(margin_rows(records,d,'2026-12-06'),[])
         self.assertEqual(margin_rows(records,d,'2026-12-07')[0]['buy'],1200)
 
+    def test_pattern_coverage_and_contiguous_candles(self):
+        days=['2026-11-30','2026-12-01','2026-12-02','2026-12-03','2026-12-04']
+        values=[(100,105,99,104),(104,108,103,107),(107,111,106,110),
+                (110,115,109,114),(112,118,111,117)]
+        bars=[dict(date=d,open=o,high=h,low=l,close=c,volume=10000)
+              for d,(o,h,l,c) in zip(days,values)]
+        r=review.candle_shapes(bars,days[-1])
+        self.assertEqual(r['status'],'observed')
+        coverage={x['name']:x for x in r['patternCoverage']}
+        self.assertEqual(len(coverage),57)
+        self.assertEqual(coverage['赤三兵']['state'],'matched')
+        self.assertEqual(coverage['三尊天井']['state'],'insufficient')
+        self.assertEqual(coverage['陰の抱き線']['state'],'not_matched')
+        self.assertEqual(coverage['波高い線']['state'],'insufficient')
+        self.assertEqual(review.candle_shapes(bars+[bars[-1]],days[-1]),r)
+        self.assertEqual(review.candle_shapes(bars+[dict(bars[-1],date='2026-12-07',close=1)],days[-1]),r)
+        self.assertEqual(review.candle_shapes(bars+[dict(bars[-1],close=116)],days[-1])['status'],'unavailable')
+        self.assertEqual(review.candle_shapes(bars[:2]+bars[3:],days[-1])['status'],'unavailable')
+        self.assertEqual(review.candle_shapes(bars[:-1]+[dict(bars[-1],volume=-1)],days[-1])['status'],'unavailable')
+
     def test_secondary_earnings_gate(self):
         self.assertTrue(review.earnings_in_week({'earningsSecondaryDates':['2026-12-09']},
             '2026-12-07', '2026-12-11'))
