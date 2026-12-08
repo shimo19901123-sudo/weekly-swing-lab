@@ -227,6 +227,15 @@ class RefreshSafety(unittest.TestCase):
         self.assertEqual(a['candleAnalysis']['technicalEvidence']['asOf'],'2026-12-04')
         self.assertEqual(b['candleAnalysis']['status'],'unavailable')
 
+    def test_earnings_review_period_source_and_cutoff(self):
+        row=dict(earningsVerified=True,verifiedOn='2026-12-06',
+                 earningsReviewSource='https://example.com/ir',earningsReviewStart='2026-12-07',
+                 earningsReviewEnd='2026-12-11',earningsReviewBasis='manual_official_ir')
+        self.assertTrue(review.earnings_review_complete(row,'2026-12-04','2026-12-06'))
+        self.assertFalse(review.earnings_review_complete(dict(row,earningsReviewEnd='2026-12-10'),'2026-12-04','2026-12-06'))
+        self.assertFalse(review.earnings_review_complete(dict(row,earningsReviewSource='http://example.com'),'2026-12-04','2026-12-06'))
+        self.assertFalse(review.earnings_review_complete(row,'2026-12-04','2026-12-05'))
+
     def test_secondary_earnings_gate(self):
         self.assertTrue(review.earnings_in_week({'earningsSecondaryDates':['2026-12-09']},
             '2026-12-07', '2026-12-11'))
@@ -240,6 +249,9 @@ class RefreshSafety(unittest.TestCase):
                    volumeProfile={'support':90,'resistance':125})
         self.assertFalse(review.confirmed_candidate(row, '2026-12-04'))
         row.update(earningsVerified=True, verifiedOn='2026-12-04')
+        self.assertFalse(review.confirmed_candidate(row, '2026-12-04'))
+        row.update(earningsReviewSource='https://example.com/ir',earningsReviewStart='2026-12-07',
+                   earningsReviewEnd='2026-12-11',earningsReviewBasis='manual_official_ir')
         self.assertTrue(review.confirmed_candidate(row, '2026-12-04'))
         row['volumeProfile']['resistance'] = 110
         self.assertFalse(review.confirmed_candidate(row, '2026-12-04'))
