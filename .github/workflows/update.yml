@@ -64,6 +64,7 @@ jobs:
       - name: Install packages
         run: python -m pip install -r requirements.txt
       - name: Validate safety regression tests
+        id: safety_tests
         run: python -m unittest -v test_refresh_safety
 
       - name: Finish prior trading week's review
@@ -112,11 +113,11 @@ jobs:
         run: python x_research_sync.py
 
       - name: Rebuild descriptive performance without changing learning weights
-        if: always() && !cancelled()
+        if: always() && !cancelled() && steps.safety_tests.outcome == 'success'
         run: python weekly_review.py --mode performance
 
       - name: Commit only generated data and reports
-        if: always()
+        if: always() && !cancelled() && steps.safety_tests.outcome == 'success'
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
