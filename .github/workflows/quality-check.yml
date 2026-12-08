@@ -32,6 +32,19 @@ jobs:
       - run: python -m unittest -v test_refresh_safety
       - run: python -m unittest discover -s tests -p 'test_strategy_evidence.py' -v
       - run: node tests/check_frozen_ui.cjs
+      - name: Inspect current stored selection blockers (read only)
+        run: |
+          python - <<'PY'
+          import json
+          from collections import Counter
+          from weekly_review import selection_diagnostics
+          with open('data.json', encoding='utf-8') as f:
+              data=json.load(f)
+          result=selection_diagnostics(data)
+          counts=Counter((x['key'],x['state']) for row in result['rows'] for x in row['issues'])
+          print(json.dumps({'asOf':result['asOf'],'checkedOn':result['checkedOn'],
+                'counts':result['counts'],'blockers':[{ 'key':k,'state':s,'count':n } for (k,s),n in counts.most_common()]},ensure_ascii=False))
+          PY
       - name: Check embedded JavaScript syntax
         run: |
           node - <<'NODE'
