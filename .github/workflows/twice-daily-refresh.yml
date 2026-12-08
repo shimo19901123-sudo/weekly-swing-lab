@@ -1,6 +1,10 @@
 name: Twice daily data refresh
 on:
   # Scheduled refresh moved to update.yml; retain manual recovery.
+  # Revalidate the recovery pipeline when its configuration changes.
+  push:
+    paths:
+      - '.github/workflows/twice-daily-refresh.yml'
   workflow_dispatch:
 permissions:
   contents: write
