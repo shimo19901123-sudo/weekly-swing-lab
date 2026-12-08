@@ -63,7 +63,9 @@ class StrategyTest(unittest.TestCase):
         # Synthetic fixture satisfies the current hard gate; no live data is implied.
         stock.update({k:300 for k in ('ma5','ma25','ma75','ma100','ma200','ma250','ma300')})
         stock.update(dailyLiquidityVerified=True,volumeDayAsOf=ASOF,earningsVerified=True,
-                     verifiedOn=ASOF,rsi=60,volumeRatio=1.5,creditBuy=100,creditSell=50,
+                     verifiedOn=ASOF,earningsReviewSource='https://example.com/ir',
+                     earningsReviewStart='2026-12-07',earningsReviewEnd='2026-12-11',
+                     earningsReviewBasis='manual_official_ir',rsi=60,volumeRatio=1.5,creditBuy=100,creditSell=50,
                      creditDelta=-10,volumeProfile={'support':300,'resistance':380})
         self.assertTrue(w.confirmed_candidate(stock, ASOF, '2026-12-06'))
         with tempfile.TemporaryDirectory() as tmp:
