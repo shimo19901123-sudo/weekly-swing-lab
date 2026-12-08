@@ -584,6 +584,12 @@ def daily_update():
     # Existing UI consumes dated session closes, never a noon bar as final.
     run_refresh_stage(data,'quotes',lambda:refresh_week_quotes(data),candidates,'latestQuoteStatus')
     data['dailyRefreshCheckedAt']=datetime.now(JST).isoformat()
+    # Store diagnostics with the evidence in the same atomic data file.
+    from weekly_review import selection_diagnostics
+    try:
+        data['selectionDiagnostics']=selection_diagnostics(data)
+    except Exception as exc:
+        data['selectionDiagnostics']={'asOf':asof,'status':'failed','error':type(exc).__name__}
     if json.dumps(data,sort_keys=True)!=before:
         data['lastCheckedAt']=datetime.now(JST).strftime('%Y-%m-%d %H:%M JST')
         atomic_json_write(DATA,data)
