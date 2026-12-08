@@ -1,4 +1,3 @@
-import re
 """WEEKLY SWING LAB v7: immutable pre-trade paper-pick snapshots, Friday reviews,
 conservative walk-forward learning. No orders placed, no source code rewriting.
 
@@ -15,6 +14,7 @@ import argparse
 import copy
 import json
 import math
+import re
 import sys
 from datetime import date, datetime, time, timedelta
 from pathlib import Path
