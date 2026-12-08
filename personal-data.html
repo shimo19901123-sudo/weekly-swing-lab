@@ -2,11 +2,11 @@
 <html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SWING LAB 個人用データ</title><style>
 :root{color-scheme:light dark}body{font:16px system-ui,sans-serif;margin:auto;padding:16px;max-width:900px}section{border:1px solid #8885;border-radius:12px;padding:14px;margin:16px 0}h1{font-size:1.5rem}h2{font-size:1.15rem}p{line-height:1.5}button,select,input{font:inherit;max-width:100%;margin:6px 0;padding:8px}button{cursor:pointer}table{border-collapse:collapse;font-size:.9rem;min-width:580px}th,td{border-bottom:1px solid #8885;padding:9px;text-align:left;white-space:nowrap}td:last-child{white-space:normal}.scroll{overflow:auto}.note{font-size:.86rem;opacity:.8}a{overflow-wrap:anywhere}
 </style></head><body><a href="./index.html">← アプリへ戻る</a><h1>個人用データ取込</h1><p>CSVはブラウザのメモリ内のみで処理します。外部送信・GitHub保存・固定銘柄や選定スコアの変更は行いません。再読込すると消えます。利用条件に従い、ご自身が利用できるデータだけを選択してください。</p>
-<section><h2>CSVの種類</h2><label>データ種別 <select id="kind"><option value="credit">信用残</option><option value="short">機関空売り</option><option value="market">市場指標（任意の時系列）</option></select></label><p class="note" id="format"></p><button id="template">空のCSVひな形</button><div><input id="file" type="file" accept=".csv,text/csv" aria-label="CSVファイル"></div><button id="clear">取込結果を消去</button><p id="status" role="status"></p><div class="scroll"><table id="out"></table></div></section>
-<section><h2>情報取得元・経済イベント</h2><p><a href="https://www.jpx.co.jp/markets/statistics-equities/margin/01.html" target="_blank" rel="noopener noreferrer">JPX 信用残</a> ／ <a href="https://www.jpx.co.jp/markets/public/short-selling/" target="_blank" rel="noopener noreferrer">JPX 空売り</a> ／ <a href="https://www.jpx.co.jp/listing/event-schedules/financial-announcement/index.html" target="_blank" rel="noopener noreferrer">JPX 決算予定</a></p><p><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener noreferrer">FOMC</a> ／ <a href="https://www.bls.gov/schedule/" target="_blank" rel="noopener noreferrer">米CPI・雇用統計の予定</a> ／ <a href="https://www.boj.or.jp/about/calendar" target="_blank" rel="noopener noreferrer">日銀公表予定</a></p><p><a href="https://www.traders.co.jp/market_jp/stock_ranking/price_up/week/all/all" target="_blank" rel="noopener noreferrer">週間ランキング</a> ／ <a href="https://jp.kabumap.com/" target="_blank" rel="noopener noreferrer">株マップ</a></p><p class="note">リンクは公式確認用です。値の自動取得・決算安全確認を意味しません。市場指標CSVは日経平均、TOPIX、NYダウ、NASDAQ、S&P500、SOX、ドル円、金利、VIX、原油などの手持ちデータを個別の名称・単位で比較します。</p></section>
+<section><h2>CSVの種類</h2><label>データ種別 <select id="kind"><option value="credit">信用残</option><option value="short">機関空売り</option><option value="market">市場指標（任意の時系列）</option><option value="ranking">週間ランキング</option><option value="earnings">決算・IR確認メモ</option></select></label><p class="note" id="format"></p><button id="template">空のCSVひな形</button><div><input id="file" type="file" accept=".csv,text/csv" aria-label="CSVファイル"></div><button id="clear">取込結果を消去</button><p id="status" role="status"></p><div class="scroll"><table id="out"></table></div></section>
+<section><h2>情報取得元・経済イベント</h2><p><a href="https://www.jpx.co.jp/listing/co-search/01.html" target="_blank" rel="noopener noreferrer">東証上場会社情報サービス（銘柄コードから公式会社情報を確認）</a> ／ <a href="https://jpx-jquants.com/ja/spec/data-spec" target="_blank" rel="noopener noreferrer">J-Quants 提供データ一覧</a> ／ <a href="https://jpx-jquants.com/ja/termsofservice" target="_blank" rel="noopener noreferrer">J-Quants 利用規約</a></p><p><a href="https://www.jpx.co.jp/markets/statistics-equities/margin/01.html" target="_blank" rel="noopener noreferrer">JPX 信用残</a> ／ <a href="https://www.jpx.co.jp/markets/public/short-selling/" target="_blank" rel="noopener noreferrer">JPX 空売り</a> ／ <a href="https://www.jpx.co.jp/listing/event-schedules/financial-announcement/index.html" target="_blank" rel="noopener noreferrer">JPX 決算予定</a></p><p><a href="https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm" target="_blank" rel="noopener noreferrer">FOMC</a> ／ <a href="https://www.bls.gov/schedule/" target="_blank" rel="noopener noreferrer">米CPI・雇用統計の予定</a> ／ <a href="https://www.boj.or.jp/about/calendar" target="_blank" rel="noopener noreferrer">日銀公表予定</a></p><p><a href="https://www.traders.co.jp/market_jp/stock_ranking/price_up/week/all/all" target="_blank" rel="noopener noreferrer">週間ランキング</a> ／ <a href="https://jp.kabumap.com/" target="_blank" rel="noopener noreferrer">株マップ</a></p><p class="note">リンクは公式確認用です。値の自動取得・決算安全確認を意味しません。市場指標CSVは日経平均、TOPIX、NYダウ、NASDAQ、S&P500、SOX、ドル円、金利、VIX、原油などの手持ちデータを個別の名称・単位で比較します。</p></section>
 <script>
 'use strict';
-const defs={credit:['code','asOf','publishedOn','buy','sell','source'],short:['code','reporter','asOf','publishedOn','shares','ratioPct','source'],market:['name','asOf','value','unit','source']};
+const defs={credit:['code','asOf','publishedOn','buy','sell','source'],short:['code','reporter','asOf','publishedOn','shares','ratioPct','source'],market:['name','asOf','value','unit','source'],ranking:['code','name','asOf','close','previousClose','volumeDay','turnoverYen','source'],earnings:['code','asOf','tradeMonday','tradeFriday','earningsDate','checkedStatus','source']};
 function csvRows(raw){
  let rows=[],row=[],field='',quoted=false;
  raw=raw.replace(/^\uFEFF/,'');
@@ -21,21 +21,43 @@ function parse(raw,kind,today){
  if(!lines.length)throw Error('データがありません');const groups=new Map();
  for(let i=0;i<lines.length;i++){const l=lines[i];if(l.length!==head.length)throw Error((i+2)+'行目：列数が不一致');const r=Object.fromEntries(def.map(k=>[k,l[head.indexOf(k)]]));
  if(!iso(r.asOf)||r.asOf>today||!/^https:\/\//.test(r.source))throw Error((i+2)+'行目：基準日または出典が不正');
- if(kind!=='market'&&(!/^[0-9]{3}[0-9A-Z]$/.test(r.code)||!iso(r.publishedOn)||r.publishedOn<r.asOf||r.publishedOn>today))throw Error((i+2)+'行目：銘柄コードまたは公表日が不正');
+ if(kind!=='market'&&!/^[0-9]{3}[0-9A-Z]$/.test(r.code))throw Error('銘柄コードを確認');
+ if(['credit','short'].includes(kind)&&(!iso(r.publishedOn)||r.publishedOn<r.asOf||r.publishedOn>today))throw Error((i+2)+'行目：銘柄コードまたは公表日が不正');
  let k;if(kind==='credit'){r.buy=num(r.buy);r.sell=num(r.sell);if(![r.buy,r.sell].every(x=>Number.isSafeInteger(x)&&x>=0))throw Error('株数は非負の整数');k=r.code;}
  else if(kind==='short'){r.shares=num(r.shares);r.ratioPct=num(r.ratioPct);if(!r.reporter||!Number.isSafeInteger(r.shares)||r.shares<0||r.ratioPct<0||r.ratioPct>100)throw Error('報告者・残高・割合を確認');k=JSON.stringify([r.code,r.reporter]);}
- else{r.value=num(r.value);if(!r.name||!r.unit)throw Error('名称と単位が必要');k=JSON.stringify([r.name,r.unit]);}
+ else if(kind==='ranking'){
+  for(const field of ['close','previousClose','volumeDay','turnoverYen'])r[field]=num(r[field]);
+  if(!r.name||r.close<=0||r.previousClose<=0||!Number.isSafeInteger(r.volumeDay)||r.volumeDay<0||!Number.isSafeInteger(r.turnoverYen)||r.turnoverYen<0)throw Error('終値・金曜単日出来高・売買代金を確認');
+  if(new Date(r.asOf+'T00:00:00Z').getUTCDay()!==5)throw Error('ランキング基準日は金曜日に限定（休場週は取込対象外）');
+  k=r.code;
+ }else if(kind==='earnings'){
+  if(!iso(r.tradeMonday)||!iso(r.tradeFriday)||r.tradeMonday>r.tradeFriday||!['scheduled','reviewed_no_scheduled','unknown'].includes(r.checkedStatus))throw Error('売買期間・確認区分を確認');
+  if(r.checkedStatus==='scheduled'&&!iso(r.earningsDate))throw Error('決算予定日が必要');
+  if(r.checkedStatus!=='scheduled'&&r.earningsDate)throw Error('確認区分と決算予定日の不一致');
+  k=JSON.stringify([r.code,r.tradeMonday,r.tradeFriday]);
+ }else{r.value=num(r.value);if(!r.name||!r.unit)throw Error('名称と単位が必要');k=JSON.stringify([r.name,r.unit]);}
  if(!groups.has(k))groups.set(k,new Map());const m=groups.get(k),old=m.get(r.asOf);if(old&&JSON.stringify(old)!==JSON.stringify(r))throw Error('同一項目・基準日の重複が不一致');m.set(r.asOf,r);
+ }
+ if(kind==='ranking'){
+ const dates=new Set([...groups.values()].flatMap(m=>[...m.keys()]));
+ if(dates.size!==1)throw Error('同一金曜日のランキングだけを取り込んでください');
  }
  const results=[];for(const m of groups.values()){const rows=[...m.values()].sort((a,b)=>b.asOf.localeCompare(a.asOf)),a=rows[0],b=rows[1];const pct=(x,y)=>y!==0?((x-y)/Math.abs(y)*100).toFixed(2)+'%':'算出不可';const ratio=(x,y)=>y>0?(x/y).toFixed(2):'算出不可';
  if(kind==='credit')results.push([a.code,a.asOf,a.publishedOn,a.buy,a.sell,ratio(a.buy,a.sell),b?.asOf||'未取得',b? a.buy-b.buy:'未取得',b?a.sell-b.sell:'未取得',b?pct(a.buy,b.buy):'未取得',b?pct(a.sell,b.sell):'未取得',a.source]);
  else if(kind==='short')results.push([a.code,a.reporter,a.asOf,a.publishedOn,a.shares,a.ratioPct,b?.asOf||'未取得',b?(a.ratioPct-b.ratioPct).toFixed(4):'未取得',a.source]);
- else results.push([a.name,a.unit,a.asOf,a.value,b?.asOf||'未取得',b?(a.value-b.value).toFixed(6):'未取得',b&&b.value>0&&a.value>=0?pct(a.value,b.value):'算出不可',a.source]);
- }return results;
+ else if(kind==='ranking'){
+  const gain=(a.close/a.previousClose-1)*100;
+  const tier=[[5,12],[5,15],[5,20],[3,25]].findIndex(([lo,hi])=>gain>=lo-1e-10&&gain<=hi+1e-10);
+  results.push([a.code,a.name,a.asOf,a.close,gain.toFixed(4),a.volumeDay,a.turnoverYen,tier<0||a.close<250||a.volumeDay<10000||a.turnoverYen<50000000?'基礎条件外':tier===0?'通常帯・要追加確認':'緩和帯 '+tier+'・要追加確認',a.source]);
+ }else if(kind==='earnings'){
+  const inWeek=a.earningsDate&&a.earningsDate>=a.tradeMonday&&a.earningsDate<=a.tradeFriday;
+  results.push([a.code,a.asOf,a.tradeMonday,a.tradeFriday,a.earningsDate||'未記載',a.checkedStatus==='unknown'?'未確認':inWeek?'保有週に予定あり・除外':a.checkedStatus==='scheduled'?'期間外の予定を入力':'期間中予定なし（本人確認メモ）',a.source]);
+ }else results.push([a.name,a.unit,a.asOf,a.value,b?.asOf||'未取得',b?(a.value-b.value).toFixed(6):'未取得',b&&b.value>0&&a.value>=0?pct(a.value,b.value):'算出不可',a.source]);
+ }if(kind==='ranking')results.sort((a,b)=>Number(b[4])-Number(a[4]));return results;
 }
-const labels={credit:['コード','基準日','公表日','買残(株)','売残(株)','信用倍率','比較日','買残増減','売残増減','買残増減率','売残増減率','出典'],short:['コード','報告者','計算日','公表日','残高(株)','割合(%)','比較日','増減(pt)','出典'],market:['指標','単位','基準日','値','比較日','値の差','参考変化率','出典']};
+const labels={credit:['コード','基準日','公表日','買残(株)','売残(株)','信用倍率','比較日','買残増減','売残増減','買残増減率','売残増減率','出典'],short:['コード','報告者','計算日','公表日','残高(株)','割合(%)','比較日','増減(pt)','出典'],market:['指標','単位','基準日','値','比較日','値の差','参考変化率','出典'],ranking:['コード','銘柄','基準日','終値','週間騰落率(%)','金曜出来高(株)','金曜売買代金(円)','基礎条件','出典'],earnings:['コード','確認日','週初','週末','決算予定日','確認メモ','出典']};
 const $=id=>document.getElementById(id);function clear(){ $('out').replaceChildren();$('status').textContent='未取込';$('file').value='';}
-function setup(){$('format').textContent='UTF-8 CSV列：'+defs[$('kind').value].join(', ')+'。比較は同一項目の取込済み最新2日（前営業日とは限りません）。未公表・未取得はゼロではありません。';clear();}
+function setup(){$('format').textContent='UTF-8 CSV列：'+defs[$('kind').value].join(', ')+'。信用残・空売り・市場指標は最新2記録を比較。ランキングは同じ金曜日、previousCloseは前週末の比較可能な終値。株式分割等は事前確認。決算は本人確認メモ（scheduled / reviewed_no_scheduled / unknown）で、自動IR照合ではありません。';clear();}
 $('kind').onchange=setup;$('clear').onclick=clear;$('template').onclick=()=>{const url=URL.createObjectURL(new Blob(['\uFEFF'+defs[$('kind').value].join(',')+'\n'],{type:'text/csv'}));const a=document.createElement('a');a.href=url;a.download=$('kind').value+'-template.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
 $('file').onchange=async()=>{const file=$('file').files[0];if(!file)return;const kind=$('kind').value;try{if(file.size>5e6)throw Error('5MB以下のCSVを選択');const raw=await file.text();if(kind!==$('kind').value||$('file').files[0]!==file)return;const today=new Date(Date.now()+9*3600000).toISOString().slice(0,10), rows=parse(raw,kind,today);$('out').replaceChildren();for(const [i,values] of [labels[kind],...rows].entries()){const tr=document.createElement('tr');for(const value of values){const td=document.createElement(i?'td':'th');td.textContent=String(value);tr.append(td);}$('out').append(tr);}$('status').textContent=rows.length+'項目を端末内で表示。自動選定には反映しません。';}catch(e){$('out').replaceChildren();$('status').textContent='取込失敗：'+e.message;}};
 setup();
