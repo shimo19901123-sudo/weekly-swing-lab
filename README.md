@@ -102,3 +102,16 @@
 - personal-data.html は信用残・機関空売り・市場指標の利用者保有CSVをブラウザのメモリだけで解析する。ひな形をダウンロード可能。入力データは公開・同期・正式選定に反映しない。再読込で消える。
 - ランキング登場履歴は過去91日間の保存済み部分リストの観測であり、初登場・再登場の市場全体での認定ではない。点数は変更しない。
 - 日次更新の各処理は個別に失敗を記録し、後続処理を続行する。全件失敗回数、最終全件成功日時を管理欄に表示。実データ更新成功はActionsで確認すること。
+
+## 2026-12-08: 選定診断と個人利用の正規API経路
+
+- 日次更新で selectionDiagnostics を data.json に保存。正式候補のゲートで不足する項目・除外条件を複数同時に記録し、管理欄で集計する。週末ニュースの審査前の参考診断であり、固定銘柄の変更や事後固定はしない。
+- personal-data.html に週間ランキング・決算IR確認メモのCSVを追加。本人入力のメモは公式確認済みのサーバー証拠に昇格しない。
+- 個人契約のJ-Quantsは、データや分析結果の継続的な第三者配信に制限がある。 [利用規約](https://jpx-jquants.com/ja/termsofservice?lang=ja) ／ [プラン・提供範囲](https://jpx-jquants.com/ja/spec/data-spec)。信用残はStandard/Premiumが対象。最新日付の取得可否は契約内容による。公開用途は別途データ提供元への許諾・契約確認が必要。
+- 株マップの[免責事項](https://jp.kabumap.com/servlets/kabumap/Action?SRC=navigation%2Flegal%2Fbase&pcView=1)、トレーダーズ・ウェブの[利用条件](https://www.traders.co.jp/service/desclaimer)も第三者配信等に制限がある。既存の許諾ガードは維持。
+- personal_jquants.py は契約済み本人のPC用。CIでの実行は禁止、APIキーは環境変数又は非表示入力のみ。取得結果はホームの .weekly-swing-lab-private フォルダへ出力し、公開リポジトリには保存しない。自動同期しないこと。
+  - Python環境で requests をインストール後、python personal_jquants.py ranking --date 2026-12-04 で通常の金曜間の比較を行う。
+  - python personal_jquants.py credit --date 2026-12-04 --previous 2026-12-03 で二つの申込日の信用残CSVを作成する。未公表・未取得はゼロにしない。
+  - 出力CSVを personal-data.html の該当種別に取り込む。APIの実通信は未検証、契約・APIキーが必要。個人用ランキングは東証3市場の内国株券の対象コードを、API取得時点の調整済み終値比で計算する独自集計。previousClose は比較用換算価格で、過去の実際の未調整終値ではない。過去時点の事前選定の再現・学習には使わない。休場週には未対応。
+  - API仕様：[日足](https://jpx-jquants.com/ja/spec/eq-bars-daily)／[銘柄マスタ](https://jpx-jquants.com/ja/spec/eq-master)／[信用残](https://jpx-jquants.com/ja/spec/mkt-margin-int)。
+- 個人用の情報は通知・公開用の事前固定記録に自動転記しない。12時・18時の既存更新設定は維持。
