@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - '.github/workflows/twice-daily-refresh.yml'
+      - 'weekly_review.py'
   workflow_dispatch:
 permissions:
   contents: write
