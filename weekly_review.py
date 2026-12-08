@@ -426,22 +426,109 @@ def extra_patterns_v76(good, flag, position):
 # OHLCV shape flags, not evidence of a reversal, order-flow identity, or edge.
 # In user's reference charts: red = close > open, green = close < open.
 # Detect by prices rather than chart color, which varies by platform.
+# Minimum required completed bars for the current provisional implementation.
+# Context-dependent 20-day patterns require a full window.
+PATTERN_CATALOG = (
+    ("下影陰線", 2),
+    ("上影陰線", 2),
+    ("陽のトンカチ", 2),
+    ("陽のコマ", 2),
+    ("陽のはらみ線", 2),
+    ("陰のはらみ線", 2),
+    ("陽の抱き線", 2),
+    ("陰の抱き線", 2),
+    ("毛抜き底", 2),
+    ("毛抜き天井", 2),
+    ("赤三兵", 3),
+    ("黒三兵（三羽ガラス）", 3),
+    ("三手大黒線", 3),
+    ("強気の捨て子線", 3),
+    ("弱気の捨て子線", 3),
+    ("明けの明星", 3),
+    ("宵の明星", 3),
+    ("上昇二ツ星", 3),
+    ("下落二ツ星", 3),
+    ("切り込み線", 3),
+    ("差し込み線（下落局面）", 3),
+    ("入り首線", 3),
+    ("アテ首線", 3),
+    ("差し込み線（上昇局面）", 3),
+    ("カブセの上抜け", 3),
+    ("ツタイの打ち返し", 3),
+    ("上放れの並び赤", 3),
+    ("下放れの並び赤", 3),
+    ("小幅上放れ黒線", 3),
+    ("下放れ二本黒", 3),
+    ("上放れタスキ", 3),
+    ("下放れタスキ", 3),
+    ("三空踏み上げ", 4),
+    ("三空叩き込み", 4),
+    ("上昇三ツ星", 4),
+    ("下落三ツ星", 4),
+    ("押さえ込み線", 5),
+    ("上げ三法", 5),
+    ("下げ三方（下げ三法）", 5),
+    ("勢力線", 6),
+    ("放れ五手黒一本底", 7),
+    ("やぐら底", 7),
+    ("化け線（下落相場）", 8),
+    ("化け線（上昇相場）", 8),
+    ("上値遊び", 9),
+    ("下値遊び", 9),
+    ("鍋底", 12),
+    ("団子天井", 12),
+    ("三尊天井", 18),
+    ("逆三尊", 18),
+    ("三山（トリプルトップ）", 18),
+    ("三川（トリプルボトム）", 18),
+    ("たくり線", 20),
+    ("首吊り線", 20),
+    ("波高い線", 20),
+    ("陽線五本（下位）", 20),
+    ("陰線五本（上位）", 20),
+)
+
+
+def pattern_coverage(patterns, count):
+    matched={p['name'] for p in patterns}
+    return [{'name':name,'minimumBars':minimum,
+             'state':'insufficient' if count<minimum else 'matched' if name in matched else 'not_matched',
+             'definition':'provisional','validation':'not_fully_validated'}
+            for name,minimum in PATTERN_CATALOG]
+
+
 def candle_shapes(bars, asof):
     """Analyze exact reference-date daily OHLCV; do not look ahead."""
-    good=[]
-    for b in bars:
-        try:
-            d=str(b['date'])[:10]
-            o,h,l,c,v=(float(b[k]) for k in ('open','high','low','close','volume'))
-            if not (l>0 and l<=min(o,c)<=max(o,c)<=h and v>=0 and all(math.isfinite(x) for x in (o,h,l,c,v))):
-                continue
-            if d<=asof:good.append({'date':d,'open':o,'high':h,'low':l,'close':c,'volume':v})
-        except (KeyError,ValueError,TypeError):
-            continue
-    good.sort(key=lambda x:x['date'])
-    if not good or good[-1]['date']!=asof or len(good)<2:
+    # Fail closed on malformed or conflicting bars, rather than silently
+    # joining separated candles and creating fictitious multi-day patterns.
+    def unavailable(reason):
         return {'status':'unavailable','asOf':asof,'patterns':[],
-                'note':'選定基準日の連続した日足OHLCVを確認できないため未判定'}
+                'note':reason,'patternCoverageVersion':1}
+    unique={}
+    try:
+        date.fromisoformat(asof)
+        for bar in bars:
+            d=str(bar['date'])
+            if date.fromisoformat(d).isoformat()!=d:
+                raise ValueError('invalid candle date')
+            if d>asof:
+                continue
+            o,h,l,c,v=(float(bar[k]) for k in ('open','high','low','close','volume'))
+            if not (l>0 and l<=min(o,c)<=max(o,c)<=h and v>=0 and all(math.isfinite(x) for x in (o,h,l,c,v))):
+                raise ValueError('invalid OHLCV')
+            row={'date':d,'open':o,'high':h,'low':l,'close':c,'volume':v}
+            if d in unique and unique[d]!=row:
+                raise ValueError('conflicting duplicate date')
+            unique[d]=row
+        good=sorted(unique.values(),key=lambda x:x['date'])
+        if len(good)<2 or good[-1]['date']!=asof:
+            return unavailable('基準日の確定日足または必要本数が不足')
+        import exchange_calendars as xcals
+        expected=[x.date().isoformat() for x in xcals.get_calendar('XTKS').sessions_in_range(good[0]['date'],asof)]
+        if expected!=[x['date'] for x in good]:
+            return unavailable('日足に欠損または取引所営業日との不一致あり')
+    except (KeyError,ValueError,TypeError,OverflowError) as exc:
+        return unavailable('日足検証失敗：'+type(exc).__name__)
     # Reserve reproducibility: keep only historical candles ending at selection date.
     last=good[-1];prev=good[-2]
     o,h,l,c=last['open'],last['high'],last['low'],last['close']
@@ -518,10 +605,12 @@ def candle_shapes(bars, asof):
         position='20日レンジ高値付近' if pos>=.78 else '20日レンジ安値付近' if pos<=.22 else '20日レンジ中間'
     extra_patterns_v75(good, flag, position)
     extra_patterns_v76(good, flag, position)
+    minimums=dict(PATTERN_CATALOG)
+    pats=[p for p in pats if len(good)>=minimums.get(p['name'],10**9)]
     pastvol=[x['volume'] for x in good[-21:-1] if x['volume']>0]
     vr=round(last['volume']/(sum(pastvol)/len(pastvol)),2) if len(pastvol)>=10 and sum(pastvol)>0 else None
     return {'status':'observed','asOf':asof,'source':'Yahoo Finance via yfinance（日足・非公式）',
-            'patterns':pats,'candidatePatternCount':57,'context':position,'volumeRatio20':vr,'patternVersion':'v7.6','availableBars':len(good),
+            'patterns':pats,'patternCoverageVersion':1,'patternCoverage':pattern_coverage(pats,len(good)),'candidatePatternCount':len(PATTERN_CATALOG),'context':position,'volumeRatio20':vr,'patternVersion':'v7.6','availableBars':len(good),
             'latestCandle':last,'previousCandle':prev,
             # For the user's annotated real-chart examples: preserve ONLY pretrade
             # OHLCV. The browser draws an evidence chart; no future bars are read.
