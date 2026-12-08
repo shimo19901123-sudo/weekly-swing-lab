@@ -717,7 +717,7 @@ def snapshot_stock(s, learn):
     out['features']=features(s)
     if isinstance(s.get('volumeProfile'),dict):
         out['volumeProfile']={k:s['volumeProfile'].get(k) for k in ('method','support','resistance') if k in s['volumeProfile']}
-    for k in ('creditAsOf','creditPreviousAsOf','creditPublishedOn','creditSource','creditFetchStatus','creditDeltaBasis','earningsVerified','verifiedOn','turnoverBasis','priceSource','dailyLiquidityVerified','volumeDayAsOf','earningsSecondaryDates','earningsSecondaryStatus','earningsSecondarySource','earningsSecondaryAsOf'):
+    for k in ('creditAsOf','creditPreviousAsOf','creditPublishedOn','creditSource','creditFetchStatus','creditDeltaBasis','earningsVerified','verifiedOn','earningsReviewSource','earningsReviewStart','earningsReviewEnd','earningsReviewBasis','turnoverBasis','priceSource','dailyLiquidityVerified','volumeDayAsOf','earningsSecondaryDates','earningsSecondaryStatus','earningsSecondarySource','earningsSecondaryAsOf'):
         if k in s:out[k]=s[k]
     for k in ('candleAnalysis','technicalEvidence','shortEvidence','sectorEvidence'):
         if isinstance(s.get(k),dict):out[k]=s[k]
@@ -734,6 +734,28 @@ def earnings_in_week(stock, mon, fri):
     return any(isinstance(d, str) and mon <= d <= fri for d in dates)
 
 
+def earnings_review_complete(stock, asof, cutoff):
+    """Require a dated, explicit review period and source; no automatic IR certification."""
+    from urllib.parse import urlsplit
+    if stock.get('earningsVerified') is not True:
+        return False
+    try:
+        confirmed=stock.get('verifiedOn') or ''
+        start=stock.get('earningsReviewStart') or ''
+        end=stock.get('earningsReviewEnd') or ''
+        if any(date.fromisoformat(x).isoformat()!=x for x in (confirmed,start,end)):
+            return False
+        if not asof<=confirmed<=cutoff:
+            return False
+        mon,fri=trading_week_dates(asof)
+        if not start<=mon<=fri<=end:
+            return False
+        url=urlsplit(stock.get('earningsReviewSource') or '')
+        return url.scheme=='https' and bool(url.hostname) and not url.username and not url.password and stock.get('earningsReviewBasis')=='manual_official_ir'
+    except (ValueError,TypeError):
+        return False
+
+
 def candidate_checks(stock, asof, selection_day=None):
     """Return all blockers without changing existing decision thresholds."""
     cutoff = selection_day or datetime.now(JST).date().isoformat()
@@ -742,7 +764,7 @@ def candidate_checks(stock, asof, selection_day=None):
         issues.append({'key':key, 'state':state})
     if stock.get('dailyLiquidityVerified') is not True or stock.get('volumeDayAsOf') != asof:
         add('datedLiquidity','missing')
-    if stock.get('earningsVerified') is not True or not asof <= (stock.get('verifiedOn') or '') <= cutoff:
+    if not earnings_review_complete(stock,asof,cutoff):
         add('earningsVerification','missing')
     required = ('ma5','ma25','ma75','ma100','ma200','ma250','ma300',
                 'rsi','volumeRatio','volumeDay','creditBuy','creditSell','creditDelta')
