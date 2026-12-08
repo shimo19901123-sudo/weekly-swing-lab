@@ -548,6 +548,31 @@ def run_refresh_stage(data, key, action, rows=None, status_key=None):
     return result
 
 
+def refresh_live_candle_coverage(data):
+    """Analyze saved reference-day evidence only; never write a selection snapshot."""
+    from weekly_review import candle_shapes
+    asof=data['asOf']
+    for stock in data.get('candidates',[]):
+        existing=stock.get('candleAnalysis') or {}
+        if existing.get('asOf')==asof and existing.get('patternCoverageVersion')==1 and existing.get('status')=='observed':
+            continue
+        bars=stock.get('ohlcvEvidence')
+        if not bars and existing.get('asOf')==asof:
+            bars=existing.get('recentBars')
+        if not bars:
+            continue
+        result=candle_shapes(bars,asof)
+        last=result.get('latestCandle') or {}
+        if result.get('status')=='observed' and abs(float(last['close'])-float(stock['close']))>0.01:
+            result={'status':'unavailable','asOf':asof,'patterns':[],
+                    'note':'ランキング終値と保存日足が一致しない','patternCoverageVersion':1}
+        result['analysisBasis']='saved-reference-day-bars'
+        result['analysisCheckedAt']=datetime.now(JST).isoformat()
+        if existing.get('technicalEvidence'):
+            result['technicalEvidence']=existing['technicalEvidence']
+        stock['candleAnalysis']=result
+
+
 def daily_update():
     if not DATA.exists():return
     data=json.loads(DATA.read_text())
@@ -584,6 +609,7 @@ def daily_update():
     # Existing UI consumes dated session closes, never a noon bar as final.
     run_refresh_stage(data,'quotes',lambda:refresh_week_quotes(data),candidates,'latestQuoteStatus')
     data['dailyRefreshCheckedAt']=datetime.now(JST).isoformat()
+    run_refresh_stage(data,'candleCoverage',lambda:refresh_live_candle_coverage(data))
     # Store diagnostics with the evidence in the same atomic data file.
     from weekly_review import selection_diagnostics
     try:
