@@ -236,6 +236,23 @@ class RefreshSafety(unittest.TestCase):
         self.assertFalse(review.earnings_review_complete(dict(row,earningsReviewSource='http://example.com'),'2026-12-04','2026-12-06'))
         self.assertFalse(review.earnings_review_complete(row,'2026-12-04','2026-12-05'))
 
+    def test_research_performance_no_future_evidence_or_legacy_backfill(self):
+        row=dict(code='1234',grossProfit100=1200,
+                 candleAnalysis={'asOf':'2026-12-04','status':'observed','patterns':[{'name':'赤三兵'}]},
+                 strategyEvidence={'asOf':'2026-12-07','items':[{'key':'keith','status':'observed'}]})
+        report=dict(asOf='2026-12-04',selectionMode='pretrade_locked',complete=True,
+                    learningEligible=True,expectedCount=1,lockedCodes=['1234'],picks=[row])
+        data=review.research_performance([report,dict(report,learningEligible=False),report])
+        self.assertEqual(data['trades'],1)
+        self.assertEqual(data['completeWeeks'],1)
+        self.assertEqual(data['skippedInvalidReports'],1)
+        groups={(x['kind'],x['key'],x['state']):x for x in data['groups']}
+        self.assertEqual(groups[('pattern','赤三兵','matched')]['meanProfit100'],1200)
+        self.assertEqual(groups[('pattern','赤三兵','matched')]['sampleStatus'],'insufficient')
+        self.assertNotIn(('pattern','陽の抱き線','not_matched'),groups)
+        self.assertIn(('methodEvidence','keith','unavailable'),groups)
+        self.assertNotIn(('methodEvidence','keith','observed'),groups)
+
     def test_secondary_earnings_gate(self):
         self.assertTrue(review.earnings_in_week({'earningsSecondaryDates':['2026-12-09']},
             '2026-12-07', '2026-12-11'))
