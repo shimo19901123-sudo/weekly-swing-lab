@@ -579,6 +579,7 @@ def daily_update():
     if data.get('sourceStatus')=='historical-reference':
         print('[INFO] Seed reference data is preserved, until first Friday live update')
         return
+    started=datetime.now(JST)
     before=json.dumps(data,sort_keys=True)
     asof=data['asOf']
     candidates=refresh_targets(data['candidates'])
@@ -616,6 +617,17 @@ def daily_update():
         data['selectionDiagnostics']=selection_diagnostics(data)
     except Exception as exc:
         data['selectionDiagnostics']={'asOf':asof,'status':'failed','error':type(exc).__name__}
+    finished=datetime.now(JST)
+    run_id=os.getenv('GITHUB_RUN_ID','')
+    schedule=os.getenv('SWING_REFRESH_SCHEDULE','')
+    data['dailyRefreshCheckedAt']=finished.isoformat()
+    data['dailyRefreshAudit']={'startedAt':started.isoformat(),'finishedAt':finished.isoformat(),
+        'elapsedSeconds':round((finished-started).total_seconds(),2),
+        'trigger':os.getenv('GITHUB_EVENT_NAME','local'),
+        'schedule':schedule if schedule in ('0 3 * * *','0 9 * * *','10 8 * * 1-5','15 10 * * 1-5','15 12 * * 1-5') else '',
+        'runId':run_id if run_id.isdigit() else None,
+        'status':'completed_with_unverified_items' if any(v.get('status')!='retrieved' for v in data.get('refreshStages',{}).values()) or data.get('selectionDiagnostics',{}).get('status')=='failed' else 'completed'}
+    print('[REFRESH AUDIT] '+json.dumps(data['dailyRefreshAudit'],ensure_ascii=False))
     if json.dumps(data,sort_keys=True)!=before:
         data['lastCheckedAt']=datetime.now(JST).strftime('%Y-%m-%d %H:%M JST')
         atomic_json_write(DATA,data)
