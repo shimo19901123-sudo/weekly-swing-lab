@@ -163,6 +163,20 @@ class RefreshSafety(unittest.TestCase):
         updater.run_refresh_stage(data,'credit',lambda:None,rows,'status')
         self.assertEqual(data['refreshStages']['credit']['status'],'license_required')
 
+    def test_selection_diagnostics_reports_all_blockers_and_preserves_input(self):
+        row={'code':'1234','gainPct':10,'close':1000,
+             'volumeDay':50000,'turnoverThousand':60000,'volumeDayAsOf':'2026-12-04',
+             'dailyLiquidityVerified':True,'rsi':90,'earnings':'2026-12-09'}
+        data={'asOf':'2026-12-04','candidates':[row]}
+        before=json.dumps(data,sort_keys=True)
+        result=review.selection_diagnostics(data,'2026-12-06')
+        self.assertEqual(result['counts'],{'verified':0,'missing':0,'excluded':1})
+        keys={x['key'] for x in result['rows'][0]['issues']}
+        self.assertTrue({'creditBuy','creditSell','creditDelta','earningsVerification',
+                         'earningsInWeek','rsiOverheat','riskReward','ma300'}.issubset(keys))
+        self.assertEqual(json.dumps(data,sort_keys=True),before)
+        self.assertFalse(review.confirmed_candidate(row,'2026-12-04','2026-12-06'))
+
     def test_secondary_earnings_gate(self):
         self.assertTrue(review.earnings_in_week({'earningsSecondaryDates':['2026-12-09']},
             '2026-12-07', '2026-12-11'))
