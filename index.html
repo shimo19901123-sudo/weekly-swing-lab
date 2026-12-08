@@ -1325,6 +1325,14 @@ function performanceChart(series){
  '<path d="'+path+'" fill="none" stroke="#e7b95c" stroke-width="2.5"/>'+rows.map((v,i)=>'<circle cx="'+x(i)+'" cy="'+y(v.cumulative)+'" r="3" fill="#e7b95c"><title>'+esc(v.date+' 累積 '+yen(v.cumulative))+'</title></circle>').join('')+
  '<text x="'+l+'" y="180" fill="currentColor" font-size="11">'+esc(rows[0].date)+'</text><text x="'+(w-r)+'" y="180" text-anchor="end" fill="currentColor" font-size="11">'+esc(rows.at(-1).date)+'</text></svg><p class="note">棒：週次損益 ／ 黄線：累積損益（円・税手数料前）</p>';
 }
+function researchPerformanceMarkup(p){
+ const r=p?.research;
+ if(!r||!Array.isArray(r.groups))return '<p class="note">手法別研究成績：集計待ち。保存済み事前根拠を使用します。</p>';
+ const labels={sakata:'酒田57分類',dow:'ダウ理論',pullback:'N字・押し目',keith:'Keith研究',haru:'はるくん研究',future:'未来手法研究',short:'空売り',sector:'業種'};
+ const states={observed:'観測あり',partial:'一部情報',no_match:'形状不一致',unavailable:'証拠なし',not_applied:'未適用',matched:'形状一致',not_matched:'暫定条件に不一致'};
+ const body=(kind)=>r.groups.filter(x=>x.kind===kind).map(x=>'<p class="note">'+esc(labels[x.key]||x.key)+' ／ '+esc(states[x.state]||x.state)+'：'+esc(x.trades)+'件・'+esc(x.weeks)+'週、勝率 '+pct(x.winRatePct)+'、平均 '+yen(x.meanProfit100)+'、累計 '+yen(x.totalProfit100)+' ／ '+(x.sampleStatus==='insufficient'?'標本不足':'記述統計のみ')+'</p>').join('')||'<p class="note">比較可能な記録なし</p>';
+ return '<details class="thesis"><summary>手法・足型別の研究成績（'+esc(r.completeWeeks)+'週・'+esc(r.trades)+'件）</summary><div class="thesisbody"><p class="note">'+esc(r.note)+'</p><b>手法の証拠状態別（シグナル別ではない）</b>'+body('methodEvidence')+'<b>足型別</b>'+body('pattern')+'</div></details>';
+}
 function renderPerformanceSummary(){
  const el=$('performanceSummary');if(!el)return;
  const p=learningState?.performance;
@@ -1333,7 +1341,7 @@ function renderPerformanceSummary(){
  el.innerHTML='<p>対象 '+esc(p.completeWeeks)+'週・'+esc(p.trades)+'銘柄 ／ 勝率 '+(has(p.winRatePct)?pct(p.winRatePct):'未算出')+'</p>'+
  '<p>累積損益 '+money(p.grossProfit100Total)+' ／ 1取引の平均損益 '+money(p.expectancy100)+'</p>'+
  '<p>平均利益 '+money(p.averageProfit)+' ／ 平均損失 '+money(p.averageLoss)+' ／ PF '+(has(p.profitFactor)?esc(p.profitFactor):'未算出（損失なし又はデータなし）')+'</p>'+
- '<p>週末確定損益の最大下落額 '+money(p.weeklyRealizedDrawdownYen)+'</p>'+performanceChart(p.weeklySeries)+'<p>週単位の最大連勝 '+esc(p.maxWinningWeeks??'未集計')+' ／ 最大連敗 '+esc(p.maxLosingWeeks??'未集計')+'</p>'+['monthlyProfit','annualProfit'].map((k,i)=>'<details class="thesis"><summary>'+['月別損益','年別損益'][i]+'</summary><div class="thesisbody">'+Object.entries(p[k]||{}).sort().reverse().map(([d,v])=>'<p>'+esc(d)+'　'+money(v)+'</p>').join('')+'</div></details>').join('')+'<p class="note">'+esc(p.limitations||'')+'</p>';
+ '<p>週末確定損益の最大下落額 '+money(p.weeklyRealizedDrawdownYen)+'</p>'+performanceChart(p.weeklySeries)+'<p>週単位の最大連勝 '+esc(p.maxWinningWeeks??'未集計')+' ／ 最大連敗 '+esc(p.maxLosingWeeks??'未集計')+'</p>'+['monthlyProfit','annualProfit'].map((k,i)=>'<details class="thesis"><summary>'+['月別損益','年別損益'][i]+'</summary><div class="thesisbody">'+Object.entries(p[k]||{}).sort().reverse().map(([d,v])=>'<p>'+esc(d)+'　'+money(v)+'</p>').join('')+'</div></details>').join('')+researchPerformanceMarkup(p)+'<p class="note">'+esc(p.limitations||'')+'</p>';
 }
 function renderReview(preferred){
  renderPerformanceSummary();
