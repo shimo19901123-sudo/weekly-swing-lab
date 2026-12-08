@@ -895,12 +895,19 @@ function candleFor(s){
  const row=shot?.universe?.find(x=>x.code===s.code);
  return row?.candleAnalysis||s.candleAnalysis||null;
 }
+function patternCoverageMarkup(s){
+ const a=candleFor(s),rows=a?.patternCoverage;
+ if(!Array.isArray(rows)||a.asOf!==data.asOf)return '<p class="note">57分類の個別判定記録は未保存。過去の足型を再判定しません。</p>';
+ const states={matched:'形状一致',not_matched:'暫定条件に不一致',insufficient:'必要本数不足'};
+ const counts=Object.fromEntries(Object.keys(states).map(k=>[k,rows.filter(r=>r.state===k).length]));
+ return '<details class="thesis"><summary>酒田57分類の判定一覧（一致 '+counts.matched+' / 不一致 '+counts.not_matched+' / 本数不足 '+counts.insufficient+'）</summary><div class="thesisbody"><p class="note">全分類はアプリ独自の暫定形状定義。全分類の個別精度・勝率は未検証。加点なし。</p>'+rows.map(r=>'<p>'+esc(r.name)+'：'+esc(states[r.state]||'未判定')+' ／ 必要最低 '+esc(r.minimumBars)+'本</p>').join('')+'</div></details>';
+}
 function candleSummary(s){
  const a=candleFor(s);
  if(!a||a.status!=='observed')return '選定基準日時点の日足未取得。酒田57分類は未判定（架空の足型を表示しない）。';
  let names=(a.patterns||[]).map(x=>x.name+'［'+x.category+'］');
  return `選定基準日 ${a.asOf}／${a.context||'位置未判定'}／出来高倍率 ${a.volumeRatio20??'未取得'}倍。`+
- (names.length?'形状一致：'+names.join('、')+'。':'今回の57分類に一致する足型なし。')+
+ (names.length?'形状一致：'+names.join('、')+'。':'検出された形状なし（全分類の判定可否は一覧を参照）。')+
  '※形状一致は方向予測や利益保証ではない。';
 }
 // v7.7: a static chart from the frozen pre-trade OHLCV, never live future prices.
@@ -910,7 +917,7 @@ function chartEvidence(s){
  if(!a.recentBars?.length)return '<p class="note">選定日の足型は分析済み。日足の値動きはチャートで確認できます。</p>'+quoteChartLink(s.code,'日足チャートを開く');
  const labels=(a.patterns||[]).slice(0,3).map(p=>p.name).join('・');
  const summary='金曜時点で固定された最大35営業日の実チャート。'+
-   (labels?'選定日に形状一致：'+labels+'。':'選定日に対象57分類の形状一致なし。')+
+   (labels?'選定日に形状一致：'+labels+'。':'選定日に検出された形状なし。')+
    ' 色は送付画像に合わせた表示。';
  return frozenPriceChart(a,summary);
 }
@@ -1049,6 +1056,7 @@ function detailedThesis(s){
  groups.push(section('③ 需給・資金集中の確認',demand));
  groups.push(section('④ 押し目・酒田・買値とリスクリワード',timing));
  groups.push('<details class="thesis" style="margin:3px 0"><summary>選定時の実チャート（OHLCV・出来高・5MA/25MA）</summary><div class="thesisbody">'+chartEvidence(s)+'</div></details>');
+ groups.push(patternCoverageMarkup(s));
  groups.push(section('⑤ リスク・見送り条件',risk,'caution'));
  groups.push('<div class="thesisgrp"><h3>週末ニュース（一次IRの確認が必要）</h3>'+(weekendLinks||'<p>記事見出しは未取得／該当なし。ただし安全確認済みではありません。</p>')+'</div>');
  groups.push(section('⑥ 未確認・追加調査が必要な事項',missing.length?missing:['現時点の補足項目なし。ただし最新の公式発表・値動きは要確認。']));
