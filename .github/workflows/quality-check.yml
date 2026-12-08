@@ -45,6 +45,17 @@ jobs:
           print(json.dumps({'asOf':result['asOf'],'checkedOn':result['checkedOn'],
                 'counts':result['counts'],'blockers':[{ 'key':k,'state':s,'count':n } for (k,s),n in counts.most_common()]},ensure_ascii=False))
           PY
+      - name: Inspect stored research outcomes (read only)
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from weekly_review import research_performance
+          root=Path('reports')
+          index=json.loads((root/'index.json').read_text(encoding='utf-8'))
+          reports=[json.loads(Path(r['reportPath']).read_text(encoding='utf-8')) for r in index['reports'] if Path(r['reportPath']).exists()]
+          print('RESEARCH_OUTCOMES '+json.dumps(research_performance(reports),ensure_ascii=False))
+          PY
       - name: Check embedded JavaScript syntax
         run: |
           node - <<'NODE'
