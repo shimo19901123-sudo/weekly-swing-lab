@@ -1190,6 +1190,53 @@ def calculate_learning(reports, min_weeks=16):
     return result
 
 
+def research_performance(reports):
+    """Descriptive groups from dated pre-trade evidence only, never train weights."""
+    methods=('sakata','dow','pullback','keith','haru','future','short','sector')
+    groups={}; total=0; weeks=set(); seen=set(); skipped=0
+    def add(kind,key,state,week,profit):
+        bucket=groups.setdefault((kind,key,state),[])
+        bucket.append((week,profit))
+    for r in sorted(reports,key=lambda x:x.get('asOf','')):
+        asof=r.get('asOf')
+        if not asof or not r.get('complete') or r.get('selectionMode')!='pretrade_locked' or r.get('learningEligible') is not True:
+            continue
+        picks=r.get('picks') or []
+        codes=r.get('lockedCodes') or []
+        if not picks or len(picks)!=r.get('expectedCount') or len(codes)!=len(picks) or len(set(codes))!=len(codes) or set(codes)!={p.get('code') for p in picks} or any(not finite(p.get('grossProfit100')) for p in picks) or asof in seen:
+            skipped+=1
+            continue
+        seen.add(asof); weeks.add(asof)
+        for p in picks:
+            total+=1; profit=float(p['grossProfit100'])
+            evidence=p.get('strategyEvidence') or {}
+            items={i.get('key'):i for i in evidence.get('items',[]) if isinstance(i,dict)} if evidence.get('asOf')==asof else {}
+            for key in methods:
+                state=items.get(key,{}).get('status','unavailable')
+                if state not in ('observed','partial','no_match','unavailable','not_applied'):
+                    state='unavailable'
+                add('methodEvidence',key,state,asof,profit)
+            candle=p.get('candleAnalysis') or {}
+            if candle.get('asOf')==asof and candle.get('status')=='observed':
+                names={x.get('name') for x in candle.get('patterns',[]) if isinstance(x,dict)}
+                for name,minimum in PATTERN_CATALOG:
+                    if name in names:
+                        add('pattern',name,'matched',asof,profit)
+                    else:
+                        states={x.get('name'):x.get('state') for x in candle.get('patternCoverage',[]) if isinstance(x,dict)}
+                        if states.get(name)=='not_matched':
+                            add('pattern',name,'not_matched',asof,profit)
+    result=[]
+    for (kind,key,state),rows in sorted(groups.items()):
+        profits=[x[1] for x in rows]; n=len(profits); w=len({x[0] for x in rows})
+        result.append(dict(kind=kind,key=key,state=state,trades=n,weeks=w,
+            winRatePct=round(100*sum(v>0 for v in profits)/n,2),
+            meanProfit100=round(sum(profits)/n,2),totalProfit100=round(sum(profits),2),
+            sampleStatus='insufficient' if n<30 or w<16 else 'descriptive_only'))
+    return dict(completeWeeks=len(weeks),trades=total,skippedInvalidReports=skipped,groups=result,
+        note='事前固定・学習対象・完全な週の選定時証拠のみ。手法欄は証拠の状態別で売買シグナルの勝率ではない。足型は重複集計。30取引かつ16週未満は標本不足。閾値を満たしても優位性の証明ではなく、学習加点なし。')
+
+
 def performance_summary(reports):
     """Descriptive paper-trade statistics, separate from score learning."""
     weeks=sorted((r for r in reports if r.get('complete') and r.get('selectionMode')=='pretrade_locked'
@@ -1232,6 +1279,7 @@ def performance_summary(reports):
         weeklyRealizedDrawdownYen=round(drawdown,2) if weekly else None,
         byFeature={k:stats(v) for k,v in sorted(groups.items())},
         weeklySeries=series,monthlyProfit=months,annualProfit=years,
+        research=research_performance(reports),
         maxWinningWeeks=max_wins,maxLosingWeeks=max_losses,
         limitations='税・手数料前の100株紙上損益。最大下落額は週末確定損益の累積値から算出し、日中の最大ドローダウンではない。少数標本のため戦略優位性の証明ではない。')
 
