@@ -214,6 +214,19 @@ class RefreshSafety(unittest.TestCase):
         self.assertEqual(review.candle_shapes(bars[:2]+bars[3:],days[-1])['status'],'unavailable')
         self.assertEqual(review.candle_shapes(bars[:-1]+[dict(bars[-1],volume=-1)],days[-1])['status'],'unavailable')
 
+    def test_live_pattern_refresh_uses_saved_bars_only(self):
+        bars=[dict(date='2026-12-03',open=100,high=105,low=99,close=104,volume=10000),
+              dict(date='2026-12-04',open=104,high=110,low=103,close=109,volume=10000)]
+        data={'asOf':'2026-12-04','candidates':[{'code':'1234','close':109,
+             'candleAnalysis':{'asOf':'2026-12-04','recentBars':bars,'technicalEvidence':{'asOf':'2026-12-04'}}},
+             {'code':'2345','close':100,'ohlcvEvidence':bars}]}
+        updater.refresh_live_candle_coverage(data)
+        a,b=data['candidates']
+        self.assertEqual(len(a['candleAnalysis']['patternCoverage']),57)
+        self.assertEqual(a['candleAnalysis']['analysisBasis'],'saved-reference-day-bars')
+        self.assertEqual(a['candleAnalysis']['technicalEvidence']['asOf'],'2026-12-04')
+        self.assertEqual(b['candleAnalysis']['status'],'unavailable')
+
     def test_secondary_earnings_gate(self):
         self.assertTrue(review.earnings_in_week({'earningsSecondaryDates':['2026-12-09']},
             '2026-12-07', '2026-12-11'))
