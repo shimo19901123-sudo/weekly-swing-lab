@@ -1116,6 +1116,13 @@ function selectionDiagnosticsMarkup(){
  const sorted=Object.entries(by).sort((a,b)=>b[1]-a[1]);
  return '<h3>正式候補の条件診断</h3><p>確認済 '+esc(counts.verified??0)+' ／ 未確認 '+esc(counts.missing??0)+' ／ 除外 '+esc(counts.excluded??0)+' 件</p><p class="note">保存されたサーバー根拠のみ。診断日 '+esc(d.checkedOn||'不明')+' ／ 基準日 '+esc(d.asOf)+'。複数の不足・除外理由が重複します。事前固定・買い推奨ではありません。端末入力は反映しません。</p>'+sorted.map(([key,n])=>{const [k,st]=key.split('|');return '<p class="note">'+esc(label(k))+'：'+(st==='excluded'?'除外':'未確認')+' '+n+'件</p>'}).join('')+'<details><summary>銘柄ごとの全理由</summary>'+d.rows.map(row=>'<p class="note">'+esc(row.code)+'：'+(row.issues?.length?row.issues.map(x=>esc(label(x.key))+'（'+(x.state==='excluded'?'除外':'未確認')+'）').join('、'):'保存根拠の条件確認済')+'</p>').join('')+'</details>';
 }
+function treasuryReferenceMarkup(){
+ const t=data.treasuryYields||{},v=t.values||{},c=t.changeBp||{};
+ const f=(x,d=2)=>typeof x==='number'&&Number.isFinite(x)?x.toFixed(d):'未取得';
+ const bp=x=>typeof x==='number'&&Number.isFinite(x)?(x>0?'+':'')+x.toFixed(1)+' bp':'未取得';
+ const state=t.status==='retrieved'?'取得済':t.status==='failed'?'取得失敗・前回値保持':'未取得';
+ return '<div class="reviewrow"><b>米国債利回り（米財務省・研究参考）</b><p class="note">'+state+' ／ 米国基準日 '+esc(t.asOf||'未取得')+' ／ 比較日 '+esc(t.previousAsOf||'未取得')+'</p><p>2年 '+f(v['2y'])+'%（'+bp(c['2y'])+'） ／ 10年 '+f(v['10y'])+'%（'+bp(c['10y'])+'）</p><p>10年−2年 '+bp(t.spread10y2yBp)+'</p><p class="note">確認 '+esc(t.checkedAt||'未取得')+' ／ 最終成功 '+esc(t.lastSuccessAt||'未取得')+' '+esc(t.error||'')+'</p><p class="note">日次の公表値でリアルタイムではない。1 bp = 0.01ポイント。選定加点なし。<a href="https://home.treasury.gov/treasury-daily-interest-rate-xml-feed" target="_blank" rel="noopener noreferrer">公式データ</a></p></div>';
+}
 function renderRefreshHealth(){
  const selectionEl=$('selectionHealth');if(selectionEl)selectionEl.innerHTML=selectionDiagnosticsMarkup();
  const el=$('refreshHealth');if(!el)return;
@@ -1137,7 +1144,8 @@ function renderRefreshHealth(){
  const stageLabels={earningsListing:'決算一覧',earningsSecondary:'決算補助',sectorMetadata:'業種分類',credit:'信用残',short:'空売り',quotes:'株価'};
  const stageStates={retrieved:'取得済',partial:'一部取得・不足',failed:'処理失敗',license_required:'利用許諾待ち',completed_unverified:'処理終了・取得未確認'};
  const stageSummary=Object.entries(data.refreshStages||{}).map(([key,x])=>'<p class="note">'+esc(stageLabels[key]||key)+'：'+esc(stageStates[x.status]||'未確認')+' ／ 連続全失敗 '+esc(x.consecutiveFailures??0)+'回 ／ 最終全件成功 '+esc(x.lastSuccessAt||'未取得')+' '+esc(x.error||'')+'</p>').join('');
- el.innerHTML=rankSummary+auditMarkup+(late?'<p class="negative">直近の12時・18時予定以降に日次処理完了記録なし（45分の猶予経過）。遅延・未実行・失敗の区別はActionsで確認。</p>':'')+stageSummary+'<p class="note">日次処理確認 '+esc(data.dailyRefreshCheckedAt||'未記録')+' ／ 次回予定 '+next+' JST</p>'+(age===null||age>30?'<p class="negative">日次処理が未記録または30時間以上前。最新データとは限りません。</p>':'')+specs.map(([name,st,checked,asof,source,last,err,label])=>{
+ const exactSlots=['12:00','18:00'].map(slot=>{const run=data.scheduledRefreshHistory?.[slot];return '<p class="note">定期 '+slot+' JST：'+(run?esc(run.finishedAt)+'（実行完了・全項目成功とは限らない）':'該当cronの完了記録なし')+'</p>'}).join('');
+ el.innerHTML=rankSummary+treasuryReferenceMarkup()+exactSlots+auditMarkup+(late?'<p class="negative">直近の12時・18時予定以降に日次処理完了記録なし（45分の猶予経過）。遅延・未実行・失敗の区別はActionsで確認。</p>':'')+stageSummary+'<p class="note">日次処理確認 '+esc(data.dailyRefreshCheckedAt||'未記録')+' ／ 次回予定 '+next+' JST</p>'+(age===null||age>30?'<p class="negative">日次処理が未記録または30時間以上前。最新データとは限りません。</p>':'')+specs.map(([name,st,checked,asof,source,last,err,label])=>{
  const rows=arr.filter(x=>x[checked]);
  const ok=rows.filter(x=>['retrieved','no_new_disclosure'].includes(x[st])).length;
  const fail=rows.filter(x=>x[st]==='failed').length;
