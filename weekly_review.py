@@ -645,29 +645,71 @@ def earnings_in_week(stock, mon, fri):
     return any(isinstance(d, str) and mon <= d <= fri for d in dates)
 
 
-def confirmed_candidate(stock, asof, selection_day=None):
-    """Conservative server gate; unknown evidence cannot become a formal pick."""
-    if stock.get('dailyLiquidityVerified') is not True or stock.get('volumeDayAsOf') != asof:
-        return False
+def candidate_checks(stock, asof, selection_day=None):
+    """Return all blockers without changing existing decision thresholds."""
     cutoff = selection_day or datetime.now(JST).date().isoformat()
+    issues = []
+    def add(key, state):
+        issues.append({'key':key, 'state':state})
+    if stock.get('dailyLiquidityVerified') is not True or stock.get('volumeDayAsOf') != asof:
+        add('datedLiquidity','missing')
     if stock.get('earningsVerified') is not True or not asof <= (stock.get('verifiedOn') or '') <= cutoff:
-        return False
+        add('earningsVerification','missing')
     required = ('ma5','ma25','ma75','ma100','ma200','ma250','ma300',
                 'rsi','volumeRatio','volumeDay','creditBuy','creditSell','creditDelta')
-    if any(val(stock,k) is None for k in required):
-        return False
-    if stock.get('creditSource') and str(stock['creditSource']).startswith('https://www.jpx.co.jp/'):
-        # Prevent data published after the selection date from becoming selection evidence.
+    for k in required:
+        if val(stock,k) is None:
+            add(k,'missing')
+    if str(stock.get('creditSource') or '').startswith('https://www.jpx.co.jp/'):
         published = stock.get('creditPublishedOn') or ''
         if (stock.get('creditFetchStatus')!='retrieved' or not published or
-                published > (selection_day or datetime.now(JST).date().isoformat()) or
-                not stock.get('creditAsOf') or stock['creditAsOf'] > asof):
-            return False
-    if val(stock,'rsi') > 85 or val(stock,'creditBuy') < 0 or val(stock,'creditSell') < 0:
-        return False
-    # Only the observed profile levels are accepted here; no hypothetical 2R target.
+                published > cutoff or not stock.get('creditAsOf') or stock['creditAsOf'] > asof):
+            add('creditDates','missing')
+    rsi, buy, sell = (val(stock,k) for k in ('rsi','creditBuy','creditSell'))
+    if rsi is not None and rsi > 85:
+        add('rsiOverheat','excluded')
+    if (buy is not None and buy < 0) or (sell is not None and sell < 0):
+        add('creditInvalid','excluded')
     rr = research_risk(stock).get('estimatedRR')
-    return rr is not None and rr >= 2
+    if rr is None:
+        add('riskReward','missing')
+    elif rr < 2:
+        add('riskReward','excluded')
+    return issues
+
+
+def confirmed_candidate(stock, asof, selection_day=None):
+    """Conservative server gate; unknown evidence cannot become a formal pick."""
+    return not candidate_checks(stock, asof, selection_day)
+
+
+def selection_diagnostics(data, today=None):
+    """Current stored evidence, not a replacement for Sunday's locked selection."""
+    asof=data['asOf']
+    today=today or datetime.now(JST).date().isoformat()
+    mon,fri=trading_week_dates(asof)
+    relaxed=bool(data.get('gainFallbackEnabled'))
+    rows=[]
+    for s in data['candidates']:
+        issues=candidate_checks(s,asof,today)
+        if earnings_in_week(s,mon,fri):
+            issues.append({'key':'earningsInWeek','state':'excluded'})
+        g=val(s,'gainPct')
+        if g is None or not ((3<=g<=25) if relaxed else (5<=g<=12)):
+            issues.append({'key':'gainBand','state':'excluded' if g is not None else 'missing'})
+        for key,limit in (('volumeDay',10000),('close',250),('turnoverThousand',50000)):
+            v=val(s,key)
+            # Never use an undated weekly volume/turnover as a daily exclusion.
+            if key!='close' and s.get('volumeDayAsOf')!=asof:
+                continue
+            if v is None or v<limit:
+                issues.append({'key':key,'state':'missing' if v is None else 'excluded'})
+        state='excluded' if any(x['state']=='excluded' for x in issues) else 'missing' if issues else 'verified'
+        rows.append({'code':str(s['code']),'state':state,'issues':issues})
+    counts={k:sum(x['state']==k for x in rows) for k in ('verified','missing','excluded')}
+    return {'asOf':asof,'checkedOn':today,'tradeMonday':mon,'tradeFriday':fri,
+            'counts':counts,'rows':rows,'note':'週末見出しの審査前・現在の保存根拠のみ。事前固定を意味しない。'}
+
 
 
 def freeze(data, today=None, legacy=False, clock=None):
