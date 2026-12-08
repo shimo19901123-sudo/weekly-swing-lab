@@ -6,6 +6,8 @@ on:
     paths:
       - '.github/workflows/twice-daily-refresh.yml'
       - 'weekly_review.py'
+      - 'treasury_yields.py'
+      - 'update_data.py'
   workflow_dispatch:
 permissions:
   contents: write
@@ -31,7 +33,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: pip install -r requirements.txt
-      - run: python -m py_compile update_data.py weekly_review.py jpx_margin.py jpx_shorts.py test_refresh_safety.py
+      - run: python -m py_compile update_data.py weekly_review.py jpx_margin.py jpx_shorts.py treasury_yields.py test_refresh_safety.py
       - run: python -m unittest -v test_refresh_safety
       - run: python update_data.py --mode daily
       - name: Rebuild descriptive performance
