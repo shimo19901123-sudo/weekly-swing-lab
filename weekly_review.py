@@ -704,6 +704,7 @@ def selection_diagnostics(data, today=None):
                 continue
             if v is None or v<limit:
                 issues.append({'key':key,'state':'missing' if v is None else 'excluded'})
+        issues=list({(x['key'],x['state']):x for x in issues}.values())
         state='excluded' if any(x['state']=='excluded' for x in issues) else 'missing' if issues else 'verified'
         rows.append({'code':str(s['code']),'state':state,'issues':issues})
     counts={k:sum(x['state']==k for x in rows) for k in ('verified','missing','excluded')}
