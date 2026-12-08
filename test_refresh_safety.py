@@ -253,6 +253,33 @@ class RefreshSafety(unittest.TestCase):
         self.assertIn(('methodEvidence','keith','unavailable'),groups)
         self.assertNotIn(('methodEvidence','keith','observed'),groups)
 
+    def test_independent_performance_export_preserves_learning_and_locks(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root=Path(folder); (root/'reports').mkdir()
+            asof='2026-12-04'
+            lock=dict(asOf=asof,selectionMode='pretrade_locked',pickedCodes=['1234'],
+                      tradeMonday='2026-12-07',tradeFriday='2026-12-11')
+            report=dict(asOf=asof,selectionMode='pretrade_locked',complete=True,learningEligible=True,
+                        expectedCount=1,lockedCodes=['1234'],tradeMonday=lock['tradeMonday'],tradeFriday=lock['tradeFriday'],
+                        picks=[dict(code='1234',mondayOpen=100,fridayClose=110,grossProfit100=1000,
+                                    selectionCreditBuy=500,selectionCreditSell=100,researchRisk={'estimatedRR':2.5})])
+            review.write_json(root/'sunday_picks.json',{'weeks':[lock]})
+            review.write_json(root/'reports/index.json',{'reports':[{'asOf':asof,'reportPath':f'reports/{asof}.json'}]})
+            review.write_json(root/f'reports/{asof}.json',report)
+            review.write_json(root/'learning.json',{'weights':{'test':2}})
+            paths=[root/'learning.json',root/'sunday_picks.json',root/f'reports/{asof}.json']
+            before=[p.read_bytes() for p in paths]
+            result=review.export_performance(root)
+            self.assertEqual(result['performance']['grossProfit100Total'],1000)
+            self.assertEqual(result['includedWeeks'],[asof])
+            self.assertEqual([p.read_bytes() for p in paths],before)
+            saved=(root/'performance.json').read_bytes()
+            report['lockedCodes']=['9999']
+            review.write_json(root/f'reports/{asof}.json',report)
+            with self.assertRaises(ValueError):
+                review.export_performance(root)
+            self.assertEqual((root/'performance.json').read_bytes(),saved)
+
     def test_secondary_earnings_gate(self):
         self.assertTrue(review.earnings_in_week({'earningsSecondaryDates':['2026-12-09']},
             '2026-12-07', '2026-12-11'))
