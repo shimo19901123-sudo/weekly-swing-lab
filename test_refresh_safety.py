@@ -280,6 +280,28 @@ class RefreshSafety(unittest.TestCase):
                 review.export_performance(root)
             self.assertEqual((root/'performance.json').read_bytes(),saved)
 
+    def test_treasury_yields_dates_basis_points_and_retention(self):
+        from treasury_yields import refresh_treasury,parse_yields
+        from datetime import date,datetime
+        def xml(rows):
+            body=''.join(f'<m:properties><d:NEW_DATE>{d}T00:00:00</d:NEW_DATE><d:BC_2YEAR>{a}</d:BC_2YEAR><d:BC_10YEAR>{b}</d:BC_10YEAR></m:properties>' for d,a,b in rows)
+            return ('<feed xmlns:m="http://schemas.microsoft.com/ado/2007/08/dataservices/metadata" xmlns:d="http://schemas.microsoft.com/ado/2007/08/dataservices">'+body+'</feed>').encode()
+        dates=[('2026-12-07','3.50','4.20'),('2026-12-08','3.55','4.18'),('2026-12-09','9','9')]
+        now=datetime(2026,12,9,5,42,tzinfo=updater.JST)
+        data={}
+        result=refresh_treasury(data,now,lambda m:xml(dates if m=='202612' else []))
+        self.assertEqual(result['status'],'retrieved')
+        self.assertEqual(result['asOf'],'2026-12-08')
+        self.assertEqual(result['changeBp'],{'2y':5.0,'10y':-2.0})
+        self.assertEqual(result['spread10y2yBp'],63.0)
+        def fail(m):raise RuntimeError('fixture')
+        result=refresh_treasury(data,now,fail)
+        self.assertEqual(result['status'],'failed')
+        self.assertEqual(result['values'],{'2y':3.55,'10y':4.18})
+        self.assertEqual(result['asOf'],'2026-12-08')
+        with self.assertRaises(ValueError):
+            parse_yields(xml(dates+[('2026-12-08','3.56','4.18')]),date(2026,12,8))
+
     def test_secondary_earnings_gate(self):
         self.assertTrue(review.earnings_in_week({'earningsSecondaryDates':['2026-12-09']},
             '2026-12-07', '2026-12-11'))
