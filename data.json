@@ -2,7 +2,7 @@
   "asOf": "2026-12-04",
   "source": "traders.co.jp weekly ranking; Yahoo Finance charts where available",
   "sourceStatus": "automatic-partial",
-  "lastCheckedAt": "2026-12-08 10:54 JST",
+  "lastCheckedAt": "2026-12-09 00:07 JST",
   "candidates": [
     {
       "code": "3628",
@@ -1389,20 +1389,20 @@
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
       },
       "earningsSecondaryStatus": "missing",
-      "earningsSecondaryCheckedAt": "2026-12-08T10:54:25.581532+09:00",
+      "earningsSecondaryCheckedAt": "2026-12-09T00:07:45.674737+09:00",
       "earningsSecondarySource": "https://finance.yahoo.com/quote/281A.T/",
       "sectorMetadataStatus": "retrieved",
       "sectorMetadataCheckedAt": "2026-12-08T06:43:47.093671+09:00",
       "sectorMetadataSource": "https://finance.yahoo.com/quote/281A.T/",
       "yahooSector": "Technology",
       "yahooIndustry": "Software - Infrastructure",
-      "creditCheckedAt": "2026-12-08T10:54:25.949217+09:00",
+      "creditCheckedAt": "2026-12-09T00:07:46.260379+09:00",
       "creditFetchStatus": "license_required",
       "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "shortCheckedAt": "2026-12-08T10:54:25.949257+09:00",
+      "shortCheckedAt": "2026-12-09T00:07:46.260410+09:00",
       "shortFetchStatus": "license_required",
       "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "latestQuoteCheckedAt": "2026-12-08T10:54:25.949284+09:00",
+      "latestQuoteCheckedAt": "2026-12-09T00:07:46.260431+09:00",
       "latestQuote": 391.0,
       "latestQuoteAsOf": "2026-12-08",
       "latestQuoteVolume": 454000,
@@ -2618,20 +2618,20 @@
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
       },
       "earningsSecondaryStatus": "missing",
-      "earningsSecondaryCheckedAt": "2026-12-08T10:54:25.615475+09:00",
+      "earningsSecondaryCheckedAt": "2026-12-09T00:07:45.729125+09:00",
       "earningsSecondarySource": "https://finance.yahoo.com/quote/265A.T/",
       "sectorMetadataStatus": "retrieved",
       "sectorMetadataCheckedAt": "2026-12-08T06:43:47.214504+09:00",
       "sectorMetadataSource": "https://finance.yahoo.com/quote/265A.T/",
       "yahooSector": "Technology",
       "yahooIndustry": "Software - Infrastructure",
-      "creditCheckedAt": "2026-12-08T10:54:25.949217+09:00",
+      "creditCheckedAt": "2026-12-09T00:07:46.260379+09:00",
       "creditFetchStatus": "license_required",
       "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "shortCheckedAt": "2026-12-08T10:54:25.949257+09:00",
+      "shortCheckedAt": "2026-12-09T00:07:46.260410+09:00",
       "shortFetchStatus": "license_required",
       "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "latestQuoteCheckedAt": "2026-12-08T10:54:25.949284+09:00",
+      "latestQuoteCheckedAt": "2026-12-09T00:07:46.260431+09:00",
       "latestQuote": 576.0,
       "latestQuoteAsOf": "2026-12-08",
       "latestQuoteVolume": 36400,
@@ -3855,20 +3855,20 @@
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
       },
       "earningsSecondaryStatus": "missing",
-      "earningsSecondaryCheckedAt": "2026-12-08T10:54:25.654833+09:00",
+      "earningsSecondaryCheckedAt": "2026-12-09T00:07:45.782744+09:00",
       "earningsSecondarySource": "https://finance.yahoo.com/quote/4371.T/",
       "sectorMetadataStatus": "retrieved",
       "sectorMetadataCheckedAt": "2026-12-08T06:43:47.339301+09:00",
       "sectorMetadataSource": "https://finance.yahoo.com/quote/4371.T/",
       "yahooSector": "Technology",
       "yahooIndustry": "Information Technology Services",
-      "creditCheckedAt": "2026-12-08T10:54:25.949217+09:00",
+      "creditCheckedAt": "2026-12-09T00:07:46.260379+09:00",
       "creditFetchStatus": "license_required",
       "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "shortCheckedAt": "2026-12-08T10:54:25.949257+09:00",
+      "shortCheckedAt": "2026-12-09T00:07:46.260410+09:00",
       "shortFetchStatus": "license_required",
       "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "latestQuoteCheckedAt": "2026-12-08T10:54:25.949284+09:00",
+      "latestQuoteCheckedAt": "2026-12-09T00:07:46.260431+09:00",
       "latestQuote": 1596.0,
       "latestQuoteAsOf": "2026-12-08",
       "latestQuoteVolume": 21200,
@@ -5093,20 +5093,20 @@
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
       },
       "earningsSecondaryStatus": "missing",
-      "earningsSecondaryCheckedAt": "2026-12-08T10:54:25.698645+09:00",
+      "earningsSecondaryCheckedAt": "2026-12-09T00:07:45.833097+09:00",
       "earningsSecondarySource": "https://finance.yahoo.com/quote/5250.T/",
       "sectorMetadataStatus": "retrieved",
       "sectorMetadataCheckedAt": "2026-12-08T06:43:47.487880+09:00",
       "sectorMetadataSource": "https://finance.yahoo.com/quote/5250.T/",
       "yahooSector": "Technology",
       "yahooIndustry": "Software - Infrastructure",
-      "creditCheckedAt": "2026-12-08T10:54:25.949217+09:00",
+      "creditCheckedAt": "2026-12-09T00:07:46.260379+09:00",
       "creditFetchStatus": "license_required",
       "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "shortCheckedAt": "2026-12-08T10:54:25.949257+09:00",
+      "shortCheckedAt": "2026-12-09T00:07:46.260410+09:00",
       "shortFetchStatus": "license_required",
       "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "latestQuoteCheckedAt": "2026-12-08T10:54:25.949284+09:00",
+      "latestQuoteCheckedAt": "2026-12-09T00:07:46.260431+09:00",
       "latestQuote": 1015.0,
       "latestQuoteAsOf": "2026-12-08",
       "latestQuoteVolume": 12000,
@@ -6330,24 +6330,24 @@
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
       },
       "earningsSecondaryStatus": "retrieved",
-      "earningsSecondaryCheckedAt": "2026-12-08T10:54:25.734191+09:00",
+      "earningsSecondaryCheckedAt": "2026-12-09T00:07:45.891846+09:00",
       "earningsSecondarySource": "https://finance.yahoo.com/quote/6507.T/",
       "earningsSecondaryDates": [
         "2027-02-05"
       ],
-      "earningsSecondaryAsOf": "2026-12-08T10:54:25.769009+09:00",
+      "earningsSecondaryAsOf": "2026-12-09T00:07:45.942600+09:00",
       "sectorMetadataStatus": "retrieved",
       "sectorMetadataCheckedAt": "2026-12-08T06:43:47.608813+09:00",
       "sectorMetadataSource": "https://finance.yahoo.com/quote/6507.T/",
       "yahooSector": "Industrials",
       "yahooIndustry": "Specialty Industrial Machinery",
-      "creditCheckedAt": "2026-12-08T10:54:25.949217+09:00",
+      "creditCheckedAt": "2026-12-09T00:07:46.260379+09:00",
       "creditFetchStatus": "license_required",
       "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "shortCheckedAt": "2026-12-08T10:54:25.949257+09:00",
+      "shortCheckedAt": "2026-12-09T00:07:46.260410+09:00",
       "shortFetchStatus": "license_required",
       "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "latestQuoteCheckedAt": "2026-12-08T10:54:25.949284+09:00",
+      "latestQuoteCheckedAt": "2026-12-09T00:07:46.260431+09:00",
       "latestQuote": 9780.0,
       "latestQuoteAsOf": "2026-12-08",
       "latestQuoteVolume": 79900,
@@ -7580,20 +7580,20 @@
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
       },
       "earningsSecondaryStatus": "missing",
-      "earningsSecondaryCheckedAt": "2026-12-08T10:54:25.769017+09:00",
+      "earningsSecondaryCheckedAt": "2026-12-09T00:07:45.942605+09:00",
       "earningsSecondarySource": "https://finance.yahoo.com/quote/3905.T/",
       "sectorMetadataStatus": "retrieved",
       "sectorMetadataCheckedAt": "2026-12-08T06:43:47.726082+09:00",
       "sectorMetadataSource": "https://finance.yahoo.com/quote/3905.T/",
       "yahooSector": "Technology",
       "yahooIndustry": "Software - Application",
-      "creditCheckedAt": "2026-12-08T10:54:25.949217+09:00",
+      "creditCheckedAt": "2026-12-09T00:07:46.260379+09:00",
       "creditFetchStatus": "license_required",
       "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "shortCheckedAt": "2026-12-08T10:54:25.949257+09:00",
+      "shortCheckedAt": "2026-12-09T00:07:46.260410+09:00",
       "shortFetchStatus": "license_required",
       "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "latestQuoteCheckedAt": "2026-12-08T10:54:25.949284+09:00",
+      "latestQuoteCheckedAt": "2026-12-09T00:07:46.260431+09:00",
       "latestQuote": 821.0,
       "latestQuoteAsOf": "2026-12-08",
       "latestQuoteVolume": 1076500,
@@ -7866,6 +7866,408 @@
             "name": "首吊り線",
             "category": "高値圏警戒",
             "evidence": "20日レンジ高値付近の長い下ヒゲ。高値圏で売り圧力を警戒"
+          }
+        ],
+        "patternCoverageVersion": 1,
+        "patternCoverage": [
+          {
+            "name": "下影陰線",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上影陰線",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陽のトンカチ",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陽のコマ",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陽のはらみ線",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陰のはらみ線",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陽の抱き線",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陰の抱き線",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "毛抜き底",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "毛抜き天井",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "赤三兵",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "黒三兵（三羽ガラス）",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "三手大黒線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "強気の捨て子線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "弱気の捨て子線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "明けの明星",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "宵の明星",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上昇二ツ星",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下落二ツ星",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "切り込み線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "差し込み線（下落局面）",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "入り首線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "アテ首線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "差し込み線（上昇局面）",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "カブセの上抜け",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "ツタイの打ち返し",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上放れの並び赤",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下放れの並び赤",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "小幅上放れ黒線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下放れ二本黒",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上放れタスキ",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下放れタスキ",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "三空踏み上げ",
+            "minimumBars": 4,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "三空叩き込み",
+            "minimumBars": 4,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上昇三ツ星",
+            "minimumBars": 4,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下落三ツ星",
+            "minimumBars": 4,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "押さえ込み線",
+            "minimumBars": 5,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上げ三法",
+            "minimumBars": 5,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下げ三方（下げ三法）",
+            "minimumBars": 5,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "勢力線",
+            "minimumBars": 6,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "放れ五手黒一本底",
+            "minimumBars": 7,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "やぐら底",
+            "minimumBars": 7,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "化け線（下落相場）",
+            "minimumBars": 8,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "化け線（上昇相場）",
+            "minimumBars": 8,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上値遊び",
+            "minimumBars": 9,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下値遊び",
+            "minimumBars": 9,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "鍋底",
+            "minimumBars": 12,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "団子天井",
+            "minimumBars": 12,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "三尊天井",
+            "minimumBars": 18,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "逆三尊",
+            "minimumBars": 18,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "三山（トリプルトップ）",
+            "minimumBars": 18,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "三川（トリプルボトム）",
+            "minimumBars": 18,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "たくり線",
+            "minimumBars": 20,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "首吊り線",
+            "minimumBars": 20,
+            "state": "matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "波高い線",
+            "minimumBars": 20,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陽線五本（下位）",
+            "minimumBars": 20,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陰線五本（上位）",
+            "minimumBars": 20,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
           }
         ],
         "candidatePatternCount": 57,
@@ -8412,23 +8814,25 @@
           }
         ],
         "chartEvidenceVersion": "v7.7",
-        "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
+        "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない",
+        "analysisBasis": "saved-reference-day-bars",
+        "analysisCheckedAt": "2026-12-09T00:07:50.006874+09:00"
       },
       "earningsSecondaryStatus": "missing",
-      "earningsSecondaryCheckedAt": "2026-12-08T10:54:25.803076+09:00",
+      "earningsSecondaryCheckedAt": "2026-12-09T00:07:46.000565+09:00",
       "earningsSecondarySource": "https://finance.yahoo.com/quote/196A.T/",
       "sectorMetadataStatus": "retrieved",
       "sectorMetadataCheckedAt": "2026-12-08T06:43:47.837768+09:00",
       "sectorMetadataSource": "https://finance.yahoo.com/quote/196A.T/",
       "yahooSector": "Financial Services",
       "yahooIndustry": "Mortgage Finance",
-      "creditCheckedAt": "2026-12-08T10:54:25.949217+09:00",
+      "creditCheckedAt": "2026-12-09T00:07:46.260379+09:00",
       "creditFetchStatus": "license_required",
       "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "shortCheckedAt": "2026-12-08T10:54:25.949257+09:00",
+      "shortCheckedAt": "2026-12-09T00:07:46.260410+09:00",
       "shortFetchStatus": "license_required",
       "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "latestQuoteCheckedAt": "2026-12-08T10:54:25.949284+09:00",
+      "latestQuoteCheckedAt": "2026-12-09T00:07:46.260431+09:00",
       "latestQuote": 287.0,
       "latestQuoteAsOf": "2026-12-08",
       "latestQuoteVolume": 7000,
@@ -9644,20 +10048,20 @@
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
       },
       "earningsSecondaryStatus": "missing",
-      "earningsSecondaryCheckedAt": "2026-12-08T10:54:25.837231+09:00",
+      "earningsSecondaryCheckedAt": "2026-12-09T00:07:46.052558+09:00",
       "earningsSecondarySource": "https://finance.yahoo.com/quote/338A.T/",
       "sectorMetadataStatus": "retrieved",
       "sectorMetadataCheckedAt": "2026-12-08T06:43:47.963699+09:00",
       "sectorMetadataSource": "https://finance.yahoo.com/quote/338A.T/",
       "yahooSector": "Technology",
       "yahooIndustry": "Software - Infrastructure",
-      "creditCheckedAt": "2026-12-08T10:54:25.949217+09:00",
+      "creditCheckedAt": "2026-12-09T00:07:46.260379+09:00",
       "creditFetchStatus": "license_required",
       "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "shortCheckedAt": "2026-12-08T10:54:25.949257+09:00",
+      "shortCheckedAt": "2026-12-09T00:07:46.260410+09:00",
       "shortFetchStatus": "license_required",
       "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "latestQuoteCheckedAt": "2026-12-08T10:54:25.949284+09:00",
+      "latestQuoteCheckedAt": "2026-12-09T00:07:46.260431+09:00",
       "latestQuote": 4050.0,
       "latestQuoteAsOf": "2026-12-08",
       "latestQuoteVolume": 255600,
@@ -10882,20 +11286,20 @@
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
       },
       "earningsSecondaryStatus": "missing",
-      "earningsSecondaryCheckedAt": "2026-12-08T10:54:25.870190+09:00",
+      "earningsSecondaryCheckedAt": "2026-12-09T00:07:46.103544+09:00",
       "earningsSecondarySource": "https://finance.yahoo.com/quote/6597.T/",
       "sectorMetadataStatus": "retrieved",
       "sectorMetadataCheckedAt": "2026-12-08T06:43:48.081076+09:00",
       "sectorMetadataSource": "https://finance.yahoo.com/quote/6597.T/",
       "yahooSector": "Technology",
       "yahooIndustry": "Computer Hardware",
-      "creditCheckedAt": "2026-12-08T10:54:25.949217+09:00",
+      "creditCheckedAt": "2026-12-09T00:07:46.260379+09:00",
       "creditFetchStatus": "license_required",
       "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "shortCheckedAt": "2026-12-08T10:54:25.949257+09:00",
+      "shortCheckedAt": "2026-12-09T00:07:46.260410+09:00",
       "shortFetchStatus": "license_required",
       "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "latestQuoteCheckedAt": "2026-12-08T10:54:25.949284+09:00",
+      "latestQuoteCheckedAt": "2026-12-09T00:07:46.260431+09:00",
       "latestQuote": 2567.0,
       "latestQuoteAsOf": "2026-12-08",
       "latestQuoteVolume": 148000,
@@ -12125,20 +12529,20 @@
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
       },
       "earningsSecondaryStatus": "missing",
-      "earningsSecondaryCheckedAt": "2026-12-08T10:54:25.904280+09:00",
+      "earningsSecondaryCheckedAt": "2026-12-09T00:07:46.179892+09:00",
       "earningsSecondarySource": "https://finance.yahoo.com/quote/7717.T/",
       "sectorMetadataStatus": "retrieved",
       "sectorMetadataCheckedAt": "2026-12-08T06:43:48.197135+09:00",
       "sectorMetadataSource": "https://finance.yahoo.com/quote/7717.T/",
       "yahooSector": "Industrials",
       "yahooIndustry": "Specialty Industrial Machinery",
-      "creditCheckedAt": "2026-12-08T10:54:25.949217+09:00",
+      "creditCheckedAt": "2026-12-09T00:07:46.260379+09:00",
       "creditFetchStatus": "license_required",
       "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "shortCheckedAt": "2026-12-08T10:54:25.949257+09:00",
+      "shortCheckedAt": "2026-12-09T00:07:46.260410+09:00",
       "shortFetchStatus": "license_required",
       "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "latestQuoteCheckedAt": "2026-12-08T10:54:25.949284+09:00",
+      "latestQuoteCheckedAt": "2026-12-09T00:07:46.260431+09:00",
       "latestQuote": 5260.0,
       "latestQuoteAsOf": "2026-12-08",
       "latestQuoteVolume": 197900,
@@ -12432,6 +12836,408 @@
             "name": "小幅上放れ黒線",
             "category": "高値圏警戒",
             "evidence": "上放れ後に小幅陰線を挟み、窓を維持。高値追いは警戒"
+          }
+        ],
+        "patternCoverageVersion": 1,
+        "patternCoverage": [
+          {
+            "name": "下影陰線",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上影陰線",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陽のトンカチ",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陽のコマ",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陽のはらみ線",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陰のはらみ線",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陽の抱き線",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陰の抱き線",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "毛抜き底",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "毛抜き天井",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "赤三兵",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "黒三兵（三羽ガラス）",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "三手大黒線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "強気の捨て子線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "弱気の捨て子線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "明けの明星",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "宵の明星",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上昇二ツ星",
+            "minimumBars": 3,
+            "state": "matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下落二ツ星",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "切り込み線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "差し込み線（下落局面）",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "入り首線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "アテ首線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "差し込み線（上昇局面）",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "カブセの上抜け",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "ツタイの打ち返し",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上放れの並び赤",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下放れの並び赤",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "小幅上放れ黒線",
+            "minimumBars": 3,
+            "state": "matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下放れ二本黒",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上放れタスキ",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下放れタスキ",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "三空踏み上げ",
+            "minimumBars": 4,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "三空叩き込み",
+            "minimumBars": 4,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上昇三ツ星",
+            "minimumBars": 4,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下落三ツ星",
+            "minimumBars": 4,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "押さえ込み線",
+            "minimumBars": 5,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上げ三法",
+            "minimumBars": 5,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下げ三方（下げ三法）",
+            "minimumBars": 5,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "勢力線",
+            "minimumBars": 6,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "放れ五手黒一本底",
+            "minimumBars": 7,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "やぐら底",
+            "minimumBars": 7,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "化け線（下落相場）",
+            "minimumBars": 8,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "化け線（上昇相場）",
+            "minimumBars": 8,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上値遊び",
+            "minimumBars": 9,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下値遊び",
+            "minimumBars": 9,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "鍋底",
+            "minimumBars": 12,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "団子天井",
+            "minimumBars": 12,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "三尊天井",
+            "minimumBars": 18,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "逆三尊",
+            "minimumBars": 18,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "三山（トリプルトップ）",
+            "minimumBars": 18,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "三川（トリプルボトム）",
+            "minimumBars": 18,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "たくり線",
+            "minimumBars": 20,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "首吊り線",
+            "minimumBars": 20,
+            "state": "matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "波高い線",
+            "minimumBars": 20,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陽線五本（下位）",
+            "minimumBars": 20,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陰線五本（上位）",
+            "minimumBars": 20,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
           }
         ],
         "candidatePatternCount": 57,
@@ -12978,23 +13784,25 @@
           }
         ],
         "chartEvidenceVersion": "v7.7",
-        "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
+        "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない",
+        "analysisBasis": "saved-reference-day-bars",
+        "analysisCheckedAt": "2026-12-09T00:07:50.007291+09:00"
       },
       "earningsSecondaryStatus": "missing",
-      "earningsSecondaryCheckedAt": "2026-12-08T10:54:25.074024+09:00",
+      "earningsSecondaryCheckedAt": "2026-12-09T00:07:44.857338+09:00",
       "earningsSecondarySource": "https://finance.yahoo.com/quote/4124.T/",
       "sectorMetadataStatus": "retrieved",
       "sectorMetadataCheckedAt": "2026-12-08T06:43:45.472715+09:00",
       "sectorMetadataSource": "https://finance.yahoo.com/quote/4124.T/",
       "yahooSector": "Basic Materials",
       "yahooIndustry": "Chemicals",
-      "creditCheckedAt": "2026-12-08T10:54:25.949217+09:00",
+      "creditCheckedAt": "2026-12-09T00:07:46.260379+09:00",
       "creditFetchStatus": "license_required",
       "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "shortCheckedAt": "2026-12-08T10:54:25.949257+09:00",
+      "shortCheckedAt": "2026-12-09T00:07:46.260410+09:00",
       "shortFetchStatus": "license_required",
       "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "latestQuoteCheckedAt": "2026-12-08T10:54:25.949284+09:00",
+      "latestQuoteCheckedAt": "2026-12-09T00:07:46.260431+09:00",
       "latestQuote": 3810.0,
       "latestQuoteAsOf": "2026-12-08",
       "latestQuoteVolume": 700,
@@ -14220,20 +15028,20 @@
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
       },
       "earningsSecondaryStatus": "missing",
-      "earningsSecondaryCheckedAt": "2026-12-08T10:54:25.111881+09:00",
+      "earningsSecondaryCheckedAt": "2026-12-09T00:07:44.923243+09:00",
       "earningsSecondarySource": "https://finance.yahoo.com/quote/3475.T/",
       "sectorMetadataStatus": "retrieved",
       "sectorMetadataCheckedAt": "2026-12-08T06:43:45.588540+09:00",
       "sectorMetadataSource": "https://finance.yahoo.com/quote/3475.T/",
       "yahooSector": "Real Estate",
       "yahooIndustry": "Real Estate - Diversified",
-      "creditCheckedAt": "2026-12-08T10:54:25.949217+09:00",
+      "creditCheckedAt": "2026-12-09T00:07:46.260379+09:00",
       "creditFetchStatus": "license_required",
       "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "shortCheckedAt": "2026-12-08T10:54:25.949257+09:00",
+      "shortCheckedAt": "2026-12-09T00:07:46.260410+09:00",
       "shortFetchStatus": "license_required",
       "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "latestQuoteCheckedAt": "2026-12-08T10:54:25.949284+09:00",
+      "latestQuoteCheckedAt": "2026-12-09T00:07:46.260431+09:00",
       "latestQuote": 1082.0,
       "latestQuoteAsOf": "2026-12-08",
       "latestQuoteVolume": 78700,
@@ -15457,24 +16265,24 @@
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
       },
       "earningsSecondaryStatus": "retrieved",
-      "earningsSecondaryCheckedAt": "2026-12-08T10:54:25.147120+09:00",
+      "earningsSecondaryCheckedAt": "2026-12-09T00:07:44.992365+09:00",
       "earningsSecondarySource": "https://finance.yahoo.com/quote/3132.T/",
       "earningsSecondaryDates": [
         "2027-02-01"
       ],
-      "earningsSecondaryAsOf": "2026-12-08T10:54:25.191806+09:00",
+      "earningsSecondaryAsOf": "2026-12-09T00:07:45.051437+09:00",
       "sectorMetadataStatus": "retrieved",
       "sectorMetadataCheckedAt": "2026-12-08T06:43:45.711225+09:00",
       "sectorMetadataSource": "https://finance.yahoo.com/quote/3132.T/",
       "yahooSector": "Technology",
       "yahooIndustry": "Electronics & Computer Distribution",
-      "creditCheckedAt": "2026-12-08T10:54:25.949217+09:00",
+      "creditCheckedAt": "2026-12-09T00:07:46.260379+09:00",
       "creditFetchStatus": "license_required",
       "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "shortCheckedAt": "2026-12-08T10:54:25.949257+09:00",
+      "shortCheckedAt": "2026-12-09T00:07:46.260410+09:00",
       "shortFetchStatus": "license_required",
       "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "latestQuoteCheckedAt": "2026-12-08T10:54:25.949284+09:00",
+      "latestQuoteCheckedAt": "2026-12-09T00:07:46.260431+09:00",
       "latestQuote": 3334.0,
       "latestQuoteAsOf": "2026-12-08",
       "latestQuoteVolume": 447500,
@@ -16698,24 +17506,24 @@
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
       },
       "earningsSecondaryStatus": "retrieved",
-      "earningsSecondaryCheckedAt": "2026-12-08T10:54:25.191814+09:00",
+      "earningsSecondaryCheckedAt": "2026-12-09T00:07:45.051442+09:00",
       "earningsSecondarySource": "https://finance.yahoo.com/quote/4062.T/",
       "earningsSecondaryDates": [
         "2027-02-03"
       ],
-      "earningsSecondaryAsOf": "2026-12-08T10:54:25.226286+09:00",
+      "earningsSecondaryAsOf": "2026-12-09T00:07:45.129254+09:00",
       "sectorMetadataStatus": "retrieved",
       "sectorMetadataCheckedAt": "2026-12-08T06:43:45.833968+09:00",
       "sectorMetadataSource": "https://finance.yahoo.com/quote/4062.T/",
       "yahooSector": "Technology",
       "yahooIndustry": "Electronic Components",
-      "creditCheckedAt": "2026-12-08T10:54:25.949217+09:00",
+      "creditCheckedAt": "2026-12-09T00:07:46.260379+09:00",
       "creditFetchStatus": "license_required",
       "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "shortCheckedAt": "2026-12-08T10:54:25.949257+09:00",
+      "shortCheckedAt": "2026-12-09T00:07:46.260410+09:00",
       "shortFetchStatus": "license_required",
       "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "latestQuoteCheckedAt": "2026-12-08T10:54:25.949284+09:00",
+      "latestQuoteCheckedAt": "2026-12-09T00:07:46.260431+09:00",
       "latestQuote": 5678.0,
       "latestQuoteAsOf": "2026-12-08",
       "latestQuoteVolume": 12566400,
@@ -17931,20 +18739,20 @@
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
       },
       "earningsSecondaryStatus": "missing",
-      "earningsSecondaryCheckedAt": "2026-12-08T10:54:25.226293+09:00",
+      "earningsSecondaryCheckedAt": "2026-12-09T00:07:45.129259+09:00",
       "earningsSecondarySource": "https://finance.yahoo.com/quote/4493.T/",
       "sectorMetadataStatus": "retrieved",
       "sectorMetadataCheckedAt": "2026-12-08T06:43:45.953227+09:00",
       "sectorMetadataSource": "https://finance.yahoo.com/quote/4493.T/",
       "yahooSector": "Technology",
       "yahooIndustry": "Software - Infrastructure",
-      "creditCheckedAt": "2026-12-08T10:54:25.949217+09:00",
+      "creditCheckedAt": "2026-12-09T00:07:46.260379+09:00",
       "creditFetchStatus": "license_required",
       "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "shortCheckedAt": "2026-12-08T10:54:25.949257+09:00",
+      "shortCheckedAt": "2026-12-09T00:07:46.260410+09:00",
       "shortFetchStatus": "license_required",
       "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "latestQuoteCheckedAt": "2026-12-08T10:54:25.949284+09:00",
+      "latestQuoteCheckedAt": "2026-12-09T00:07:46.260431+09:00",
       "latestQuote": 1999.0,
       "latestQuoteAsOf": "2026-12-08",
       "latestQuoteVolume": 345200,
@@ -18217,6 +19025,408 @@
             "name": "陽のトンカチ",
             "category": "警戒",
             "evidence": "陽線で上ヒゲが長い。高値圏では上値の重さを点検"
+          }
+        ],
+        "patternCoverageVersion": 1,
+        "patternCoverage": [
+          {
+            "name": "下影陰線",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上影陰線",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陽のトンカチ",
+            "minimumBars": 2,
+            "state": "matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陽のコマ",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陽のはらみ線",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陰のはらみ線",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陽の抱き線",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陰の抱き線",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "毛抜き底",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "毛抜き天井",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "赤三兵",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "黒三兵（三羽ガラス）",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "三手大黒線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "強気の捨て子線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "弱気の捨て子線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "明けの明星",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "宵の明星",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上昇二ツ星",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下落二ツ星",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "切り込み線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "差し込み線（下落局面）",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "入り首線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "アテ首線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "差し込み線（上昇局面）",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "カブセの上抜け",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "ツタイの打ち返し",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上放れの並び赤",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下放れの並び赤",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "小幅上放れ黒線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下放れ二本黒",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上放れタスキ",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下放れタスキ",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "三空踏み上げ",
+            "minimumBars": 4,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "三空叩き込み",
+            "minimumBars": 4,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上昇三ツ星",
+            "minimumBars": 4,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下落三ツ星",
+            "minimumBars": 4,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "押さえ込み線",
+            "minimumBars": 5,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上げ三法",
+            "minimumBars": 5,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下げ三方（下げ三法）",
+            "minimumBars": 5,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "勢力線",
+            "minimumBars": 6,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "放れ五手黒一本底",
+            "minimumBars": 7,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "やぐら底",
+            "minimumBars": 7,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "化け線（下落相場）",
+            "minimumBars": 8,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "化け線（上昇相場）",
+            "minimumBars": 8,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上値遊び",
+            "minimumBars": 9,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下値遊び",
+            "minimumBars": 9,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "鍋底",
+            "minimumBars": 12,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "団子天井",
+            "minimumBars": 12,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "三尊天井",
+            "minimumBars": 18,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "逆三尊",
+            "minimumBars": 18,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "三山（トリプルトップ）",
+            "minimumBars": 18,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "三川（トリプルボトム）",
+            "minimumBars": 18,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "たくり線",
+            "minimumBars": 20,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "首吊り線",
+            "minimumBars": 20,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "波高い線",
+            "minimumBars": 20,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陽線五本（下位）",
+            "minimumBars": 20,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陰線五本（上位）",
+            "minimumBars": 20,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
           }
         ],
         "candidatePatternCount": 57,
@@ -18763,23 +19973,25 @@
           }
         ],
         "chartEvidenceVersion": "v7.7",
-        "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
+        "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない",
+        "analysisBasis": "saved-reference-day-bars",
+        "analysisCheckedAt": "2026-12-09T00:07:50.007698+09:00"
       },
       "earningsSecondaryStatus": "missing",
-      "earningsSecondaryCheckedAt": "2026-12-08T10:54:25.262876+09:00",
+      "earningsSecondaryCheckedAt": "2026-12-09T00:07:45.182905+09:00",
       "earningsSecondarySource": "https://finance.yahoo.com/quote/5256.T/",
       "sectorMetadataStatus": "retrieved",
       "sectorMetadataCheckedAt": "2026-12-08T06:43:46.096423+09:00",
       "sectorMetadataSource": "https://finance.yahoo.com/quote/5256.T/",
       "yahooSector": "Technology",
       "yahooIndustry": "Software - Application",
-      "creditCheckedAt": "2026-12-08T10:54:25.949217+09:00",
+      "creditCheckedAt": "2026-12-09T00:07:46.260379+09:00",
       "creditFetchStatus": "license_required",
       "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "shortCheckedAt": "2026-12-08T10:54:25.949257+09:00",
+      "shortCheckedAt": "2026-12-09T00:07:46.260410+09:00",
       "shortFetchStatus": "license_required",
       "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "latestQuoteCheckedAt": "2026-12-08T10:54:25.949284+09:00",
+      "latestQuoteCheckedAt": "2026-12-09T00:07:46.260431+09:00",
       "latestQuote": 2633.0,
       "latestQuoteAsOf": "2026-12-08",
       "latestQuoteVolume": 2000,
@@ -19986,20 +21198,20 @@
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
       },
       "earningsSecondaryStatus": "missing",
-      "earningsSecondaryCheckedAt": "2026-12-08T10:54:25.297212+09:00",
+      "earningsSecondaryCheckedAt": "2026-12-09T00:07:45.261238+09:00",
       "earningsSecondarySource": "https://finance.yahoo.com/quote/4258.T/",
       "sectorMetadataStatus": "retrieved",
       "sectorMetadataCheckedAt": "2026-12-08T06:43:46.213251+09:00",
       "sectorMetadataSource": "https://finance.yahoo.com/quote/4258.T/",
       "yahooSector": "Technology",
       "yahooIndustry": "Information Technology Services",
-      "creditCheckedAt": "2026-12-08T10:54:25.949217+09:00",
+      "creditCheckedAt": "2026-12-09T00:07:46.260379+09:00",
       "creditFetchStatus": "license_required",
       "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "shortCheckedAt": "2026-12-08T10:54:25.949257+09:00",
+      "shortCheckedAt": "2026-12-09T00:07:46.260410+09:00",
       "shortFetchStatus": "license_required",
       "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "latestQuoteCheckedAt": "2026-12-08T10:54:25.949284+09:00",
+      "latestQuoteCheckedAt": "2026-12-09T00:07:46.260431+09:00",
       "latestQuote": 7540.0,
       "latestQuoteAsOf": "2026-12-08",
       "latestQuoteVolume": 120000,
@@ -20268,6 +21480,408 @@
         "asOf": "2026-12-04",
         "source": "Yahoo Finance via yfinance（日足・非公式）",
         "patterns": [],
+        "patternCoverageVersion": 1,
+        "patternCoverage": [
+          {
+            "name": "下影陰線",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上影陰線",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陽のトンカチ",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陽のコマ",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陽のはらみ線",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陰のはらみ線",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陽の抱き線",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陰の抱き線",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "毛抜き底",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "毛抜き天井",
+            "minimumBars": 2,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "赤三兵",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "黒三兵（三羽ガラス）",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "三手大黒線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "強気の捨て子線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "弱気の捨て子線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "明けの明星",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "宵の明星",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上昇二ツ星",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下落二ツ星",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "切り込み線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "差し込み線（下落局面）",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "入り首線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "アテ首線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "差し込み線（上昇局面）",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "カブセの上抜け",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "ツタイの打ち返し",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上放れの並び赤",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下放れの並び赤",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "小幅上放れ黒線",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下放れ二本黒",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上放れタスキ",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下放れタスキ",
+            "minimumBars": 3,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "三空踏み上げ",
+            "minimumBars": 4,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "三空叩き込み",
+            "minimumBars": 4,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上昇三ツ星",
+            "minimumBars": 4,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下落三ツ星",
+            "minimumBars": 4,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "押さえ込み線",
+            "minimumBars": 5,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上げ三法",
+            "minimumBars": 5,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下げ三方（下げ三法）",
+            "minimumBars": 5,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "勢力線",
+            "minimumBars": 6,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "放れ五手黒一本底",
+            "minimumBars": 7,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "やぐら底",
+            "minimumBars": 7,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "化け線（下落相場）",
+            "minimumBars": 8,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "化け線（上昇相場）",
+            "minimumBars": 8,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "上値遊び",
+            "minimumBars": 9,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "下値遊び",
+            "minimumBars": 9,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "鍋底",
+            "minimumBars": 12,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "団子天井",
+            "minimumBars": 12,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "三尊天井",
+            "minimumBars": 18,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "逆三尊",
+            "minimumBars": 18,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "三山（トリプルトップ）",
+            "minimumBars": 18,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "三川（トリプルボトム）",
+            "minimumBars": 18,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "たくり線",
+            "minimumBars": 20,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "首吊り線",
+            "minimumBars": 20,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "波高い線",
+            "minimumBars": 20,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陽線五本（下位）",
+            "minimumBars": 20,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          },
+          {
+            "name": "陰線五本（上位）",
+            "minimumBars": 20,
+            "state": "not_matched",
+            "definition": "provisional",
+            "validation": "not_fully_validated"
+          }
+        ],
         "candidatePatternCount": 57,
         "context": "20日レンジ高値付近",
         "volumeRatio20": 1.01,
@@ -20812,23 +22426,25 @@
           }
         ],
         "chartEvidenceVersion": "v7.7",
-        "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
+        "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない",
+        "analysisBasis": "saved-reference-day-bars",
+        "analysisCheckedAt": "2026-12-09T00:07:50.008124+09:00"
       },
       "earningsSecondaryStatus": "missing",
-      "earningsSecondaryCheckedAt": "2026-12-08T10:54:25.345162+09:00",
+      "earningsSecondaryCheckedAt": "2026-12-09T00:07:45.320009+09:00",
       "earningsSecondarySource": "https://finance.yahoo.com/quote/155A.T/",
       "sectorMetadataStatus": "retrieved",
       "sectorMetadataCheckedAt": "2026-12-08T06:43:46.329551+09:00",
       "sectorMetadataSource": "https://finance.yahoo.com/quote/155A.T/",
       "yahooSector": "Technology",
       "yahooIndustry": "Information Technology Services",
-      "creditCheckedAt": "2026-12-08T10:54:25.949217+09:00",
+      "creditCheckedAt": "2026-12-09T00:07:46.260379+09:00",
       "creditFetchStatus": "license_required",
       "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "shortCheckedAt": "2026-12-08T10:54:25.949257+09:00",
+      "shortCheckedAt": "2026-12-09T00:07:46.260410+09:00",
       "shortFetchStatus": "license_required",
       "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "latestQuoteCheckedAt": "2026-12-08T10:54:25.949284+09:00",
+      "latestQuoteCheckedAt": "2026-12-09T00:07:46.260431+09:00",
       "latestQuote": 574.0,
       "latestQuoteAsOf": "2026-12-08",
       "latestQuoteVolume": 22400,
@@ -22058,20 +23674,20 @@
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
       },
       "earningsSecondaryStatus": "missing",
-      "earningsSecondaryCheckedAt": "2026-12-08T10:54:25.384012+09:00",
+      "earningsSecondaryCheckedAt": "2026-12-09T00:07:45.385546+09:00",
       "earningsSecondarySource": "https://finance.yahoo.com/quote/4588.T/",
       "sectorMetadataStatus": "retrieved",
       "sectorMetadataCheckedAt": "2026-12-08T06:43:46.456259+09:00",
       "sectorMetadataSource": "https://finance.yahoo.com/quote/4588.T/",
       "yahooSector": "Healthcare",
       "yahooIndustry": "Biotechnology",
-      "creditCheckedAt": "2026-12-08T10:54:25.949217+09:00",
+      "creditCheckedAt": "2026-12-09T00:07:46.260379+09:00",
       "creditFetchStatus": "license_required",
       "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "shortCheckedAt": "2026-12-08T10:54:25.949257+09:00",
+      "shortCheckedAt": "2026-12-09T00:07:46.260410+09:00",
       "shortFetchStatus": "license_required",
       "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "latestQuoteCheckedAt": "2026-12-08T10:54:25.949284+09:00",
+      "latestQuoteCheckedAt": "2026-12-09T00:07:46.260431+09:00",
       "latestQuote": 9110.0,
       "latestQuoteAsOf": "2026-12-08",
       "latestQuoteVolume": 1040300,
@@ -23296,20 +24912,20 @@
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
       },
       "earningsSecondaryStatus": "missing",
-      "earningsSecondaryCheckedAt": "2026-12-08T10:54:25.419754+09:00",
+      "earningsSecondaryCheckedAt": "2026-12-09T00:07:45.447344+09:00",
       "earningsSecondarySource": "https://finance.yahoo.com/quote/6562.T/",
       "sectorMetadataStatus": "retrieved",
       "sectorMetadataCheckedAt": "2026-12-08T06:43:46.585859+09:00",
       "sectorMetadataSource": "https://finance.yahoo.com/quote/6562.T/",
       "yahooSector": "Communication Services",
       "yahooIndustry": "Internet Content & Information",
-      "creditCheckedAt": "2026-12-08T10:54:25.949217+09:00",
+      "creditCheckedAt": "2026-12-09T00:07:46.260379+09:00",
       "creditFetchStatus": "license_required",
       "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "shortCheckedAt": "2026-12-08T10:54:25.949257+09:00",
+      "shortCheckedAt": "2026-12-09T00:07:46.260410+09:00",
       "shortFetchStatus": "license_required",
       "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "latestQuoteCheckedAt": "2026-12-08T10:54:25.949284+09:00",
+      "latestQuoteCheckedAt": "2026-12-09T00:07:46.260431+09:00",
       "latestQuote": 557.0,
       "latestQuoteAsOf": "2026-12-08",
       "latestQuoteVolume": 37100,
@@ -23329,7 +24945,7 @@
       "volumeRatio": 1.44,
       "volumeAvg20": 66145,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
+      "priceSource": "Yahoo Finance via yfinance / auto, cross-check recommended",
       "ma5": 1540.2,
       "ma25": 1719.24,
       "ma75": 2265.75,
@@ -24521,7 +26137,7 @@
         "chartEvidenceVersion": "v7.7",
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
       },
-      "technicalCheckedAt": "2026-12-08T10:54:24.707251+09:00",
+      "technicalCheckedAt": "2026-12-09T00:07:43.946070+09:00",
       "turnoverEstimateThousand": 150185,
       "turnoverEstimateMethod": "close times daily volume; not actual traded value",
       "bollinger20": {
@@ -25101,22 +26717,22 @@
         "100": -78.61
       },
       "technicalFetchStatus": "retrieved",
-      "technicalLastSuccessAt": "2026-12-08T10:54:24.707251+09:00",
+      "technicalLastSuccessAt": "2026-12-09T00:07:43.946070+09:00",
       "earningsSecondaryStatus": "missing",
-      "earningsSecondaryCheckedAt": "2026-12-08T10:54:25.454287+09:00",
+      "earningsSecondaryCheckedAt": "2026-12-09T00:07:45.513234+09:00",
       "earningsSecondarySource": "https://finance.yahoo.com/quote/584A.T/",
       "sectorMetadataStatus": "retrieved",
       "sectorMetadataCheckedAt": "2026-12-08T06:43:46.708636+09:00",
       "sectorMetadataSource": "https://finance.yahoo.com/quote/584A.T/",
       "yahooSector": "Technology",
       "yahooIndustry": "Software - Infrastructure",
-      "creditCheckedAt": "2026-12-08T10:54:25.949217+09:00",
+      "creditCheckedAt": "2026-12-09T00:07:46.260379+09:00",
       "creditFetchStatus": "license_required",
       "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "shortCheckedAt": "2026-12-08T10:54:25.949257+09:00",
+      "shortCheckedAt": "2026-12-09T00:07:46.260410+09:00",
       "shortFetchStatus": "license_required",
       "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "latestQuoteCheckedAt": "2026-12-08T10:54:25.949284+09:00",
+      "latestQuoteCheckedAt": "2026-12-09T00:07:46.260431+09:00",
       "latestQuote": 1665.0,
       "latestQuoteAsOf": "2026-12-08",
       "latestQuoteVolume": 31100,
@@ -26340,20 +27956,20 @@
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
       },
       "earningsSecondaryStatus": "missing",
-      "earningsSecondaryCheckedAt": "2026-12-08T10:54:25.489815+09:00",
+      "earningsSecondaryCheckedAt": "2026-12-09T00:07:45.567897+09:00",
       "earningsSecondarySource": "https://finance.yahoo.com/quote/6864.T/",
       "sectorMetadataStatus": "retrieved",
       "sectorMetadataCheckedAt": "2026-12-08T06:43:46.830303+09:00",
       "sectorMetadataSource": "https://finance.yahoo.com/quote/6864.T/",
       "yahooSector": "Technology",
       "yahooIndustry": "Electronic Components",
-      "creditCheckedAt": "2026-12-08T10:54:25.949217+09:00",
+      "creditCheckedAt": "2026-12-09T00:07:46.260379+09:00",
       "creditFetchStatus": "license_required",
       "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "shortCheckedAt": "2026-12-08T10:54:25.949257+09:00",
+      "shortCheckedAt": "2026-12-09T00:07:46.260410+09:00",
       "shortFetchStatus": "license_required",
       "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "latestQuoteCheckedAt": "2026-12-08T10:54:25.949284+09:00",
+      "latestQuoteCheckedAt": "2026-12-09T00:07:46.260431+09:00",
       "latestQuote": 1603.0,
       "latestQuoteAsOf": "2026-12-08",
       "latestQuoteVolume": 62700,
@@ -27577,20 +29193,20 @@
         "note": "ローソク足の機械的な形状一致。トレンド転換・翌週の上昇を証明しない"
       },
       "earningsSecondaryStatus": "missing",
-      "earningsSecondaryCheckedAt": "2026-12-08T10:54:25.523444+09:00",
+      "earningsSecondaryCheckedAt": "2026-12-09T00:07:45.621936+09:00",
       "earningsSecondarySource": "https://finance.yahoo.com/quote/6835.T/",
       "sectorMetadataStatus": "retrieved",
       "sectorMetadataCheckedAt": "2026-12-08T06:43:46.966778+09:00",
       "sectorMetadataSource": "https://finance.yahoo.com/quote/6835.T/",
       "yahooSector": "Technology",
       "yahooIndustry": "Communication Equipment",
-      "creditCheckedAt": "2026-12-08T10:54:25.949217+09:00",
+      "creditCheckedAt": "2026-12-09T00:07:46.260379+09:00",
       "creditFetchStatus": "license_required",
       "creditFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "shortCheckedAt": "2026-12-08T10:54:25.949257+09:00",
+      "shortCheckedAt": "2026-12-09T00:07:46.260410+09:00",
       "shortFetchStatus": "license_required",
       "shortFetchError": "JPX republication permission not confirmed; see https://www.jpx.co.jp/term-of-use/",
-      "latestQuoteCheckedAt": "2026-12-08T10:54:25.949284+09:00",
+      "latestQuoteCheckedAt": "2026-12-09T00:07:46.260431+09:00",
       "latestQuote": 274.0,
       "latestQuoteAsOf": "2026-12-08",
       "latestQuoteVolume": 152700,
@@ -27601,11 +29217,11 @@
   ],
   "gainFallbackEnabled": true,
   "rankingCoverageMinPct": 16.6,
-  "quotesCheckedAt": "2026-12-08 19:54 JST",
+  "quotesCheckedAt": "2026-12-09T00:07:46.260431+09:00",
   "quoteSource": "Yahoo Finance via unofficial yfinance (best effort)",
   "refreshStages": {
     "earningsListing": {
-      "checkedAt": "2026-12-08T10:54:25.073993+09:00",
+      "checkedAt": "2026-12-09T00:07:44.857312+09:00",
       "lastSuccessAt": null,
       "consecutiveFailures": 0,
       "attempted": 0,
@@ -27615,7 +29231,7 @@
       "status": "completed_unverified"
     },
     "earningsSecondary": {
-      "checkedAt": "2026-12-08T10:54:25.074017+09:00",
+      "checkedAt": "2026-12-09T00:07:44.857334+09:00",
       "lastSuccessAt": null,
       "consecutiveFailures": 0,
       "attempted": 23,
@@ -27625,7 +29241,7 @@
       "status": "partial"
     },
     "sectorMetadata": {
-      "checkedAt": "2026-12-08T10:54:25.949192+09:00",
+      "checkedAt": "2026-12-09T00:07:46.260363+09:00",
       "lastSuccessAt": "2026-12-08T06:43:48.319074+09:00",
       "consecutiveFailures": 0,
       "attempted": 0,
@@ -27635,7 +29251,7 @@
       "status": "completed_unverified"
     },
     "credit": {
-      "checkedAt": "2026-12-08T10:54:25.949212+09:00",
+      "checkedAt": "2026-12-09T00:07:46.260375+09:00",
       "lastSuccessAt": null,
       "consecutiveFailures": 0,
       "attempted": 23,
@@ -27645,7 +29261,7 @@
       "status": "license_required"
     },
     "short": {
-      "checkedAt": "2026-12-08T10:54:25.949251+09:00",
+      "checkedAt": "2026-12-09T00:07:46.260405+09:00",
       "lastSuccessAt": null,
       "consecutiveFailures": 0,
       "attempted": 23,
@@ -27655,19 +29271,2600 @@
       "status": "license_required"
     },
     "quotes": {
-      "checkedAt": "2026-12-08T10:54:25.949281+09:00",
-      "lastSuccessAt": "2026-12-08T10:54:27.481783+09:00",
+      "checkedAt": "2026-12-09T00:07:46.260428+09:00",
+      "lastSuccessAt": "2026-12-09T00:07:50.005491+09:00",
       "consecutiveFailures": 0,
       "attempted": 23,
       "failedCount": 0,
       "retrievedCount": 23,
       "otherCount": 0,
       "status": "retrieved"
+    },
+    "candleCoverage": {
+      "checkedAt": "2026-12-09T00:07:50.005499+09:00",
+      "lastSuccessAt": null,
+      "consecutiveFailures": 0,
+      "attempted": 0,
+      "failedCount": 0,
+      "retrievedCount": 0,
+      "otherCount": 0,
+      "status": "completed_unverified"
     }
   },
   "tradeMonday": "2026-12-07",
   "tradeFriday": "2026-12-11",
   "quoteSelectionStatus": "not_locked",
   "fixedQuoteRecords": {},
-  "dailyRefreshCheckedAt": "2026-12-08T10:54:27.481790+09:00"
+  "dailyRefreshCheckedAt": "2026-12-09T00:07:50.008980+09:00",
+  "selectionDiagnostics": {
+    "asOf": "2026-12-04",
+    "checkedOn": "2026-12-09",
+    "tradeMonday": "2026-12-07",
+    "tradeFriday": "2026-12-11",
+    "counts": {
+      "verified": 0,
+      "missing": 13,
+      "excluded": 37
+    },
+    "rows": [
+      {
+        "code": "3628",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "gainBand",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "4395",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "gainBand",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "3858",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "gainBand",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "9213",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "gainBand",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "4260",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "gainBand",
+            "state": "excluded"
+          },
+          {
+            "key": "close",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "7689",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "gainBand",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "4069",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "gainBand",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "9425",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "gainBand",
+            "state": "excluded"
+          },
+          {
+            "key": "close",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "3788",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "gainBand",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "3747",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "gainBand",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "2666",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "gainBand",
+            "state": "excluded"
+          },
+          {
+            "key": "close",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "6521",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "gainBand",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "4498",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "gainBand",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "2160",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "gainBand",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "2338",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "gainBand",
+            "state": "excluded"
+          },
+          {
+            "key": "close",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "4288",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "gainBand",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "446A",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "earningsInWeek",
+            "state": "excluded"
+          },
+          {
+            "key": "gainBand",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "657A",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "earningsInWeek",
+            "state": "excluded"
+          },
+          {
+            "key": "gainBand",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "4222",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "gainBand",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "281A",
+        "state": "missing",
+        "issues": [
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          }
+        ]
+      },
+      {
+        "code": "265A",
+        "state": "missing",
+        "issues": [
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          }
+        ]
+      },
+      {
+        "code": "4371",
+        "state": "missing",
+        "issues": [
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          }
+        ]
+      },
+      {
+        "code": "8783",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "close",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "5250",
+        "state": "missing",
+        "issues": [
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          }
+        ]
+      },
+      {
+        "code": "6507",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "4883",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "close",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "3905",
+        "state": "missing",
+        "issues": [
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          }
+        ]
+      },
+      {
+        "code": "196A",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "excluded"
+          },
+          {
+            "key": "turnoverThousand",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "338A",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "5341",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "close",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "6597",
+        "state": "missing",
+        "issues": [
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          }
+        ]
+      },
+      {
+        "code": "7717",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "4890",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "close",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "3133",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "close",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "4124",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "rsiOverheat",
+            "state": "excluded"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "volumeDay",
+            "state": "excluded"
+          },
+          {
+            "key": "turnoverThousand",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "6993",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "close",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "3475",
+        "state": "missing",
+        "issues": [
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          }
+        ]
+      },
+      {
+        "code": "3132",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "4062",
+        "state": "missing",
+        "issues": [
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          }
+        ]
+      },
+      {
+        "code": "4493",
+        "state": "missing",
+        "issues": [
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          }
+        ]
+      },
+      {
+        "code": "5256",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "excluded"
+          },
+          {
+            "key": "volumeDay",
+            "state": "excluded"
+          },
+          {
+            "key": "turnoverThousand",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "4258",
+        "state": "missing",
+        "issues": [
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          }
+        ]
+      },
+      {
+        "code": "155A",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "turnoverThousand",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "4588",
+        "state": "missing",
+        "issues": [
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          }
+        ]
+      },
+      {
+        "code": "402A",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "close",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "6562",
+        "state": "missing",
+        "issues": [
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          }
+        ]
+      },
+      {
+        "code": "584A",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "6864",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "6181",
+        "state": "excluded",
+        "issues": [
+          {
+            "key": "datedLiquidity",
+            "state": "missing"
+          },
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "ma5",
+            "state": "missing"
+          },
+          {
+            "key": "ma25",
+            "state": "missing"
+          },
+          {
+            "key": "ma75",
+            "state": "missing"
+          },
+          {
+            "key": "ma100",
+            "state": "missing"
+          },
+          {
+            "key": "ma200",
+            "state": "missing"
+          },
+          {
+            "key": "ma250",
+            "state": "missing"
+          },
+          {
+            "key": "ma300",
+            "state": "missing"
+          },
+          {
+            "key": "rsi",
+            "state": "missing"
+          },
+          {
+            "key": "volumeRatio",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          },
+          {
+            "key": "close",
+            "state": "excluded"
+          }
+        ]
+      },
+      {
+        "code": "6835",
+        "state": "missing",
+        "issues": [
+          {
+            "key": "earningsVerification",
+            "state": "missing"
+          },
+          {
+            "key": "creditBuy",
+            "state": "missing"
+          },
+          {
+            "key": "creditSell",
+            "state": "missing"
+          },
+          {
+            "key": "creditDelta",
+            "state": "missing"
+          },
+          {
+            "key": "riskReward",
+            "state": "missing"
+          }
+        ]
+      }
+    ],
+    "note": "週末見出しの審査前・現在の保存根拠のみ。事前固定を意味しない。"
+  },
+  "dailyRefreshAudit": {
+    "startedAt": "2026-12-09T00:07:43.942815+09:00",
+    "finishedAt": "2026-12-09T00:07:50.008980+09:00",
+    "elapsedSeconds": 6.07,
+    "trigger": "push",
+    "schedule": "",
+    "runId": "48089649106",
+    "status": "completed_with_unverified_items"
+  }
 }
