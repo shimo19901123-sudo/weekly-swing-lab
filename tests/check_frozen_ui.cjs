@@ -18,3 +18,16 @@ assert.equal(vm.runInContext('pickSnapshots[0].pickedCodes=[]; choices().length'
 assert.equal(vm.runInContext('pickSnapshots=[]; choices()[0].code',ctx),'PROVISIONAL');
 assert.match(vm.runInContext(`evidenceMarkup({asOf:'2026-12-04',items:[{key:'dow',status:'observed',detail:'<test>'}]},'2026-12-04')`,ctx),/ダウ理論<\/b>：確認値あり。&lt;test>/);
 assert.match(vm.runInContext(`evidenceMarkup({asOf:'2026-11-27'},'2026-12-04')`,ctx),/事前保存されていません/);
+
+const irCtx={URL:require('node:url').URL};
+vm.createContext(irCtx);
+vm.runInContext(snippet('function validIRReview','function verdict('),irCtx);
+const review={earningsVerified:true,earningsReviewBasis:'manual_official_ir',verifiedOn:'2026-12-06',
+  earningsReviewStart:'2026-12-07',earningsReviewEnd:'2026-12-11',earningsReviewSource:'https://example.com/ir'};
+const check=(z,cutoff='2026-12-06')=>irCtx.validIRReview(z,'2026-12-04','2026-12-07','2026-12-11',cutoff);
+assert.equal(check(review),true);
+assert.equal(check({...review,earningsReviewEnd:'2026-12-10'}),false);
+assert.equal(check({...review,earningsReviewSource:'http://example.com/ir'}),false);
+assert.equal(check({...review,earningsReviewSource:'https://user:pass@example.com/ir'}),false);
+assert.equal(check(review,'2026-12-05'),false);
+console.log('IR review URL, date, period and cutoff checks passed');
