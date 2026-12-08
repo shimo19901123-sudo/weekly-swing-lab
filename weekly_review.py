@@ -1,3 +1,4 @@
+import re
 """WEEKLY SWING LAB v7: immutable pre-trade paper-pick snapshots, Friday reviews,
 conservative walk-forward learning. No orders placed, no source code rewriting.
 
@@ -1284,6 +1285,71 @@ def performance_summary(reports):
         limitations='税・手数料前の100株紙上損益。最大下落額は週末確定損益の累積値から算出し、日中の最大ドローダウンではない。少数標本のため戦略優位性の証明ではない。')
 
 
+def export_performance(root=None):
+    """Refresh descriptive statistics only; never change learning or frozen records."""
+    root=Path(root) if root is not None else ROOT
+    idx=read_json(root/'reports/index.json',{'reports':[]})
+    locks={}
+    for name in ('picks.json','sunday_picks.json'):
+        for w in read_json(root/name,{'weeks':[]}).get('weeks',[]):
+            locks[w['asOf']]=w
+    accepted=[]; excluded=[]; seen=set()
+    for item in idx['reports']:
+        asof=item.get('asOf','')
+        if not re.fullmatch(r'\d{4}-\d{2}-\d{2}',asof) or asof in seen:
+            raise ValueError('Invalid or duplicate report index date')
+        seen.add(asof)
+        path=root/'reports'/f'{asof}.json'
+        if item.get('reportPath')!=f'reports/{asof}.json' or not path.exists():
+            raise ValueError('Report file missing or inconsistent: '+asof)
+        report=read_json(path,{})
+        lock=locks.get(asof,{})
+        if report.get('asOf')!=asof:
+            raise ValueError('Report date mismatch')
+        if report.get('selectionMode')!='pretrade_locked':
+            excluded.append({'asOf':asof,'reason':'retrospective'})
+            continue
+        if not report.get('complete'):
+            excluded.append({'asOf':asof,'reason':'incomplete_or_zero'})
+            continue
+        if report.get('learningEligible') is not True:
+            excluded.append({'asOf':asof,'reason':'not_learning_eligible'})
+            continue
+        codes=report.get('lockedCodes') or []
+        picks=report.get('picks') or []
+        if (lock.get('selectionMode')!='pretrade_locked' or codes!=lock.get('pickedCodes')
+                or not codes or len(set(codes))!=len(codes) or len(codes)!=len(picks)
+                or len(picks)!=report.get('expectedCount') or set(codes)!={p.get('code') for p in picks}
+                or any(report.get(k)!=lock.get(k) for k in ('tradeMonday','tradeFriday'))):
+            raise ValueError('Frozen selection mismatch: '+asof)
+        for p in picks:
+            a,b,v=(val(p,k) for k in ('mondayOpen','fridayClose','grossProfit100'))
+            if None in (a,b,v) or a<=0 or b<=0 or abs(round((b-a)*100)-v)>0.01:
+                raise ValueError('Invalid paper trade outcome: '+asof)
+        accepted.append(report)
+    summary=performance_summary(accepted)
+    groups={}
+    for report in accepted:
+        for p in report['picks']:
+            rr=val(p.get('researchRisk') or {},'estimatedRR')
+            buy,sell=val(p,'selectionCreditBuy'),val(p,'selectionCreditSell')
+            ratio=buy/sell if buy is not None and buy>=0 and sell is not None and sell>0 else None
+            sector=p.get('selectionSector')
+            for kind,key in (
+                ('riskReward','未記録' if rr is None or rr<0 else '2未満' if rr<2 else '2以上3未満' if rr<3 else '3以上'),
+                ('creditRatio','未記録・算出不可' if ratio is None else '5以下' if ratio<=5 else '5超10以下' if ratio<=10 else '10超'),
+                ('sector',sector if isinstance(sector,str) and sector.strip() else '未記録')):
+                groups.setdefault((kind,key),[]).append((report['asOf'],float(p['grossProfit100'])))
+    summary['breakdowns']=[dict(kind=k,key=label,trades=len(rows),weeks=len({r[0] for r in rows}),
+        meanProfit100=round(sum(r[1] for r in rows)/len(rows),2),winRatePct=round(100*sum(r[1]>0 for r in rows)/len(rows),2),
+        sampleStatus='insufficient' if len(rows)<30 or len({r[0] for r in rows})<16 else 'descriptive_only')
+        for (k,label),rows in sorted(groups.items())]
+    result=dict(version=1,generatedAt=datetime.now(JST).isoformat(),
+        includedWeeks=sorted(r['asOf'] for r in accepted),excludedWeeks=excluded,performance=summary)
+    write_json(root/'performance.json',result)
+    return result
+
+
 def learn():
     idx=read_json(INDEX,{'reports':[]})
     reports=[]
@@ -1309,7 +1375,7 @@ def learn():
 
 
 def main():
-    p=argparse.ArgumentParser();p.add_argument('--mode',choices=['freeze','finalize','learn','all'],required=True)
+    p=argparse.ArgumentParser();p.add_argument('--mode',choices=['freeze','finalize','learn','performance','all'],required=True)
     a=p.parse_args()
     if a.mode=='freeze':
         d=read_json(ROOT/'data.json',{})
@@ -1317,6 +1383,8 @@ def main():
         s=freeze(d);print('[OK] Frozen',s['asOf'],len(s['pickedCodes']),'research candidates')
     elif a.mode=='finalize':
         rows=finalize();print('[OK] Reviewed',len(rows),'weekly snapshots')
+    elif a.mode=='performance':
+        result=export_performance();print('[OK] Performance export',len(result['includedWeeks']),'weeks')
     elif a.mode=='learn':
         r=learn();print('[INFO] Learning',r['status'],r['reason'])
     else:
