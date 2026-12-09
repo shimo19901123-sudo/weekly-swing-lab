@@ -302,6 +302,31 @@ class RefreshSafety(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_yields(xml(dates+[('2026-12-08','3.56','4.18')]),date(2026,12,8))
 
+    def test_bounded_slot_recovery_and_exact_log(self):
+        from operations_health import record_refresh,recovery_needed
+        now=datetime(2026,12,9,13,15,tzinfo=updater.JST)
+        data={}
+        self.assertEqual(recovery_needed(data,'15 4 * * *',now),'12:00')
+        self.assertIsNone(recovery_needed(data,'15 4 * * *',now.replace(hour=16)))
+        audit=dict(startedAt=now.isoformat(),finishedAt=now.isoformat(),trigger='schedule',schedule='15 4 * * *')
+        record_refresh(data,audit,'12:00')
+        self.assertIn('recovery',data['slotExecutionLog']['2026-12-09 12:00'])
+        self.assertNotIn('scheduled',data['slotExecutionLog']['2026-12-09 12:00'])
+        self.assertIsNone(recovery_needed(data,'15 4 * * *',now))
+        old=dict(audit,startedAt=now.replace(hour=5).isoformat(),schedule='0 3 * * *')
+        record_refresh(data,old)
+        self.assertNotIn('scheduled',data['slotExecutionLog']['2026-12-09 12:00'])
+        record_refresh(data,dict(audit,schedule='0 3 * * *'))
+        self.assertIn('scheduled',data['slotExecutionLog']['2026-12-09 12:00'])
+
+    def test_reject_backdated_freeze(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with patch.object(review,'SUNDAY_PICKS',Path(folder)/'sunday.json'):
+                with self.assertRaisesRegex(ValueError,'事後固定'):
+                    review.freeze({'asOf':'2026-12-04','candidates':[]},today='2026-12-06',
+                                  clock=datetime(2026,12,9,21,tzinfo=review.JST))
+                self.assertFalse(review.SUNDAY_PICKS.exists())
+
     def test_secondary_earnings_gate(self):
         self.assertTrue(review.earnings_in_week({'earningsSecondaryDates':['2026-12-09']},
             '2026-12-07', '2026-12-11'))
