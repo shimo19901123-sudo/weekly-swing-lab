@@ -129,3 +129,7 @@
 ## 米国債利回りと定期更新枠
 - treasury_yields.py は米財務省の公式日次パー利回りXML配信（https://home.treasury.gov/treasury-daily-interest-rate-xml-feed）から2年・10年の数値を参照し、前回公表日との差（bp）と10年−2年の差を計算します。米国基準日と日本時間の取得日時は別々に記録。取得失敗時は前回値保持。政府公表の数値のみを扱い、民間指数や記事の複製はしません。選定加点なし。
 - scheduledRefreshHistory は12時と18時の指定cronの完了記録のみを保持します。他のcronや手動復旧は dailyRefreshAudit に記録します。定時実行の遅延・成功は個別に確認してください。
+
+## 完全自動化マスター管理
+- [開発進捗と合格基準](development_progress.json) を次回開発開始時に確認・更新する。
+- [データ取得・運用選択](AUTOMATION_SETUP.md) に利用条件、プラン、個人用運用、決算確認と復旧の制約を記録。
