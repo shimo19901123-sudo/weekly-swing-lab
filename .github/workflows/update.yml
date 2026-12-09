@@ -21,6 +21,9 @@ on:
     # 13:15 / 19:25 JST: bounded same-day recovery if the exact slot is missing.
     - cron: '15 4 * * *'
     - cron: '25 10 * * *'
+    # Secondary watchdogs: only recover if no eligible recovery has been recorded.
+    - cron: '43 4 * * *'
+    - cron: '47 10 * * *'
     # UTC 00:15 = JST 09:15, weekdays, opening quote refresh
     - cron: '15 0 * * 1-5'
     # UTC 06:45 = JST 15:45, weekdays, closing quote refresh
@@ -107,7 +110,7 @@ jobs:
         run: python update_data.py --mode daily
 
       - name: Recover missing noon or evening slot
-        if: github.event_name == 'schedule' && (github.event.schedule == '15 4 * * *' || github.event.schedule == '25 10 * * *')
+        if: github.event_name == 'schedule' && (github.event.schedule == '15 4 * * *' || github.event.schedule == '25 10 * * *' || github.event.schedule == '43 4 * * *' || github.event.schedule == '47 10 * * *')
         env:
           WATCHDOG_CRON: ${{ github.event.schedule }}
         run: |
