@@ -114,6 +114,32 @@ def margin_rows(rows, asof, today):
     return result
 
 
+def scheduled_earnings_rows(rows, start, end, checked):
+    """Positive reports only. Missing records never mean clearance for a stock."""
+    earliest={}
+    for r in rows:
+        code=r.get('Code','')
+        pub=r.get('PubDate','')
+        planned=r.get('SchDate','')
+        if not isinstance(code,str) or not re.fullmatch(r'[0-9]{3}[0-9A-Z]0',code):
+            continue
+        if not planned:
+            continue
+        try:
+            if date.fromisoformat(pub).isoformat()!=pub or date.fromisoformat(planned).isoformat()!=planned:
+                raise ValueError('Invalid date')
+        except (ValueError,TypeError):
+            raise ValueError('Invalid earnings response date')
+        if pub>checked or not start<=planned<=end:
+            raise ValueError('Unexpected future publication or scheduled date outside query')
+        old=earliest.get(code)
+        if old is None or (planned,pub)<(old['earningsDate'],old['publishedOn']):
+            earliest[code]=dict(code=code[:4],asOf=checked,tradeMonday=start,tradeFriday=end,
+                earningsDate=planned,checkedStatus='scheduled',source=DOC+'fin-earnings-date',
+                publishedOn=pub)
+    return [earliest[k] for k in sorted(earliest)]
+
+
 def output_path(filename):
     # Dedicated user-local folder, outside the repository and common sync roots.
     root=(Path.home()/'.weekly-swing-lab-private').resolve()
@@ -142,13 +168,17 @@ def main():
     if os.getenv('GITHUB_ACTIONS') or os.getenv('CI'):
         raise RuntimeError('Personal export cannot run in CI')
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('kind',choices=['ranking','credit'])
+    p.add_argument('kind',choices=['ranking','credit','earnings'])
     p.add_argument('--date',required=True,type=date.fromisoformat)
     p.add_argument('--previous',type=date.fromisoformat)
+    p.add_argument('--end',type=date.fromisoformat,help='Holding period end for earnings')
     args=p.parse_args()
     today=datetime.now(JST).date()
     d=args.date
-    if d>=today:
+    if args.kind=='earnings':
+        if args.previous or args.end is None or not today<=d<=args.end<=d+timedelta(days=6) or d>today+timedelta(days=30):
+            raise ValueError('Use a current/future holding period of up to 7 days and --end; no historical clearance')
+    elif d>=today:
         raise ValueError('Use a completed previous date only')
     if args.kind=='ranking' and (d.weekday()!=4 or args.previous not in (None,d-timedelta(days=7))):
         raise ValueError('Regular Friday-to-Friday only; holiday weeks are not supported')
@@ -165,6 +195,16 @@ def main():
             b=fetch_rows(session,key,'/equities/bars/daily',{'date':prior})
             rows,total,missing=ranking_rows(m,a,b,asof,prior)
             print(f'Eligible master records: {total}; missing/invalid comparison: {missing}; exported: {len(rows)}')
+        elif args.kind=='earnings':
+            raw=[]
+            for i in range((args.end-d).days+1):
+                stamp=(d+timedelta(days=i)).isoformat()
+                page=fetch_rows(session,key,'/fins/earnings-date',{'scheduled_date':stamp})
+                if any(x.get('SchDate')!=stamp for x in page):
+                    raise ValueError('Unexpected scheduled date from API')
+                raw.extend(page)
+            rows=scheduled_earnings_rows(raw,asof,args.end.isoformat(),today.isoformat())
+            print('Positive scheduled reports only. No record is NOT clearance; verify official IR separately.')
         else:
             rows=[]
             for stamp in (asof,prior):
