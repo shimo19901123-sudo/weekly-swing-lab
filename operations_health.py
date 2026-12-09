@@ -37,6 +37,14 @@ def record_refresh(data, audit, recovery_for=None):
     # A delayed job from yesterday cannot be identified reliably by cron alone.
     # Only accept execution that starts within the bounded same-day window.
     if not due<=started<due+timedelta(hours=3):
+        # Keep rejected evidence separate: cron alone cannot identify the intended date.
+        rejected=data.setdefault('outOfWindowRefreshLog',{})
+        key=str(audit.get('runId') or started.isoformat())+' '+slot+' '+mode
+        rejected[key]=dict(audit, slot=slot, mode=mode,
+                           reason='outside_same_day_window', intendedDate=None)
+        cutoff=(ended.date()-timedelta(days=35)).isoformat()
+        data['outOfWindowRefreshLog']={k:v for k,v in rejected.items()
+            if str(v.get('finishedAt',''))[:10]>=cutoff}
         return
     key=due.date().isoformat()+' '+slot
     log=data.setdefault('slotExecutionLog',{})

@@ -350,6 +350,22 @@ class RefreshSafety(unittest.TestCase):
                        trigger='schedule',schedule='0 3 * * *',retryableStages=[]))
         self.assertIsNone(recovery_needed(data,'15 4 * * *',now))
 
+    def test_late_schedule_preserves_rejected_evidence(self):
+        from operations_health import record_refresh, recovery_needed
+        now=datetime(2026,12,10,0,37,tzinfo=updater.JST)
+        data={}
+        audit=dict(startedAt=now.isoformat(),finishedAt=now.isoformat(),
+                   trigger='schedule',schedule='0 3 * * *',runId='123')
+        record_refresh(data,audit)
+        self.assertFalse(data.get('slotExecutionLog'))
+        evidence=data['outOfWindowRefreshLog']['123 12:00 scheduled']
+        self.assertEqual(evidence['reason'],'outside_same_day_window')
+        self.assertIsNone(evidence['intendedDate'])
+        self.assertEqual(recovery_needed(data,'15 4 * * *',
+                         now.replace(hour=13,minute=15)),'12:00')
+        record_refresh(data,audit)
+        self.assertEqual(len(data['outOfWindowRefreshLog']),1)
+
     def test_reject_backdated_freeze(self):
         with tempfile.TemporaryDirectory() as folder:
             with patch.object(review,'SUNDAY_PICKS',Path(folder)/'sunday.json'):
