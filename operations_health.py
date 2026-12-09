@@ -45,6 +45,19 @@ def record_refresh(data, audit, recovery_for=None):
     data['slotExecutionLog']={k:v for k,v in log.items() if k[:10]>=cutoff}
 
 
+def retryable_stages(data):
+    """Identify explicit retrieval failures, not missing permissions or unknown data."""
+    stages=[]
+    for key, result in data.get('refreshStages', {}).items():
+        if result.get('status') == 'license_required':
+            continue
+        if result.get('status') == 'failed' or (result.get('failedCount') or 0) > 0:
+            stages.append(key)
+    if data.get('treasuryYields', {}).get('status') == 'failed':
+        stages.append('treasuryYields')
+    return sorted(set(stages))
+
+
 def recovery_needed(data, cron, now=None):
     now=(now or datetime.now(JST)).astimezone(JST)
     slot=WATCHDOG.get(cron)
@@ -54,7 +67,12 @@ def recovery_needed(data, cron, now=None):
     if not due+timedelta(minutes=60)<=now<due+timedelta(hours=3):
         return None
     entry=data.get('slotExecutionLog',{}).get(due.date().isoformat()+' '+slot,{})
-    if entry.get('scheduled') or entry.get('recovery'):
+    # A completed run may still contain a transient stage failure.
+    # Never repeat a recovery that has already been recorded.
+    if entry.get('recovery'):
+        return None
+    scheduled=entry.get('scheduled')
+    if scheduled and not scheduled.get('retryableStages'):
         return None
     return slot
 

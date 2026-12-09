@@ -635,7 +635,8 @@ def daily_update():
     if data['dailyRefreshAudit']['trigger']=='schedule' and schedule in ('0 3 * * *','0 9 * * *'):
         slot='12:00' if schedule=='0 3 * * *' else '18:00'
         data.setdefault('scheduledRefreshHistory',{})[slot]=dict(data['dailyRefreshAudit'])
-    from operations_health import record_refresh
+    from operations_health import record_refresh, retryable_stages
+    data['dailyRefreshAudit']['retryableStages']=retryable_stages(data)
     record_refresh(data,data['dailyRefreshAudit'],os.getenv('SWING_RECOVERY_FOR'))
     print('[REFRESH AUDIT] '+json.dumps(data['dailyRefreshAudit'],ensure_ascii=False))
     if json.dumps(data,sort_keys=True)!=before:
