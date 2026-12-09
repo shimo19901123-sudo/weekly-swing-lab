@@ -717,7 +717,7 @@ const FLOW_NAMES=[...FLOW_SNAPSHOT.sectors.map(x=>x.name),...THEME_NAMES];
 let flowRecords={};
 let dailyReviewData=null,dailyReviewSelected='',dailyMemoState={};
 const DAILY_MEMO_KEY='swing-lab-daily-memos-v1';
-let pickSnapshots=[], reviewList=[], reviewDetails={}, reviewFailed={}, learningState=null, performanceState=null, weekendNews=null;
+let pickSnapshots=[], reviewList=[], reviewDetails={}, reviewFailed={}, learningState=null, performanceState=null, weekendNews=null, developmentState=null;
 let data=JSON.parse(JSON.stringify(SEED)), liveData=JSON.parse(JSON.stringify(SEED)), archive=[], vault={}, edit={}, selected=[], sim={}, settings={lots:100,fees:0}, editing=null, currentTab='pick';
 function loadFlows(){try{const v=JSON.parse(localStorage.getItem(FLOW_KEY)||'{}');flowRecords=v.records&&typeof v.records==='object'?v.records:{}}catch(e){flowRecords={}}}
 function persistFlows(){try{localStorage.setItem(FLOW_KEY,JSON.stringify({version:1,records:flowRecords}))}catch(e){}}
@@ -1144,8 +1144,17 @@ function renderRefreshHealth(){
  const stageLabels={earningsListing:'決算一覧',earningsSecondary:'決算補助',sectorMetadata:'業種分類',credit:'信用残',short:'空売り',quotes:'株価'};
  const stageStates={retrieved:'取得済',partial:'一部取得・不足',failed:'処理失敗',license_required:'利用許諾待ち',completed_unverified:'処理終了・取得未確認'};
  const stageSummary=Object.entries(data.refreshStages||{}).map(([key,x])=>'<p class="note">'+esc(stageLabels[key]||key)+'：'+esc(stageStates[x.status]||'未確認')+' ／ 連続全失敗 '+esc(x.consecutiveFailures??0)+'回 ／ 最終全件成功 '+esc(x.lastSuccessAt||'未取得')+' '+esc(x.error||'')+'</p>').join('');
- const exactSlots=['12:00','18:00'].map(slot=>{const run=data.scheduledRefreshHistory?.[slot];return '<p class="note">定期 '+slot+' JST：'+(run?esc(run.finishedAt)+'（実行完了・全項目成功とは限らない）':'該当cronの完了記録なし')+'</p>'}).join('');
- el.innerHTML=rankSummary+treasuryReferenceMarkup()+exactSlots+auditMarkup+(late?'<p class="negative">直近の12時・18時予定以降に日次処理完了記録なし（45分の猶予経過）。遅延・未実行・失敗の区別はActionsで確認。</p>':'')+stageSummary+'<p class="note">日次処理確認 '+esc(data.dailyRefreshCheckedAt||'未記録')+' ／ 次回予定 '+next+' JST</p>'+(age===null||age>30?'<p class="negative">日次処理が未記録または30時間以上前。最新データとは限りません。</p>':'')+specs.map(([name,st,checked,asof,source,last,err,label])=>{
+ const current=liveData||data, log=current.slotExecutionLog||{};
+ const today=jst.toISOString().slice(0,10);
+ const exactSlots=['12:00','18:00'].map(slot=>{
+  const entry=log[today+' '+slot]||{};
+  const due=Date.parse(today+'T'+slot+':00+09:00');
+  const format=r=>esc(r.finishedAt||'不明')+(String(r.runId||'').match(/^\d+$/)?' <a href="https://github.com/shimo19901123-sudo/weekly-swing-lab/actions/runs/'+esc(r.runId)+'" target="_blank" rel="noopener noreferrer">ログ</a>':'');
+  return '<p class="note">本日 '+slot+' JST：'+(entry.scheduled?'定期完了 '+format(entry.scheduled):Date.now()<due?'予定':Date.now()<due+45*60000?'実行確認待ち':'定期完了記録なし')+(entry.recovery?' ／ 復旧完了 '+format(entry.recovery):'')+'</p>';
+ }).join('')+'<details><summary>定期・復旧の記録（直近35日）</summary>'+Object.entries(log).sort((a,b)=>b[0].localeCompare(a[0])).map(([k,v])=>'<p class="note">'+esc(k)+'：'+(v.scheduled?'定期完了':'定期記録なし')+' ／ '+(v.recovery?'復旧完了':'復旧記録なし')+'</p>').join('')+'</details><p class="note">実行完了は全項目の取得成功を意味しません。遅延した実行は別記録になる場合があります。</p>';
+
+ const devMarkup=developmentState?'<details class="thesis"><summary>完全自動化・開発進捗</summary><p class="note">開発確認 '+esc(developmentState.checkedAt||'不明')+' ／ これは開発時点の検証記録で、現在の稼働状態とは別です。</p>'+developmentState.features.map(f=>'<p class="note">'+esc(({verified:'🟢',partial:'🟡',missing:'🔴',blocked:'🔒'})[f.status]||'⚪')+' '+esc(f.name)+'：'+esc(f.verification||'未検証')+'</p>').join('')+'</details>':'<p class="note">開発進捗ファイル未取得</p>';
+ el.innerHTML=devMarkup+rankSummary+treasuryReferenceMarkup()+exactSlots+auditMarkup+(late?'<p class="negative">直近の12時・18時予定以降に日次処理完了記録なし（45分の猶予経過）。遅延・未実行・失敗の区別はActionsで確認。</p>':'')+stageSummary+'<p class="note">日次処理確認 '+esc(data.dailyRefreshCheckedAt||'未記録')+' ／ 次回予定 '+next+' JST</p>'+(age===null||age>30?'<p class="negative">日次処理が未記録または30時間以上前。最新データとは限りません。</p>':'')+specs.map(([name,st,checked,asof,source,last,err,label])=>{
  const rows=arr.filter(x=>x[checked]);
  const ok=rows.filter(x=>['retrieved','no_new_disclosure'].includes(x[st])).length;
  const fail=rows.filter(x=>x[st]==='failed').length;
@@ -1292,8 +1301,8 @@ function renderDailyReview(date){
 
 async function loadReviews(){
  if(location.protocol==='file:'){renderReview();return}
- const [p,ix,l,w,sp,pok,perf]=await Promise.all([
-  fetchJsonOr('./picks.json',null),fetchJsonOr('./reports/index.json',null),fetchJsonOr('./learning.json',null),fetchJsonOr('./weekend_news.json',null),fetchJsonOr('./sunday_picks.json',null),fetchJsonOr('./fundamentals.json',null),fetchJsonOr('./performance.json',null)]);
+ const [p,ix,l,w,sp,pok,perf,dev]=await Promise.all([
+  fetchJsonOr('./picks.json',null),fetchJsonOr('./reports/index.json',null),fetchJsonOr('./learning.json',null),fetchJsonOr('./weekend_news.json',null),fetchJsonOr('./sunday_picks.json',null),fetchJsonOr('./fundamentals.json',null),fetchJsonOr('./performance.json',null),fetchJsonOr('./development_progress.json',null)]);
  pokotanFundamentals=pok&&typeof pok==='object'&&/^\d{4}-\d{2}-\d{2}$/.test(pok.asOf||'')?pok:null;
  renderPokotan();
  const sundayWeeks=Array.isArray(sp?.weeks)?sp.weeks:[];
@@ -1303,6 +1312,7 @@ async function loadReviews(){
  reviewList=Array.isArray(ix?.reports)?ix.reports:[];
  learningState=l&&typeof l==='object'?l:null;
  performanceState=perf?.version===1&&perf.performance?perf:null;
+ developmentState=dev?.version===1&&Array.isArray(dev.features)?dev:null;
  weekendNews=w&&typeof w==='object'?w:null;
  renderReview();render();await loadDailyReviews();
 }
