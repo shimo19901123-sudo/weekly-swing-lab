@@ -18,6 +18,9 @@ on:
     # Daily full refresh at 12:00 / 18:00 JST (including weekends).
     - cron: '0 3 * * *'
     - cron: '0 9 * * *'
+    # 13:15 / 19:25 JST: bounded same-day recovery if the exact slot is missing.
+    - cron: '15 4 * * *'
+    - cron: '25 10 * * *'
     # UTC 00:15 = JST 09:15, weekdays, opening quote refresh
     - cron: '15 0 * * 1-5'
     # UTC 06:45 = JST 15:45, weekdays, closing quote refresh
@@ -81,6 +84,10 @@ jobs:
       - name: Update prices MA RSI volume profile
         if: (github.event_name == 'schedule' && (github.event.schedule == '10 8 * * 1-5' || github.event.schedule == '15 0 * * 1-5' || github.event.schedule == '45 6 * * 1-5' || github.event.schedule == '15 10 * * 1-5' || github.event.schedule == '15 12 * * 1-5')) || (github.event_name == 'workflow_dispatch' && inputs.mode == 'daily') || (steps.friday_rank.outcome == 'success')
         run: python daily_prices.py
+      - name: Refresh selection evidence immediately before Sunday freeze
+        if: (github.event_name == 'schedule' && github.event.schedule == '45 11 * * 0') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'sunday')
+        run: python update_data.py --mode daily
+
       - name: Collect publicly visible weekend headlines (not official IR confirmation)
         if: (github.event_name == 'schedule' && github.event.schedule == '45 11 * * 0') || (github.event_name == 'workflow_dispatch' && inputs.mode == 'sunday')
         continue-on-error: true
@@ -98,6 +105,19 @@ jobs:
         env:
           SWING_REFRESH_SCHEDULE: ${{ github.event.schedule }}
         run: python update_data.py --mode daily
+
+      - name: Recover missing noon or evening slot
+        if: github.event_name == 'schedule' && (github.event.schedule == '15 4 * * *' || github.event.schedule == '25 10 * * *')
+        env:
+          WATCHDOG_CRON: ${{ github.event.schedule }}
+        run: |
+          slot=$(python operations_health.py --watchdog "$WATCHDOG_CRON")
+          if [ -n "$slot" ]; then
+            echo "Recovery for JST slot $slot"
+            SWING_RECOVERY_FOR="$slot" python update_data.py --mode daily
+          else
+            echo 'No eligible missing slot; no recovery needed'
+          fi
 
       - name: Snapshot completed daily bars and review the pre-trade-locked five
         if: (github.event_name == 'schedule' && (github.event.schedule == '10 8 * * 1-5' || github.event.schedule == '15 10 * * 1-5' || github.event.schedule == '15 12 * * 1-5')) || (github.event_name == 'workflow_dispatch' && inputs.mode == 'daily')
