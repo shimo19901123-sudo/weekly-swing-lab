@@ -837,12 +837,17 @@ def freeze(data, today=None, legacy=False, clock=None):
     existing=next((x for x in store['weeks'] if x['asOf']==asof),None)
     if existing:return existing
     if not legacy:
+        if clock.tzinfo is None or clock.utcoffset() is None:
+            raise ValueError('選定時刻にタイムゾーンが必要')
+        clock=clock.astimezone(JST)
+        if today!=clock.date().isoformat():
+            raise ValueError('選定日と実行日が一致しないため事後固定を拒否')
         mon,fri=trading_week_dates(asof)
         sunday=date.fromisoformat(today)
         friday=(sunday-timedelta(days=2)).isoformat()
         if sunday.weekday()!=6 or asof!=friday:
             raise ValueError('日曜選定には直近金曜の確定ランキングが必要（古い週を固定しない）')
-        if clock.date().isoformat()==today and clock.time()<time(20,40):
+        if clock.time()<time(20,40):
             raise ValueError('日曜20:40 JSTより前は候補を確定させない')
     if not legacy and data.get('sourceStatus')=='historical-reference':
         raise ValueError('Historical sample may only be saved as retrospective')
