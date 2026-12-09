@@ -8,13 +8,13 @@
       "name": "必須データの正規取得経路",
       "priority": 1,
       "status": "blocked",
-      "verification": "J-Quants個人用取得コードあり。公開配信の許諾・契約は未確認。",
+      "verification": "J-Quants個人用ランキング・信用残・決算予定CSVコードあり。決算予定の正の報告のみの合成テスト合格。API実通信と公開許諾・契約は未確認。",
       "lastSuccessAt": null,
       "latestError": "利用許諾待ち",
       "blocker": "信用・空売り・ランキングの公開経路なし",
       "next": "非公開運用と契約条件を確認し、正規取得経路を選択",
       "acceptance": "すべての必須データの取得・公開条件を検証",
-      "commitUrl": null
+      "commitUrl": "https://github.com/shimo19901123-sudo/weekly-swing-lab/commit/4313fb55e1c3d22a5642b6667eac489107f8f385"
     },
     {
       "id": "slots",
@@ -172,6 +172,10 @@
     {
       "url": "https://github.com/shimo19901123-sudo/weekly-swing-lab/actions/runs/48219771950",
       "result": "データ更新の保存記録を確認"
+    },
+    {
+      "url": "https://github.com/shimo19901123-sudo/weekly-swing-lab/actions/runs/48220167330",
+      "result": "個人用決算予定抽出を含む品質検証成功"
     }
   ],
   "nextPriority": [
@@ -179,5 +183,7 @@
     "決算予定日の正規API範囲確認と企業IR補完",
     "専用定期枠・復旧ログの実稼働確認",
     "次の新規週の固定・通知・成績を照合"
-  ]
+  ],
+  "setupGuide": "AUTOMATION_SETUP.md",
+  "publicPageVerification": "Web経由の公開ページ・data.jsonのアクセス検証不可。実機表示未確認。"
 }
