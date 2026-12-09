@@ -1,0 +1,183 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-09T12:18:27+09:00",
+  "basis": "マスター指示書14項の合格基準。部分機能の成功は全体合格としない。",
+  "features": [
+    {
+      "id": "sources",
+      "name": "必須データの正規取得経路",
+      "priority": 1,
+      "status": "blocked",
+      "verification": "J-Quants個人用取得コードあり。公開配信の許諾・契約は未確認。",
+      "lastSuccessAt": null,
+      "latestError": "利用許諾待ち",
+      "blocker": "信用・空売り・ランキングの公開経路なし",
+      "next": "非公開運用と契約条件を確認し、正規取得経路を選択",
+      "acceptance": "すべての必須データの取得・公開条件を検証",
+      "commitUrl": null
+    },
+    {
+      "id": "slots",
+      "name": "12時・18時の定期更新",
+      "priority": 1,
+      "status": "partial",
+      "verification": "通常の定期更新は成功。専用枠の記録・復旧を今回追加。",
+      "lastSuccessAt": "2026-12-09T08:30:27.250133+09:00",
+      "latestError": null,
+      "blocker": "専用枠の完了記録なし",
+      "next": "定時枠と復旧枠を独立監視",
+      "acceptance": "12時・18時の実際の定期実行をそれぞれ確認",
+      "commitUrl": "https://github.com/shimo19901123-sudo/weekly-swing-lab/commit/2e42deecdbaf0da014bf769b463d25ec9fd65fe7"
+    },
+    {
+      "id": "rank",
+      "name": "ランキングから日曜固定",
+      "priority": 1,
+      "status": "blocked",
+      "verification": "ランキング50件保存。直近日曜の固定記録なし。",
+      "lastSuccessAt": null,
+      "latestError": null,
+      "blocker": "許諾済みランキング取得元が未確立",
+      "next": "取得契約または適法な個人用環境で新規週を実行",
+      "acceptance": "新規確定ランキングから取引開始前に固定",
+      "commitUrl": "https://github.com/shimo19901123-sudo/weekly-swing-lab/commit/276de4d7a909336c8bc184bdcfd3a1dc47172664"
+    },
+    {
+      "id": "selection",
+      "name": "手動入力なしの正式候補選定",
+      "priority": 1,
+      "status": "blocked",
+      "verification": "診断50件：確認済0、未確認13、除外37。",
+      "lastSuccessAt": null,
+      "latestError": null,
+      "blocker": "信用残と決算の根拠不足",
+      "next": "公式決算の対象範囲と信用残の取得を整備",
+      "acceptance": "適格銘柄がある週に正式選定を実証",
+      "commitUrl": null
+    },
+    {
+      "id": "safe_zero",
+      "name": "不足時の安全な未選定",
+      "priority": 1,
+      "status": "partial",
+      "verification": "合成テストと保存データ診断は合格。新規週の0件固定は未検証。",
+      "lastSuccessAt": null,
+      "latestError": null,
+      "blocker": "実運用の新規週が不足",
+      "next": "次の正規データ週で未固定と0件固定を区別",
+      "acceptance": "条件不足を正しく判定し、事後固定しない",
+      "commitUrl": "https://github.com/shimo19901123-sudo/weekly-swing-lab/commit/21abf01cbd590634627939cc8a59afd5bb4e9b0d"
+    },
+    {
+      "id": "notification",
+      "name": "通知とアプリの一致",
+      "priority": 2,
+      "status": "partial",
+      "verification": "既存通知設定は固定記録を参照する方針。実配信の照合未実施。",
+      "lastSuccessAt": null,
+      "latestError": null,
+      "blocker": "次の実通知・固定記録の照合待ち",
+      "next": "実配信とコード順・件数・週を比較",
+      "acceptance": "日曜・金曜の通知内容が固定記録と一致",
+      "commitUrl": null
+    },
+    {
+      "id": "paper",
+      "name": "月曜始値・金曜終値の自動記録",
+      "priority": 2,
+      "status": "partial",
+      "verification": "株価取得23/23、過去完了レポートあり。最新週は未固定。",
+      "lastSuccessAt": "2026-12-09T12:18:22.066118+09:00",
+      "latestError": null,
+      "blocker": "新規固定週の全期間検証待ち",
+      "next": "実際の次回固定週を追跡",
+      "acceptance": "同じ固定銘柄の週初始値・週末終値が確定",
+      "commitUrl": null
+    },
+    {
+      "id": "review",
+      "name": "金曜振り返りと累積成績",
+      "priority": 2,
+      "status": "partial",
+      "verification": "performance.jsonの実生成・保存成功。新規金曜通知は未照合。",
+      "lastSuccessAt": "2026-12-09T12:18:22.695931+09:00",
+      "latestError": null,
+      "blocker": "新規週の金曜処理・通知待ち",
+      "next": "固定記録から最新週の通し検証",
+      "acceptance": "金曜レビュー、累積成績、通知の同期",
+      "commitUrl": null
+    },
+    {
+      "id": "learning",
+      "name": "学習データの自動蓄積",
+      "priority": 2,
+      "status": "partial",
+      "verification": "学習対象の完了1週、標本不足。",
+      "lastSuccessAt": null,
+      "latestError": null,
+      "blocker": "16週の有効標本と期間外検証不足",
+      "next": "根拠の保存を継続し、検証済み補正のみ適用",
+      "acceptance": "新規週で学習用データ生成、補正は別検証",
+      "commitUrl": null
+    },
+    {
+      "id": "recovery",
+      "name": "失敗検知と安全な復旧",
+      "priority": 1,
+      "status": "partial",
+      "verification": "同日3時間以内・重複防止の復旧判定テスト合格。実定期復旧は未検証。",
+      "lastSuccessAt": null,
+      "latestError": null,
+      "blocker": "実運用の復旧実行待ち",
+      "next": "13:15/19:25の実行・ログを確認",
+      "acceptance": "障害検知と復旧実行の証跡を確認",
+      "commitUrl": "https://github.com/shimo19901123-sudo/weekly-swing-lab/commit/2e42deecdbaf0da014bf769b463d25ec9fd65fe7"
+    },
+    {
+      "id": "four_weeks",
+      "name": "4週間連続の一連運用",
+      "priority": 3,
+      "status": "missing",
+      "verification": "連続実運用は未達。",
+      "lastSuccessAt": null,
+      "latestError": null,
+      "blocker": "必須データ経路・新規固定週未確立",
+      "next": "上記を解消後、週単位の証跡を蓄積",
+      "acceptance": "4週間連続で全処理の実行・同期を検証",
+      "commitUrl": null
+    },
+    {
+      "id": "compliance",
+      "name": "利用条件・セキュリティ・データ品質",
+      "priority": 1,
+      "status": "partial",
+      "verification": "JPX/Tradersの許諾ガード、固定改変防止、構文・回帰テスト合格。全データ提供元の許諾は未確認。",
+      "lastSuccessAt": null,
+      "latestError": null,
+      "blocker": "公開用データの契約確認と実画面の検証未完了",
+      "next": "利用条件一覧、認証情報の非公開、実環境の検証",
+      "acceptance": "全必須経路の利用許諾・品質・セキュリティを確認",
+      "commitUrl": "https://github.com/shimo19901123-sudo/weekly-swing-lab/commit/21abf01cbd590634627939cc8a59afd5bb4e9b0d"
+    }
+  ],
+  "verifiedRuns": [
+    {
+      "url": "https://github.com/shimo19901123-sudo/weekly-swing-lab/actions/runs/48219806194",
+      "result": "Python 3.11/3.12 各22+3テスト成功"
+    },
+    {
+      "url": "https://github.com/shimo19901123-sudo/weekly-swing-lab/actions/runs/48219875141",
+      "result": "最新UI変更の品質検証成功"
+    },
+    {
+      "url": "https://github.com/shimo19901123-sudo/weekly-swing-lab/actions/runs/48219771950",
+      "result": "データ更新の保存記録を確認"
+    }
+  ],
+  "nextPriority": [
+    "個人利用契約と公開用途の切り分け",
+    "決算予定日の正規API範囲確認と企業IR補完",
+    "専用定期枠・復旧ログの実稼働確認",
+    "次の新規週の固定・通知・成績を照合"
+  ]
+}
