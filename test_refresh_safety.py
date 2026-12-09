@@ -319,6 +319,37 @@ class RefreshSafety(unittest.TestCase):
         record_refresh(data,dict(audit,schedule='0 3 * * *'))
         self.assertIn('scheduled',data['slotExecutionLog']['2026-12-09 12:00'])
 
+    def test_partial_refresh_recovery_is_bounded(self):
+        from operations_health import record_refresh, recovery_needed, retryable_stages
+        now=datetime(2026,12,9,13,15,tzinfo=updater.JST)
+        data={'refreshStages': {
+            'quotes': {'status':'partial','failedCount':1},
+            'credit': {'status':'license_required','failedCount':0},
+            'earnings': {'status':'completed_unverified','failedCount':0}},
+            'treasuryYields': {'status':'failed'}}
+        self.assertEqual(retryable_stages(data),['quotes','treasuryYields'])
+        audit=dict(startedAt=now.replace(hour=12,minute=0).isoformat(),
+                   finishedAt=now.replace(hour=12,minute=1).isoformat(),
+                   trigger='schedule',schedule='0 3 * * *',
+                   retryableStages=retryable_stages(data))
+        record_refresh(data,audit)
+        self.assertEqual(recovery_needed(data,'15 4 * * *',now),'12:00')
+        self.assertIsNone(recovery_needed(data,'15 4 * * *',now.replace(hour=16)))
+        self.assertIsNone(recovery_needed(data,'25 10 * * *',now))
+        record_refresh(data,dict(audit,startedAt=now.isoformat(),
+                       finishedAt=now.isoformat(),schedule='15 4 * * *'),'12:00')
+        self.assertIsNone(recovery_needed(data,'15 4 * * *',now))
+
+    def test_permission_block_does_not_trigger_retry(self):
+        from operations_health import record_refresh, recovery_needed, retryable_stages
+        now=datetime(2026,12,9,13,15,tzinfo=updater.JST)
+        data={'refreshStages': {'credit': {'status':'license_required'},
+                               'quotes': {'status':'retrieved','failedCount':0}}}
+        self.assertEqual(retryable_stages(data),[])
+        record_refresh(data,dict(startedAt=now.isoformat(),finishedAt=now.isoformat(),
+                       trigger='schedule',schedule='0 3 * * *',retryableStages=[]))
+        self.assertIsNone(recovery_needed(data,'15 4 * * *',now))
+
     def test_reject_backdated_freeze(self):
         with tempfile.TemporaryDirectory() as folder:
             with patch.object(review,'SUNDAY_PICKS',Path(folder)/'sunday.json'):
