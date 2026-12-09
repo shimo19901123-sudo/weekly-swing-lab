@@ -327,6 +327,20 @@ class RefreshSafety(unittest.TestCase):
                                   clock=datetime(2026,12,9,21,tzinfo=review.JST))
                 self.assertFalse(review.SUNDAY_PICKS.exists())
 
+    def test_private_earnings_export_only_positive_dated_reports(self):
+        from personal_jquants import scheduled_earnings_rows
+        rows=[{'Code':'12340','PubDate':'2026-12-08','SchDate':'2026-12-10'},
+              {'Code':'12340','PubDate':'2026-12-08','SchDate':'2026-12-11'},
+              {'Code':'23450','PubDate':'2026-12-08','SchDate':''}]
+        result=scheduled_earnings_rows(rows,'2026-12-09','2026-12-11','2026-12-09')
+        self.assertEqual(len(result),1)
+        self.assertEqual(result[0]['earningsDate'],'2026-12-10')
+        self.assertEqual(result[0]['checkedStatus'],'scheduled')
+        self.assertEqual(scheduled_earnings_rows([],'2026-12-09','2026-12-11','2026-12-09'),[])
+        with self.assertRaises(ValueError):
+            scheduled_earnings_rows([dict(rows[0],PubDate='2026-12-10')],
+                                   '2026-12-09','2026-12-11','2026-12-09')
+
     def test_secondary_earnings_gate(self):
         self.assertTrue(review.earnings_in_week({'earningsSecondaryDates':['2026-12-09']},
             '2026-12-07', '2026-12-11'))
