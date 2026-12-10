@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-09T12:18:27+09:00",
+  "checkedAt": "2026-12-11T07:06:00+09:00",
   "basis": "マスター指示書14項の合格基準。部分機能の成功は全体合格としない。",
   "features": [
     {
@@ -21,13 +21,13 @@
       "name": "12時・18時の定期更新",
       "priority": 1,
       "status": "partial",
-      "verification": "通常の定期更新は成功。専用枠の記録・復旧を今回追加。",
+      "verification": "許容時間外の定時実行2件を保存確認（48435517826、48603226320）。補助復旧設定をmainへ統合。正常定時枠は未確認。",
       "lastSuccessAt": "2026-12-09T08:30:27.250133+09:00",
-      "latestError": null,
-      "blocker": "専用枠の完了記録なし",
-      "next": "定時枠と復旧枠を独立監視",
+      "latestError": "定時処理の許容時間外実行",
+      "blocker": "起動・待機の原因未確定",
+      "next": "定時・補助復旧の実運用証跡を確認",
       "acceptance": "12時・18時の実際の定期実行をそれぞれ確認",
-      "commitUrl": "https://github.com/shimo19901123-sudo/weekly-swing-lab/commit/2e42deecdbaf0da014bf769b463d25ec9fd65fe7"
+      "commitUrl": "https://github.com/shimo19901123-sudo/weekly-swing-lab/commit/1b2d8e0c2b500b438e38c043144186b13084f22f"
     },
     {
       "id": "rank",
@@ -125,13 +125,13 @@
       "name": "失敗検知と安全な復旧",
       "priority": 1,
       "status": "partial",
-      "verification": "同日3時間以内・重複防止の復旧判定テスト合格。実定期復旧は未検証。",
+      "verification": "Python 3.11/3.12品質テスト合格、13:43/19:47補助復旧をmainに統合。実運用未確認。",
       "lastSuccessAt": null,
       "latestError": null,
       "blocker": "実運用の復旧実行待ち",
-      "next": "13:15/19:25の実行・ログを確認",
+      "next": "既存復旧と補助復旧の実行・重複防止を確認",
       "acceptance": "障害検知と復旧実行の証跡を確認",
-      "commitUrl": "https://github.com/shimo19901123-sudo/weekly-swing-lab/commit/2e42deecdbaf0da014bf769b463d25ec9fd65fe7"
+      "commitUrl": "https://github.com/shimo19901123-sudo/weekly-swing-lab/commit/1b2d8e0c2b500b438e38c043144186b13084f22f"
     },
     {
       "id": "four_weeks",
@@ -176,6 +176,10 @@
     {
       "url": "https://github.com/shimo19901123-sudo/weekly-swing-lab/actions/runs/48220167330",
       "result": "個人用決算予定抽出を含む品質検証成功"
+    },
+    {
+      "url": "https://github.com/shimo19901123-sudo/weekly-swing-lab/actions/runs/48341995968",
+      "result": "Python 3.11/3.12品質テスト成功、補助復旧PR統合済み"
     }
   ],
   "nextPriority": [
