@@ -366,6 +366,19 @@ class RefreshSafety(unittest.TestCase):
         record_refresh(data,audit)
         self.assertEqual(len(data['outOfWindowRefreshLog']),1)
 
+    def test_secondary_watchdog_respects_existing_recovery(self):
+        from operations_health import record_refresh, recovery_needed
+        for cron, slot, hour, minute in [('43 4 * * *','12:00',13,43),
+                                         ('47 10 * * *','18:00',19,47)]:
+            now=datetime(2026,12,10,hour,minute,tzinfo=updater.JST)
+            data={}
+            self.assertEqual(recovery_needed(data,cron,now),slot)
+            audit=dict(startedAt=now.isoformat(),finishedAt=now.isoformat(),
+                       trigger='schedule',schedule=cron,status='completed')
+            record_refresh(data,audit,slot)
+            self.assertIsNone(recovery_needed(data,cron,now))
+            self.assertIsNone(recovery_needed({},cron,now.replace(hour=hour+2)))
+
     def test_reject_backdated_freeze(self):
         with tempfile.TemporaryDirectory() as folder:
             with patch.object(review,'SUNDAY_PICKS',Path(folder)/'sunday.json'):

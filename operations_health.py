@@ -7,7 +7,8 @@ from pathlib import Path
 
 JST=ZoneInfo('Asia/Tokyo')
 SLOTS={'0 3 * * *':'12:00','0 9 * * *':'18:00'}
-WATCHDOG={'15 4 * * *':'12:00','25 10 * * *':'18:00'}
+WATCHDOG={'15 4 * * *':'12:00','25 10 * * *':'18:00',
+          '43 4 * * *':'12:00','47 10 * * *':'18:00'}
 
 
 def slot_day(now, slot):
