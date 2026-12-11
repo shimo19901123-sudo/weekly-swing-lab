@@ -193,7 +193,7 @@
       "volumeRatio": 2.15,
       "volumeAvg20": 1314120,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance daily session bar",
+      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
       "ma5": 411.0,
       "ma25": 307.32,
       "ma75": 367.63,
@@ -322,8 +322,8 @@
       },
       "mondayOpen": 376.0,
       "mondayOpenDate": "2026-12-07",
-      "latestClose": 510.0,
-      "latestCloseDate": "2026-12-10",
+      "latestClose": 421.0,
+      "latestCloseDate": "2026-12-11",
       "technicalEvidence": {
         "asOf": "2026-12-04",
         "availableBars": 305,
@@ -1408,7 +1408,8 @@
       "latestQuoteVolume": 2147100,
       "latestQuoteStatus": "retrieved",
       "latestQuoteIsIntraday": true,
-      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary",
+      "fridayClose": 421.0
     },
     {
       "code": "265A",
@@ -1422,7 +1423,7 @@
       "volumeRatio": 1.55,
       "volumeAvg20": 232710,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance daily session bar",
+      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
       "ma5": 711.6,
       "ma25": 626.64,
       "ma75": 701.87,
@@ -1551,8 +1552,8 @@
       },
       "mondayOpen": 634.0,
       "mondayOpenDate": "2026-12-07",
-      "latestClose": 561.0,
-      "latestCloseDate": "2026-12-10",
+      "latestClose": 529.0,
+      "latestCloseDate": "2026-12-11",
       "technicalEvidence": {
         "asOf": "2026-12-04",
         "availableBars": 305,
@@ -2637,7 +2638,8 @@
       "latestQuoteVolume": 53600,
       "latestQuoteStatus": "retrieved",
       "latestQuoteIsIntraday": true,
-      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary",
+      "fridayClose": 529.0
     },
     {
       "code": "4371",
@@ -2651,7 +2653,7 @@
       "volumeRatio": 10.6,
       "volumeAvg20": 22315,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance daily session bar",
+      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
       "ma5": 1278.2,
       "ma25": 1320.52,
       "ma75": 1426.73,
@@ -2780,8 +2782,8 @@
       },
       "mondayOpen": 1535.0,
       "mondayOpenDate": "2026-12-07",
-      "latestClose": 1603.0,
-      "latestCloseDate": "2026-12-10",
+      "latestClose": 1600.0,
+      "latestCloseDate": "2026-12-11",
       "technicalEvidence": {
         "asOf": "2026-12-04",
         "availableBars": 305,
@@ -3874,7 +3876,8 @@
       "latestQuoteVolume": 16600,
       "latestQuoteStatus": "retrieved",
       "latestQuoteIsIntraday": true,
-      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary",
+      "fridayClose": 1600.0
     },
     {
       "code": "8783",
@@ -3897,7 +3900,7 @@
       "volumeRatio": 3.91,
       "volumeAvg20": 21930,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance daily session bar",
+      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
       "ma5": 1041.6,
       "ma25": 1039.88,
       "ma75": 1110.39,
@@ -4026,8 +4029,8 @@
       },
       "mondayOpen": 1098.0,
       "mondayOpenDate": "2026-12-07",
-      "latestClose": 997.0,
-      "latestCloseDate": "2026-12-10",
+      "latestClose": 969.0,
+      "latestCloseDate": "2026-12-11",
       "technicalEvidence": {
         "asOf": "2026-12-04",
         "availableBars": 305,
@@ -5112,7 +5115,8 @@
       "latestQuoteVolume": 6400,
       "latestQuoteStatus": "retrieved",
       "latestQuoteIsIntraday": true,
-      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary",
+      "fridayClose": 969.0
     },
     {
       "code": "6507",
@@ -5126,7 +5130,7 @@
       "volumeRatio": 1.41,
       "volumeAvg20": 397340,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance daily session bar",
+      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
       "ma5": 9344.0,
       "ma25": 9100.8,
       "ma75": 11470.93,
@@ -5255,8 +5259,8 @@
       },
       "mondayOpen": 10130.0,
       "mondayOpenDate": "2026-12-07",
-      "latestClose": 10220.0,
-      "latestCloseDate": "2026-12-10",
+      "latestClose": 9820.0,
+      "latestCloseDate": "2026-12-11",
       "technicalEvidence": {
         "asOf": "2026-12-04",
         "availableBars": 305,
@@ -6353,7 +6357,8 @@
       "latestQuoteVolume": 185700,
       "latestQuoteStatus": "retrieved",
       "latestQuoteIsIntraday": true,
-      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary",
+      "fridayClose": 9820.0
     },
     {
       "code": "4883",
@@ -6376,7 +6381,7 @@
       "volumeRatio": 0.56,
       "volumeAvg20": 13431875,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance daily session bar",
+      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
       "ma5": 928.8,
       "ma25": 1168.48,
       "ma75": 1505.67,
@@ -6505,8 +6510,8 @@
       },
       "mondayOpen": 891.0,
       "mondayOpenDate": "2026-12-07",
-      "latestClose": 812.0,
-      "latestCloseDate": "2026-12-10",
+      "latestClose": 784.0,
+      "latestCloseDate": "2026-12-11",
       "technicalEvidence": {
         "asOf": "2026-12-04",
         "availableBars": 305,
@@ -7599,7 +7604,8 @@
       "latestQuoteVolume": 1446000,
       "latestQuoteStatus": "retrieved",
       "latestQuoteIsIntraday": true,
-      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary",
+      "fridayClose": 784.0
     },
     {
       "code": "196A",
@@ -8852,7 +8858,7 @@
       "volumeRatio": 2.53,
       "volumeAvg20": 445695,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance daily session bar",
+      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
       "ma5": 3895.0,
       "ma25": 3602.52,
       "ma75": 3430.04,
@@ -8981,8 +8987,8 @@
       },
       "mondayOpen": 4350.0,
       "mondayOpenDate": "2026-12-07",
-      "latestClose": 4030.0,
-      "latestCloseDate": "2026-12-10",
+      "latestClose": 3750.0,
+      "latestCloseDate": "2026-12-11",
       "technicalEvidence": {
         "asOf": "2026-12-04",
         "availableBars": 305,
@@ -10067,7 +10073,8 @@
       "latestQuoteVolume": 248600,
       "latestQuoteStatus": "retrieved",
       "latestQuoteIsIntraday": true,
-      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary",
+      "fridayClose": 3750.0
     },
     {
       "code": "5341",
@@ -10090,7 +10097,7 @@
       "volumeRatio": 4.99,
       "volumeAvg20": 114780,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance daily session bar",
+      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
       "ma5": 2352.0,
       "ma25": 2437.2,
       "ma75": 3204.67,
@@ -10219,8 +10226,8 @@
       },
       "mondayOpen": 2745.0,
       "mondayOpenDate": "2026-12-07",
-      "latestClose": 2660.0,
-      "latestCloseDate": "2026-12-10",
+      "latestClose": 2479.0,
+      "latestCloseDate": "2026-12-11",
       "technicalEvidence": {
         "asOf": "2026-12-04",
         "availableBars": 305,
@@ -11305,7 +11312,8 @@
       "latestQuoteVolume": 57300,
       "latestQuoteStatus": "retrieved",
       "latestQuoteIsIntraday": true,
-      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary",
+      "fridayClose": 2479.0
     },
     {
       "code": "7717",
@@ -11319,7 +11327,7 @@
       "volumeRatio": 2.36,
       "volumeAvg20": 337720,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance daily session bar",
+      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
       "ma5": 4925.0,
       "ma25": 4517.8,
       "ma75": 5359.4,
@@ -11448,8 +11456,8 @@
       },
       "mondayOpen": 5370.0,
       "mondayOpenDate": "2026-12-07",
-      "latestClose": 6210.0,
-      "latestCloseDate": "2026-12-10",
+      "latestClose": 5940.0,
+      "latestCloseDate": "2026-12-11",
       "technicalEvidence": {
         "asOf": "2026-12-04",
         "availableBars": 305,
@@ -12548,7 +12556,8 @@
       "latestQuoteVolume": 517500,
       "latestQuoteStatus": "retrieved",
       "latestQuoteIsIntraday": true,
-      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary",
+      "fridayClose": 5940.0
     },
     {
       "code": "4890",
@@ -13831,7 +13840,7 @@
       "volumeRatio": 1.69,
       "volumeAvg20": 238595,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance daily session bar",
+      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
       "ma5": 1008.2,
       "ma25": 1006.04,
       "ma75": 1326.96,
@@ -13962,8 +13971,8 @@
       "earningsSource": "Traders-web earnings calendar (partial listing); confirm company IR",
       "mondayOpen": 1085.0,
       "mondayOpenDate": "2026-12-07",
-      "latestClose": 1087.0,
-      "latestCloseDate": "2026-12-10",
+      "latestClose": 1056.0,
+      "latestCloseDate": "2026-12-11",
       "technicalEvidence": {
         "asOf": "2026-12-04",
         "availableBars": 305,
@@ -15047,7 +15056,8 @@
       "latestQuoteVolume": 163100,
       "latestQuoteStatus": "retrieved",
       "latestQuoteIsIntraday": true,
-      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary",
+      "fridayClose": 1056.0
     },
     {
       "code": "3132",
@@ -15061,7 +15071,7 @@
       "volumeRatio": 2.12,
       "volumeAvg20": 1817175,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance daily session bar",
+      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
       "ma5": 3292.8,
       "ma25": 3171.36,
       "ma75": 3704.09,
@@ -15190,8 +15200,8 @@
       },
       "mondayOpen": 3580.0,
       "mondayOpenDate": "2026-12-07",
-      "latestClose": 3334.0,
-      "latestCloseDate": "2026-12-10",
+      "latestClose": 3159.0,
+      "latestCloseDate": "2026-12-11",
       "technicalEvidence": {
         "asOf": "2026-12-04",
         "availableBars": 305,
@@ -16288,7 +16298,8 @@
       "latestQuoteVolume": 822000,
       "latestQuoteStatus": "retrieved",
       "latestQuoteIsIntraday": true,
-      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary",
+      "fridayClose": 3159.0
     },
     {
       "code": "4062",
@@ -16302,7 +16313,7 @@
       "volumeRatio": 1.86,
       "volumeAvg20": 30137140,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance daily session bar",
+      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
       "ma5": 6036.8,
       "ma25": 6191.04,
       "ma75": 8913.82,
@@ -16431,8 +16442,8 @@
       },
       "mondayOpen": 6152.0,
       "mondayOpenDate": "2026-12-07",
-      "latestClose": 5874.0,
-      "latestCloseDate": "2026-12-10",
+      "latestClose": 5379.0,
+      "latestCloseDate": "2026-12-11",
       "technicalEvidence": {
         "asOf": "2026-12-04",
         "availableBars": 305,
@@ -17529,7 +17540,8 @@
       "latestQuoteVolume": 24740100,
       "latestQuoteStatus": "retrieved",
       "latestQuoteIsIntraday": true,
-      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary",
+      "fridayClose": 5379.0
     },
     {
       "code": "4493",
@@ -17543,7 +17555,7 @@
       "volumeRatio": 4.56,
       "volumeAvg20": 1088330,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance daily session bar",
+      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
       "ma5": 1876.4,
       "ma25": 2180.44,
       "ma75": 2312.4,
@@ -17672,8 +17684,8 @@
       },
       "mondayOpen": 2024.0,
       "mondayOpenDate": "2026-12-07",
-      "latestClose": 2029.0,
-      "latestCloseDate": "2026-12-10",
+      "latestClose": 1960.0,
+      "latestCloseDate": "2026-12-11",
       "technicalEvidence": {
         "asOf": "2026-12-04",
         "availableBars": 305,
@@ -18758,7 +18770,8 @@
       "latestQuoteVolume": 519700,
       "latestQuoteStatus": "retrieved",
       "latestQuoteIsIntraday": true,
-      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary",
+      "fridayClose": 1960.0
     },
     {
       "code": "5256",
@@ -20011,7 +20024,7 @@
       "volumeRatio": 2.81,
       "volumeAvg20": 194945,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance daily session bar",
+      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
       "ma5": 6568.0,
       "ma25": 5738.8,
       "ma75": 5468.6,
@@ -20140,8 +20153,8 @@
       },
       "mondayOpen": 7480.0,
       "mondayOpenDate": "2026-12-07",
-      "latestClose": 7880.0,
-      "latestCloseDate": "2026-12-10",
+      "latestClose": 7710.0,
+      "latestCloseDate": "2026-12-11",
       "technicalEvidence": {
         "asOf": "2026-12-04",
         "availableBars": 305,
@@ -21217,7 +21230,8 @@
       "latestQuoteVolume": 191600,
       "latestQuoteStatus": "retrieved",
       "latestQuoteIsIntraday": true,
-      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary",
+      "fridayClose": 7710.0
     },
     {
       "code": "155A",
@@ -22464,7 +22478,7 @@
       "volumeRatio": 1.25,
       "volumeAvg20": 1631265,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance daily session bar",
+      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
       "ma5": 9740.0,
       "ma25": 8092.8,
       "ma75": 6239.2,
@@ -22593,8 +22607,8 @@
       },
       "mondayOpen": 10120.0,
       "mondayOpenDate": "2026-12-07",
-      "latestClose": 10360.0,
-      "latestCloseDate": "2026-12-10",
+      "latestClose": 9560.0,
+      "latestCloseDate": "2026-12-11",
       "technicalEvidence": {
         "asOf": "2026-12-04",
         "availableBars": 305,
@@ -23693,7 +23707,8 @@
       "latestQuoteVolume": 1087900,
       "latestQuoteStatus": "retrieved",
       "latestQuoteIsIntraday": true,
-      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary",
+      "fridayClose": 9560.0
     },
     {
       "code": "402A",
@@ -23716,7 +23731,7 @@
       "volumeRatio": 1.6,
       "volumeAvg20": 145950,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance daily session bar",
+      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
       "ma5": 533.2,
       "ma25": 654.28,
       "ma75": 858.84,
@@ -23845,8 +23860,8 @@
       },
       "mondayOpen": 590.0,
       "mondayOpenDate": "2026-12-07",
-      "latestClose": 603.0,
-      "latestCloseDate": "2026-12-10",
+      "latestClose": 609.0,
+      "latestCloseDate": "2026-12-11",
       "technicalEvidence": {
         "asOf": "2026-12-04",
         "availableBars": 305,
@@ -24931,7 +24946,8 @@
       "latestQuoteVolume": 88600,
       "latestQuoteStatus": "retrieved",
       "latestQuoteIsIntraday": true,
-      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary",
+      "fridayClose": 609.0
     },
     {
       "code": "584A",
@@ -24945,7 +24961,7 @@
       "volumeRatio": 1.44,
       "volumeAvg20": 66145,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance daily session bar",
+      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
       "ma5": 1540.2,
       "ma25": 1719.24,
       "ma75": 2265.75,
@@ -25071,8 +25087,8 @@
       },
       "mondayOpen": 1641.0,
       "mondayOpenDate": "2026-12-07",
-      "latestClose": 1575.0,
-      "latestCloseDate": "2026-12-10",
+      "latestClose": 1494.0,
+      "latestCloseDate": "2026-12-11",
       "technicalEvidence": {
         "asOf": "2026-12-04",
         "availableBars": 111,
@@ -26738,7 +26754,8 @@
       "latestQuoteVolume": 26500,
       "latestQuoteStatus": "retrieved",
       "latestQuoteIsIntraday": true,
-      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary",
+      "fridayClose": 1494.0
     },
     {
       "code": "6864",
@@ -26752,7 +26769,7 @@
       "volumeRatio": 6.14,
       "volumeAvg20": 55020,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance daily session bar",
+      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
       "ma5": 1458.6,
       "ma25": 1410.12,
       "ma75": 1514.21,
@@ -26881,8 +26898,8 @@
       },
       "mondayOpen": 1640.0,
       "mondayOpenDate": "2026-12-07",
-      "latestClose": 1592.0,
-      "latestCloseDate": "2026-12-10",
+      "latestClose": 1558.0,
+      "latestCloseDate": "2026-12-11",
       "technicalEvidence": {
         "asOf": "2026-12-04",
         "availableBars": 305,
@@ -27975,7 +27992,8 @@
       "latestQuoteVolume": 77500,
       "latestQuoteStatus": "retrieved",
       "latestQuoteIsIntraday": true,
-      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary",
+      "fridayClose": 1558.0
     },
     {
       "code": "6181",
@@ -27998,7 +28016,7 @@
       "volumeRatio": 1.39,
       "volumeAvg20": 439305,
       "priceAsOf": "2026-12-04",
-      "priceSource": "Yahoo Finance daily session bar",
+      "priceSource": "Yahoo Finance via yfinance (非公式・要照合)",
       "ma5": 267.4,
       "ma25": 265.76,
       "ma75": 270.48,
@@ -28127,8 +28145,8 @@
       },
       "mondayOpen": 282.0,
       "mondayOpenDate": "2026-12-07",
-      "latestClose": 274.0,
-      "latestCloseDate": "2026-12-10",
+      "latestClose": 273.0,
+      "latestCloseDate": "2026-12-11",
       "technicalEvidence": {
         "asOf": "2026-12-04",
         "availableBars": 305,
@@ -29212,12 +29230,13 @@
       "latestQuoteVolume": 208800,
       "latestQuoteStatus": "retrieved",
       "latestQuoteIsIntraday": true,
-      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary"
+      "latestQuoteSource": "Yahoo Finance daily bar; delayed or preliminary",
+      "fridayClose": 273.0
     }
   ],
   "gainFallbackEnabled": true,
   "rankingCoverageMinPct": 16.6,
-  "quotesCheckedAt": "2026-12-12T03:45:31.932341+09:00",
+  "quotesCheckedAt": "2026-12-12 08:57 JST",
   "quoteSource": "Yahoo Finance via unofficial yfinance (best effort)",
   "refreshStages": {
     "earningsListing": {
