@@ -1,7 +1,7 @@
 {
   "version": 1,
   "status": "insufficient_data",
-  "totalCompleteWeeks": 1,
+  "totalCompleteWeeks": 0,
   "minimumWeeks": 16,
   "weights": {},
   "appliedChanges": [],
@@ -11,5 +11,241 @@
     "初期参考週や未確定価格は学習除外",
     "4週間の時間順ホールドアウトが基準を上回る場合に限り小幅に補正"
   ],
-  "generatedAt": "2026-12-05 04:45 JST"
+  "learningPolicyVersion": 2,
+  "performance": {
+    "trades": 5,
+    "winRatePct": 100.0,
+    "grossProfit100Total": 25900.0,
+    "averageProfit": 5180.0,
+    "averageLoss": null,
+    "profitFactor": null,
+    "expectancy100": 5180.0,
+    "completeWeeks": 1,
+    "excludedInvalidWeeks": 0,
+    "weeklyRealizedDrawdownYen": 0.0,
+    "byFeature": {
+      "above_ma200=false": {
+        "trades": 2,
+        "winRatePct": 100.0,
+        "grossProfit100Total": 5300.0,
+        "averageProfit": 2650.0,
+        "averageLoss": null,
+        "profitFactor": null,
+        "expectancy100": 2650.0
+      },
+      "above_ma200=true": {
+        "trades": 3,
+        "winRatePct": 100.0,
+        "grossProfit100Total": 20600.0,
+        "averageProfit": 6866.67,
+        "averageLoss": null,
+        "profitFactor": null,
+        "expectancy100": 6866.67
+      },
+      "ma_uptrend=true": {
+        "trades": 5,
+        "winRatePct": 100.0,
+        "grossProfit100Total": 25900.0,
+        "averageProfit": 5180.0,
+        "averageLoss": null,
+        "profitFactor": null,
+        "expectancy100": 5180.0
+      },
+      "rsi_balanced=true": {
+        "trades": 5,
+        "winRatePct": 100.0,
+        "grossProfit100Total": 25900.0,
+        "averageProfit": 5180.0,
+        "averageLoss": null,
+        "profitFactor": null,
+        "expectancy100": 5180.0
+      },
+      "rsi_hot=false": {
+        "trades": 5,
+        "winRatePct": 100.0,
+        "grossProfit100Total": 25900.0,
+        "averageProfit": 5180.0,
+        "averageLoss": null,
+        "profitFactor": null,
+        "expectancy100": 5180.0
+      },
+      "volume_expansion=true": {
+        "trades": 5,
+        "winRatePct": 100.0,
+        "grossProfit100Total": 25900.0,
+        "averageProfit": 5180.0,
+        "averageLoss": null,
+        "profitFactor": null,
+        "expectancy100": 5180.0
+      }
+    },
+    "weeklySeries": [
+      {
+        "date": "2026-11-13",
+        "profit": 25900.0,
+        "cumulative": 25900.0
+      }
+    ],
+    "monthlyProfit": {
+      "2026-11": 25900.0
+    },
+    "annualProfit": {
+      "2026": 25900.0
+    },
+    "research": {
+      "completeWeeks": 1,
+      "trades": 5,
+      "skippedInvalidReports": 0,
+      "groups": [
+        {
+          "kind": "methodEvidence",
+          "key": "dow",
+          "state": "unavailable",
+          "trades": 5,
+          "weeks": 1,
+          "winRatePct": 100.0,
+          "meanProfit100": 5180.0,
+          "totalProfit100": 25900.0,
+          "sampleStatus": "insufficient"
+        },
+        {
+          "kind": "methodEvidence",
+          "key": "future",
+          "state": "unavailable",
+          "trades": 5,
+          "weeks": 1,
+          "winRatePct": 100.0,
+          "meanProfit100": 5180.0,
+          "totalProfit100": 25900.0,
+          "sampleStatus": "insufficient"
+        },
+        {
+          "kind": "methodEvidence",
+          "key": "haru",
+          "state": "unavailable",
+          "trades": 5,
+          "weeks": 1,
+          "winRatePct": 100.0,
+          "meanProfit100": 5180.0,
+          "totalProfit100": 25900.0,
+          "sampleStatus": "insufficient"
+        },
+        {
+          "kind": "methodEvidence",
+          "key": "keith",
+          "state": "unavailable",
+          "trades": 5,
+          "weeks": 1,
+          "winRatePct": 100.0,
+          "meanProfit100": 5180.0,
+          "totalProfit100": 25900.0,
+          "sampleStatus": "insufficient"
+        },
+        {
+          "kind": "methodEvidence",
+          "key": "pullback",
+          "state": "unavailable",
+          "trades": 5,
+          "weeks": 1,
+          "winRatePct": 100.0,
+          "meanProfit100": 5180.0,
+          "totalProfit100": 25900.0,
+          "sampleStatus": "insufficient"
+        },
+        {
+          "kind": "methodEvidence",
+          "key": "sakata",
+          "state": "unavailable",
+          "trades": 5,
+          "weeks": 1,
+          "winRatePct": 100.0,
+          "meanProfit100": 5180.0,
+          "totalProfit100": 25900.0,
+          "sampleStatus": "insufficient"
+        },
+        {
+          "kind": "methodEvidence",
+          "key": "sector",
+          "state": "unavailable",
+          "trades": 5,
+          "weeks": 1,
+          "winRatePct": 100.0,
+          "meanProfit100": 5180.0,
+          "totalProfit100": 25900.0,
+          "sampleStatus": "insufficient"
+        },
+        {
+          "kind": "methodEvidence",
+          "key": "short",
+          "state": "unavailable",
+          "trades": 5,
+          "weeks": 1,
+          "winRatePct": 100.0,
+          "meanProfit100": 5180.0,
+          "totalProfit100": 25900.0,
+          "sampleStatus": "insufficient"
+        },
+        {
+          "kind": "pattern",
+          "key": "三川（トリプルボトム）",
+          "state": "matched",
+          "trades": 1,
+          "weeks": 1,
+          "winRatePct": 100.0,
+          "meanProfit100": 5300.0,
+          "totalProfit100": 5300.0,
+          "sampleStatus": "insufficient"
+        },
+        {
+          "kind": "pattern",
+          "key": "上放れタスキ",
+          "state": "matched",
+          "trades": 2,
+          "weeks": 1,
+          "winRatePct": 100.0,
+          "meanProfit100": 6300.0,
+          "totalProfit100": 12600.0,
+          "sampleStatus": "insufficient"
+        },
+        {
+          "kind": "pattern",
+          "key": "下影陰線",
+          "state": "matched",
+          "trades": 1,
+          "weeks": 1,
+          "winRatePct": 100.0,
+          "meanProfit100": 4700.0,
+          "totalProfit100": 4700.0,
+          "sampleStatus": "insufficient"
+        },
+        {
+          "kind": "pattern",
+          "key": "逆三尊",
+          "state": "matched",
+          "trades": 1,
+          "weeks": 1,
+          "winRatePct": 100.0,
+          "meanProfit100": 4700.0,
+          "totalProfit100": 4700.0,
+          "sampleStatus": "insufficient"
+        },
+        {
+          "kind": "pattern",
+          "key": "陽のトンカチ",
+          "state": "matched",
+          "trades": 1,
+          "weeks": 1,
+          "winRatePct": 100.0,
+          "meanProfit100": 3300.0,
+          "totalProfit100": 3300.0,
+          "sampleStatus": "insufficient"
+        }
+      ],
+      "note": "事前固定・学習対象・完全な週の選定時証拠のみ。手法欄は証拠の状態別で売買シグナルの勝率ではない。足型は重複集計。30取引かつ16週未満は標本不足。閾値を満たしても優位性の証明ではなく、学習加点なし。"
+    },
+    "maxWinningWeeks": 1,
+    "maxLosingWeeks": 0,
+    "limitations": "税・手数料前の100株紙上損益。最大下落額は週末確定損益の累積値から算出し、日中の最大ドローダウンではない。少数標本のため戦略優位性の証明ではない。"
+  },
+  "generatedAt": "2026-12-12 13:18 JST"
 }
