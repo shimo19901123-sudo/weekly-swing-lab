@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "checkedAt": "2026-12-11T07:06:00+09:00",
+  "checkedAt": "2026-12-12T09:31:00+09:00",
   "basis": "マスター指示書14項の合格基準。部分機能の成功は全体合格としない。",
   "features": [
     {
@@ -21,9 +21,9 @@
       "name": "12時・18時の定期更新",
       "priority": 1,
       "status": "partial",
-      "verification": "許容時間外の定時実行2件を保存確認（48435517826、48603226320）。補助復旧設定をmainへ統合。正常定時枠は未確認。",
+      "verification": "12月12日03:45の12時用実行は許容時間外。正常枠記録なし。",
       "lastSuccessAt": "2026-12-09T08:30:27.250133+09:00",
-      "latestError": "定時処理の許容時間外実行",
+      "latestError": "許容時間外実行継続",
       "blocker": "起動・待機の原因未確定",
       "next": "定時・補助復旧の実運用証跡を確認",
       "acceptance": "12時・18時の実際の定期実行をそれぞれ確認",
@@ -34,11 +34,11 @@
       "name": "ランキングから日曜固定",
       "priority": 1,
       "status": "blocked",
-      "verification": "ランキング50件保存。直近日曜の固定記録なし。",
+      "verification": "12月12日朝の保存ランキングは12月4日。12月11日基準未反映。freezeの直近金曜チェックをコード確認。",
       "lastSuccessAt": null,
       "latestError": null,
       "blocker": "許諾済みランキング取得元が未確立",
-      "next": "取得契約または適法な個人用環境で新規週を実行",
+      "next": "日曜選定前に許諾済み12月11日ランキングを取得。未取得なら固定しない。",
       "acceptance": "新規確定ランキングから取引開始前に固定",
       "commitUrl": "https://github.com/shimo19901123-sudo/weekly-swing-lab/commit/276de4d7a909336c8bc184bdcfd3a1dc47172664"
     },
@@ -189,5 +189,14 @@
     "次の新規週の固定・通知・成績を照合"
   ],
   "setupGuide": "AUTOMATION_SETUP.md",
-  "publicPageVerification": "Web経由の公開ページ・data.jsonのアクセス検証不可。実機表示未確認。"
+  "publicPageVerification": "Web経由の公開ページ・data.jsonのアクセス検証不可。実機表示未確認。",
+  "releaseCheckpoint": {
+    "targetSunday": "2026-12-13",
+    "deadlineJST": "21:00",
+    "tradeMonday": "2026-12-14",
+    "requiredRankingDate": "2026-12-11",
+    "status": "blocked",
+    "reason": "最新ランキングと必須情報未確認",
+    "policy": "新機能追加を区切り、許諾済み取得と事前固定の検証を優先。古いランキングや事後固定は禁止。"
+  }
 }
