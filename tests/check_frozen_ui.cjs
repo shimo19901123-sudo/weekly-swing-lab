@@ -31,3 +31,6 @@ assert.equal(check({...review,earningsReviewSource:'http://example.com/ir'}),fal
 assert.equal(check({...review,earningsReviewSource:'https://user:pass@example.com/ir'}),false);
 assert.equal(check(review,'2026-12-05'),false);
 console.log('IR review URL, date, period and cutoff checks passed');
+
+// Keep PWA checks in the existing read-only CI entry point.
+require('./check_pwa.cjs');
