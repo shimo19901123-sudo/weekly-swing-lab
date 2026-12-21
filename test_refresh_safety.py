@@ -422,5 +422,71 @@ class RefreshSafety(unittest.TestCase):
         self.assertFalse(review.confirmed_candidate(row, '2026-12-04'))
 
 
+
+class RankingRecoveryTests(unittest.TestCase):
+    def now(self, day=21, hour=18):
+        return datetime(2026,12,day,hour,tzinfo=updater.JST)
+
+    def test_friday_publication_cutoff(self):
+        self.assertEqual(updater.expected_ranking_date(self.now(18,18)),'2026-12-11')
+        self.assertEqual(updater.expected_ranking_date(self.now(18,21)),'2026-12-18')
+        self.assertEqual(updater.expected_ranking_date(self.now()),'2026-12-18')
+
+    def test_blocked_records_reason_without_contact_or_replacing_ranking(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'data.json'
+            before={'asOf':'2026-12-04','candidates':[{'code':'1234'}]}
+            path.write_text(json.dumps(before))
+            with patch.object(updater,'DATA',path), patch.dict('os.environ',{'TRADERS_REPUBLICATION_AUTHORIZED':''}), patch.object(updater,'friday_update') as attempt:
+                result=updater.ranking_refresh_if_needed(self.now())
+                self.assertEqual(result['status'],'license_required')
+                self.assertEqual(result['expectedAsOf'],'2026-12-18')
+                self.assertEqual(updater.ranking_refresh_if_needed(self.now()),result)
+                attempt.assert_not_called()
+                saved=json.loads(path.read_text())
+                self.assertEqual(saved['candidates'],before['candidates'])
+                self.assertEqual(saved['asOf'],before['asOf'])
+
+    def test_retry_after_three_hours_and_right_away_after_permission(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'data.json'
+            path.write_text(json.dumps({'asOf':'2026-12-04','candidates':[]}))
+            with patch.object(updater,'DATA',path), patch.object(updater,'friday_update',side_effect=ValueError('network fixture')) as attempt:
+                with patch.dict('os.environ',{'TRADERS_REPUBLICATION_AUTHORIZED':''}):
+                    updater.ranking_refresh_if_needed(self.now(hour=12))
+                with patch.dict('os.environ',{'TRADERS_REPUBLICATION_AUTHORIZED':'true'}):
+                    self.assertEqual(updater.ranking_refresh_if_needed(self.now(hour=12))['status'],'failed')
+                    updater.ranking_refresh_if_needed(self.now(hour=13))
+                    self.assertEqual(attempt.call_count,1)
+                    updater.ranking_refresh_if_needed(self.now(hour=15))
+                    self.assertEqual(attempt.call_count,2)
+                    self.assertEqual(json.loads(path.read_text())['asOf'],'2026-12-04')
+
+    def test_market_fallback_when_all_page_fails(self):
+        row=lambda code, market:{'code':code,'market':market,'close':1000,'gainPct':8}
+        pages=[ValueError('unavailable'),('2026-12-18',[row('1234','P')]),
+               ('2026-12-11',[row('2345','S')]),('2026-12-18',[row('3456','G')])]
+        with patch.dict('os.environ',{'TRADERS_REPUBLICATION_AUTHORIZED':'true'}),patch.object(updater,'parse_ranking',side_effect=pages):
+            coverage={}
+            date,rows=updater.fetch_weekly_universe(coverage,lambda url:'fixture',expected_asof='2026-12-18')
+            self.assertEqual(date,'2026-12-18')
+            self.assertEqual([s['code'] for s in rows],['1234','3456'])
+            self.assertEqual(coverage['pages'][2]['status'],'failed')
+
+    def test_valid_ranking_without_candidates_is_saved_before_enrichment(self):
+        with tempfile.TemporaryDirectory() as folder:
+            d=Path(folder)/'data.json';a=Path(folder)/'archive.json'
+            d.write_text(json.dumps({'asOf':'2026-12-04','candidates':[]}))
+            row={'code':'1234','close':200,'gainPct':40,'market':'P'}
+            with patch.object(updater,'DATA',d),patch.object(updater,'ARCHIVE',a),patch.object(updater,'fetch_weekly_universe',return_value=('2026-12-18',[row])),patch.object(updater,'maybe_price_history') as tech:
+                updater.friday_update(self.now())
+                self.assertEqual(json.loads(d.read_text())['asOf'],'2026-12-18')
+                self.assertEqual(json.loads(a.read_text())[0]['asOf'],'2026-12-04')
+                tech.assert_not_called()
+
+    def test_batch_rotates_unattempted_candidates(self):
+        rows=[{'code':str(i),'technicalCheckedAt':'2026-12-20T20:00:00+09:00'} for i in range(40)]+[{'code':'9999'}]
+        self.assertEqual(updater.technical_batch(rows,'2026-12-18',1)[0]['code'],'9999')
+
 if __name__ == '__main__':
     unittest.main()

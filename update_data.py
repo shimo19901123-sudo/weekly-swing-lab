@@ -95,40 +95,36 @@ def parse_ranking(html: str) -> tuple[str, list[dict]]:
     return asof,stocks
 
 
-def fetch_weekly_universe(coverage=None, fetcher=None):
-    """Combine verified market paths; partial coverage never means overall top 300."""
+def fetch_weekly_universe(coverage=None, fetcher=None, expected_asof=None):
+    """Try every licensed market independently; never mix dates or conflicting rows."""
     if os.environ.get('TRADERS_REPUBLICATION_AUTHORIZED') != 'true':
         raise PermissionError('Traders-web republication permission not confirmed: https://www.traders.co.jp/service/desclaimer')
     fetcher = fetcher or fetch_html
     coverage = coverage if coverage is not None else {}
-    asof, stocks = parse_ranking(fetcher(RANK_URL))
-    seen = {s['code']: s for s in stocks}
-    coverage.update(target=300, source=RANK_URL, preferredSourceStatus='Kabumap authorized feed unavailable',
-                    pages=[{'market':'all','asOf':asof,'count':len(stocks),'status':'retrieved','url':RANK_URL}])
-    for market, expected in (('tp','P'), ('ts','S'), ('tg','G')):
-        url = RANK_URL.replace('/week/all/all', '/week/'+market+'/all')
+    asof, seen = expected_asof, {}
+    coverage.update(target=300, source=RANK_URL, preferredSourceStatus='Kabumap authorized feed unavailable', pages=[])
+    for market, expected in (('all',None), ('tp','P'), ('ts','S'), ('tg','G')):
+        url = RANK_URL if market=='all' else RANK_URL.replace('/week/all/all', '/week/'+market+'/all')
         item = {'market':market,'url':url}
         try:
             day, rows = parse_ranking(fetcher(url))
             item.update(asOf=day,count=len(rows))
-            if day != asof or any(row['market'] != expected for row in rows):
+            if (asof and day != asof) or (expected and any(row['market'] != expected for row in rows)):
                 raise ValueError('Date or market mismatch')
+            if any(row['code'] in seen and any(seen[row['code']][k] != row[k] for k in ('market','close','gainPct')) for row in rows):
+                raise ValueError('Conflicting duplicate quote')
+            asof = asof or day
             for row in rows:
-                old = seen.get(row['code'])
-                if old and (old['close'] != row['close'] or old['gainPct'] != row['gainPct']):
-                    raise ValueError('Conflicting duplicate quote')
-            for row in rows:
-                if row['code'] not in seen:
-                    stocks.append(row)
-                    seen[row['code']] = row
+                seen.setdefault(row['code'],row)
             item['status']='retrieved'
         except Exception as exc:
             item.update(status='failed',error=str(exc)[:180])
         coverage['pages'].append(item)
-    stocks.sort(key=lambda row: (-row['gainPct'],row['code']))
-    stocks=stocks[:300]
+    stocks=sorted(seen.values(),key=lambda row: (-row['gainPct'],row['code']))[:300]
     coverage.update(count=len(stocks),shortfall=max(0,300-len(stocks)),
                     scope='union of retrieved market lists; not verified overall top 300')
+    if not stocks:
+        raise RuntimeError('No same-date ranking rows: '+ '; '.join(x['market']+': '+x.get('error','') for x in coverage['pages']))
     return asof, stocks
 
 
@@ -377,41 +373,44 @@ def enrich_earnings_secondary(stocks, asof):
             print(f"[WARN] Earnings calendar {stock['code']}: {exc}", file=sys.stderr)
 
 
-def friday_update():
-    now=datetime.now(JST)
-    expected=(now.date()-timedelta(days=(now.weekday()-4)%7)).isoformat()
-    coverage={}
-    asof,stocks=fetch_weekly_universe(coverage)
+def expected_ranking_date(now):
+    # The provider's Friday ranking is scheduled for 20:20 JST; do not request
+    # today's unfinished ranking before then. Holiday changes remain unverified.
+    now=now.astimezone(JST)
+    delta=(now.weekday()-4)%7
+    if delta==0 and (now.hour,now.minute)<(20,20):
+        delta=7
+    return (now.date()-timedelta(days=delta)).isoformat()
+
+
+def friday_update(now=None, coverage=None):
+    now=now or datetime.now(JST)
+    expected=expected_ranking_date(now)
+    coverage={} if coverage is None else coverage
+    asof,stocks=fetch_weekly_universe(coverage,expected_asof=expected)
     if asof!=expected:
         raise RuntimeError(f'Stale ranking {asof}; expected {expected} (no overwrite)')
+    saved={}
     if DATA.exists():
         saved=json.loads(DATA.read_text())
         if saved.get('asOf','')>asof:
             raise RuntimeError('Refusing to overwrite a newer ranking')
         if saved.get('asOf')==asof:
+            if len(stocks)<len(saved.get('candidates',[])):
+                raise RuntimeError('New ranking coverage is smaller than saved same-date data; preserving previous rows')
             print(f'[INFO] Ranking {asof} already saved; refreshing enrichment')
             previous = {x['code']: x for x in saved.get('candidates', [])}
-            stocks = [{**{k:v for k,v in previous.get(x['code'], {}).items() if k not in ('volumeDay','turnoverThousand','volumeDayAsOf','turnoverBasis')}, **x} for x in stocks]
-    # User-authorized fallback bands; retain strict candidates first.
-    eligible = [s for s in stocks if 3 <= s['gainPct'] <= 25 and s['close'] >= 250]
-    def tier(s):
-        g=s['gainPct']
-        return next((i for i,(lo,hi) in enumerate(((5,12),(5,15),(5,20),(3,25))) if lo<=g<=hi),4)
-    eligible.sort(key=tier)
-    if not eligible:
-        raise RuntimeError('No candidates in authorized fallback bands; existing data preserved')
-    for s in eligible[:40]:
-        try:s.update(maybe_price_history(s['code'],asof))
-        except Exception as exc:print(f"[WARN] technicals for {s['code']}: {exc}",file=sys.stderr)
+            # Same date and price only; a corrected close invalidates derived evidence.
+            stocks=[{**(previous.get(x['code'],{}) if previous.get(x['code'],{}).get('close')==x['close'] and previous.get(x['code'],{}).get('gainPct')==x['gainPct'] else {}),**x} for x in stocks]
+    # Save the verified ranking independently, even with zero eligible names.
+    # Subsequent daily mode enriches bounded batches; one optional provider
+    # must never prevent publication of the ranking itself.
     for stock in stocks:
-        stock['dailyLiquidityVerified'] = bool(stock.get('volumeDayAsOf') == asof and stock.get('volumeDay', 0) >= 10000 and stock.get('turnoverThousand', 0) >= 50000 and stock.get('close', 0) >= 250)
-    enrich_earnings(stocks)
-    enrich_earnings_secondary(eligible[:40], asof)
-    enrich_sector_metadata(eligible[:40], asof)
-    refresh_margin(eligible[:40])
-    refresh_shorts(eligible[:40])
+        stock['dailyLiquidityVerified']=bool(stock.get('volumeDayAsOf')==asof and stock.get('volumeDay',0)>=10000 and stock.get('turnoverThousand',0)>=50000 and stock.get('close',0)>=250)
     out={"asOf":asof,"source":"traders.co.jp weekly ranking; Yahoo Finance charts where available", "sourceStatus":"automatic-partial","lastCheckedAt":now.strftime('%Y-%m-%d %H:%M JST'), "candidates":stocks,"gainFallbackEnabled":True,"rankingCoverageCount":len(stocks),"rankingCoverageTarget":300,"rankingCoverage":coverage,"rankingCoverageMinPct":min(s['gainPct'] for s in stocks)}
-    assert len(out['candidates'])>=10
+    # Preserve same-week quote/evidence metadata and cross-week operational logs.
+    carry=saved if saved.get('asOf')==asof else {k:saved[k] for k in ('slotExecutionLog','outOfWindowRefreshLog','scheduledRefreshHistory') if k in saved}
+    out={**carry,**out}
     if DATA.exists():
         old=json.loads(DATA.read_text())
         if old.get('asOf') != asof:
@@ -423,11 +422,11 @@ def friday_update():
     print(f'[OK] Friday ranking updated: {asof}, {len(stocks)} stocks')
 
 
-def refresh_targets(stocks):
+def refresh_targets(stocks, limit=40):
     def tier(s):
         g=s.get('gainPct',0)
         return next((i for i,(lo,hi) in enumerate(((5,12),(5,15),(5,20),(3,25))) if lo<=g<=hi),4)
-    return sorted((s for s in stocks if 3<=s.get('gainPct',0)<=25 and s.get('close',0)>=250),key=tier)[:40]
+    return sorted((s for s in stocks if 3<=s.get('gainPct',0)<=25 and s.get('close',0)>=250),key=tier)[:limit]
 
 
 def refresh_week_quotes(data, now=None, history_fn=None):
@@ -573,7 +572,59 @@ def refresh_live_candle_coverage(data):
         stock['candleAnalysis']=result
 
 
+def ranking_refresh_if_needed(now=None, force=False):
+    """Keep ranking freshness separate from daily quotes. Never bypass licensing."""
+    now=(now or datetime.now(JST)).astimezone(JST)
+    expected=expected_ranking_date(now)
+    saved=json.loads(DATA.read_text()) if DATA.exists() else {}
+    previous=saved.get('rankingRefreshAudit') or {}
+    coverage=saved.get('rankingCoverage') or {}
+    failed_pages=any(x.get('status')!='retrieved' for x in coverage.get('pages',[]))
+    permission=os.environ.get('TRADERS_REPUBLICATION_AUTHORIZED')=='true'
+    fresh=saved.get('asOf')==expected and saved.get('sourceStatus')!='historical-reference'
+    if permission and fresh and not failed_pages and not force and previous.get('expectedAsOf')==expected and previous.get('status') in ('retrieved','partial'):
+        return previous or {'status':'retrieved' if len(saved.get('candidates',[]))>=300 else 'partial'}
+    # Blocked sources are not contacted. Record once per week, then reconsider
+    # automatically if the authorized configuration changes.
+    if not permission and previous.get('status')=='license_required' and previous.get('expectedAsOf')==expected and not force:
+        return previous
+    if permission and not force and previous.get('expectedAsOf')==expected and previous.get('status') in ('failed','partial'):
+        try:
+            if now-datetime.fromisoformat(previous['checkedAt'])<timedelta(hours=3):
+                return previous
+        except (KeyError,TypeError,ValueError):
+            pass
+    attempted={}
+    audit={'expectedAsOf':expected,'checkedAt':now.isoformat(),'runId':os.getenv('GITHUB_RUN_ID',''),
+           'lastSuccessAt':previous.get('lastSuccessAt'),'source':'Traders-web (licensed only)',
+           'status':'license_required','reason':'TRADERS_REPUBLICATION_AUTHORIZED is not confirmed'}
+    if permission:
+        try:
+            friday_update(now,attempted)
+            audit.update(status='retrieved' if attempted.get('count',0)>=300 and all(x.get('status')=='retrieved' for x in attempted.get('pages',[])) else 'partial',
+                         reason='Retrieved market lists; overall top 300 not certified',lastSuccessAt=now.isoformat())
+        except Exception as exc:
+            audit.update(status='failed',reason=str(exc)[:450])
+    # Read again after successful Friday write; a failure changes only metadata.
+    if DATA.exists():
+        result=json.loads(DATA.read_text())
+        audit.update(savedAsOf=result.get('asOf'),savedCount=len(result.get('candidates',[])),
+                     attemptedPages=attempted.get('pages',[]))
+        result['rankingRefreshAudit']=audit
+        atomic_json_write(DATA,result)
+    print('[RANKING AUDIT] '+json.dumps(audit,ensure_ascii=False))
+    return audit
+
+
+def technical_batch(stocks, asof, limit=40):
+    """Rotate oldest/unattempted rows first instead of starving rows after 40."""
+    missing=[s for s in stocks if not (s.get('volumeDayAsOf')==asof and all(s.get(k) is not None for k in
+            ('ma5','ma25','ma75','ma100','ma200','ma250','ma300','rsi','volumeRatio')))]
+    return sorted(missing,key=lambda s:s.get('technicalCheckedAt') or '')[:limit]
+
+
 def daily_update():
+    ranking_audit=ranking_refresh_if_needed()
     if not DATA.exists():return
     data=json.loads(DATA.read_text())
     if data.get('sourceStatus')=='historical-reference':
@@ -582,13 +633,10 @@ def daily_update():
     started=datetime.now(JST)
     before=json.dumps(data,sort_keys=True)
     asof=data['asOf']
-    candidates=refresh_targets(data['candidates'])
+    candidates=refresh_targets(data['candidates'],limit=None)
     # The ranking can predate the upgraded schema. Retry missing Friday evidence,
     # but never substitute the current trading day's volume or price.
-    for stock in candidates:
-        if stock.get('volumeDayAsOf')==asof and all(stock.get(k) is not None for k in
-            ('ma5','ma25','ma75','ma100','ma200','ma250','ma300','rsi','volumeRatio')):
-            continue
+    for stock in technical_batch(candidates,asof):
         stock['technicalCheckedAt']=datetime.now(JST).isoformat()
         try:
             result=maybe_price_history(stock['code'],asof)
@@ -602,8 +650,9 @@ def daily_update():
             stock.get('volumeDay',0)>=10000 and stock.get('turnoverThousand',0)>=50000 and stock.get('close',0)>=250)
 
     run_refresh_stage(data,'earningsListing',lambda:enrich_earnings(data['candidates']))
-    run_refresh_stage(data,'earningsSecondary',lambda:enrich_earnings_secondary(candidates,asof),candidates,'earningsSecondaryStatus')
-    sector_targets=[x for x in candidates if x.get('sectorMetadataStatus')!='retrieved']
+    earnings_targets=sorted(candidates,key=lambda x:x.get('earningsSecondaryCheckedAt') or '')[:40]
+    run_refresh_stage(data,'earningsSecondary',lambda:enrich_earnings_secondary(earnings_targets,asof),earnings_targets,'earningsSecondaryStatus')
+    sector_targets=sorted((x for x in candidates if x.get('sectorMetadataStatus')!='retrieved'),key=lambda x:x.get('sectorMetadataCheckedAt') or '')[:40]
     run_refresh_stage(data,'sectorMetadata',lambda:enrich_sector_metadata(sector_targets,asof),sector_targets,'sectorMetadataStatus')
     run_refresh_stage(data,'credit',lambda:refresh_margin(candidates),candidates,'creditFetchStatus')
     run_refresh_stage(data,'short',lambda:refresh_shorts(candidates),candidates,'shortFetchStatus')
@@ -629,7 +678,7 @@ def daily_update():
         'schedule':schedule if schedule in ('0 3 * * *','0 9 * * *','10 8 * * 1-5','15 10 * * 1-5','15 12 * * 1-5') else '',
         'runId':run_id if run_id.isdigit() else None,
         'status':'completed_with_unverified_items' if any(v.get('status')!='retrieved' for v in data.get('refreshStages',{}).values()) or data.get('selectionDiagnostics',{}).get('status')=='failed' else 'completed'}
-    if data.get('treasuryYields',{}).get('status')!='retrieved':
+    if ranking_audit.get('status')!='retrieved' or data.get('treasuryYields',{}).get('status')!='retrieved':
         data['dailyRefreshAudit']['status']='completed_with_unverified_items'
     # Track exact scheduled slots separately from manual or delayed other jobs.
     if data['dailyRefreshAudit']['trigger']=='schedule' and schedule in ('0 3 * * *','0 9 * * *'):
@@ -651,7 +700,12 @@ if __name__=='__main__':
     p.add_argument('--mode',choices=['friday','daily'],required=True)
     args=p.parse_args()
     try:
-        (friday_update if args.mode=='friday' else daily_update)()
+        if args.mode=='friday':
+            result=ranking_refresh_if_needed(force=True)
+            if result['status'] in ('failed','license_required'):
+                sys.exit(1)
+        else:
+            daily_update()
     except Exception as exc:
-        print(f'[ERROR] No data overwritten: {exc}',file=sys.stderr)
+        print(f'[ERROR] Update incomplete: {exc}',file=sys.stderr)
         sys.exit(1)
