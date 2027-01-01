@@ -32603,8 +32603,8 @@
   },
   "rankingRefreshAudit": {
     "expectedAsOf": "2027-01-01",
-    "checkedAt": "2027-01-02T01:33:55.505807+09:00",
-    "runId": "53166646690",
+    "checkedAt": "2027-01-02T03:53:52.343565+09:00",
+    "runId": "53183702726",
     "lastSuccessAt": null,
     "source": "Traders-web (licensed only)",
     "status": "license_required",
